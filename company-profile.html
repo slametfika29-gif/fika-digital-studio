@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Company Profile FIKA DIGITAL STUDIO - Independent Digital Product & Game Development Studio.">
+<title>Company Profile | FIKA DIGITAL STUDIO</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root {
+  --navy: #101b35;
+  --blue: #287bfa;
+  --cyan: #16c8d8;
+  --purple: #8b5cf6;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+}
+
+.company-hero {
+  min-height: 570px;
+  padding: 110px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(40,123,250,.35), transparent 35%),
+    linear-gradient(135deg, #101b35, #172c50);
+  color: white;
+}
+
+.company-hero .eyebrow {
+  color: var(--cyan);
+  font-weight: bold;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.company-hero h1 {
+  font-size: clamp(38px, 7vw, 76px);
+  line-height: 1.1;
+  margin: 22px 0;
+  max-width: 850px;
+}
+
+.company-hero h1 span {
+  color: var(--cyan);
+}
+
+.company-hero p {
+  max-width: 700px;
+  line-height: 1.9;
+  font-size: 17px;
+  color: #dce7f8;
+}
+
+.company-section {
+  padding: 75px 8%;
+}
+
+.company-section.dark {
+  background: #101b35;
+  color: white;
+}
+
+.company-heading {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.company-heading h2 {
+  font-size: clamp(27px, 4vw, 40px);
+  margin-bottom: 12px;
+}
+
+.company-heading p {
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.8;
+  opacity: .8;
+}
+
+.company-intro {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.company-intro h2 {
+  font-size: 34px;
+}
+
+.company-intro p {
+  line-height: 1.9;
+}
+
+.company-highlight {
+  padding: 32px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #172c50, #203e70);
+  color: white;
+}
+
+.company-highlight h3 {
+  color: var(--cyan);
+}
+
+.company-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.company-card {
+  padding: 27px;
+  border-radius: 17px;
+  background: rgba(40,123,250,.07);
+  border: 1px solid rgba(40,123,250,.18);
+  transition: .3s;
+}
+
+.company-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--blue);
+}
+
+.company-card h3 {
+  margin-top: 0;
+}
+
+.company-card p {
+  line-height: 1.8;
+}
+
+.company-number {
+  color: var(--cyan);
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.company-process {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  text-align: center;
+}
+
+.process-item {
+  padding: 25px 15px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 15px;
+}
+
+.process-item h3 {
+  color: var(--cyan);
+}
+
+.company-cta {
+  padding: 75px 8%;
+  text-align: center;
+  background: linear-gradient(135deg, #172c50, #101b35);
+  color: white;
+}
+
+.company-cta h2 {
+  font-size: clamp(28px, 5vw, 43px);
+}
+
+.company-cta p {
+  line-height: 1.8;
+}
+
+.company-cta .button {
+  display: inline-block;
+  margin: 12px 7px;
+}
+
+.company-footer {
+  padding: 35px 5%;
+  text-align: center;
+  background: #0a1225;
+  color: white;
+  line-height: 1.8;
+}
+
+@media(max-width: 750px) {
+  .company-hero {
+    padding: 85px 6%;
+    min-height: 480px;
+  }
+
+  .company-section {
+    padding: 55px 6%;
+  }
+
+  .company-intro {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img src="logo-fika-transparan.svg"
+         alt="FIKA DIGITAL STUDIO"
+         style="width:220px;height:auto;">
+  </div>
+
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#visi-misi">Visi & Misi</a>
+    <a href="#divisi">Divisi</a>
+    <a href="#portofolio">Portofolio</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="company-hero">
+  <div class="eyebrow">OFFICIAL COMPANY PROFILE • EST. 2026</div>
+
+  <h1>
+    Building Digital<br>
+    <span>Experiences.</span>
+  </h1>
+
+  <p>
+    FIKA DIGITAL STUDIO adalah studio pengembangan produk digital
+    independen yang berfokus pada teknologi, aplikasi, game,
+    pendidikan, dan solusi kreatif untuk Indonesia dan dunia.
+  </p>
+
+  <div style="margin-top:25px;">
+    <a class="button" href="#tentang">Explore Our Studio</a>
+    <a class="button button-outline" href="produk.html">Our Products</a>
+  </div>
+</section>
+
+<section class="company-section" id="tentang">
+  <div class="company-intro">
+    <div>
+      <h2>Who We Are</h2>
+      <p>
+        FIKA DIGITAL STUDIO merupakan studio digital independen
+        yang dibangun dengan semangat kreativitas, inovasi,
+        dan pengembangan teknologi.
+      </p>
+      <p>
+        Kami mengembangkan berbagai gagasan menjadi produk digital
+        yang memiliki nilai guna, mudah diakses, dan mampu
+        memberikan kontribusi positif bagi masyarakat.
+      </p>
+      <p>
+        Fokus kami mencakup pengembangan aplikasi, game,
+        teknologi pendidikan, perangkat produktivitas,
+        serta solusi digital untuk bisnis dan organisasi.
+      </p>
+    </div>
+
+    <div class="company-highlight">
+      <h3>OUR IDENTITY</h3>
+      <h2>FIKA DIGITAL STUDIO</h2>
+      <p>Independent Digital Product & Game Development Studio.</p>
+      <p><strong>Tagline:</strong> Create. Innovate. Inspire.</p>
+      <p><strong>Base:</strong> Indonesia</p>
+      <p><strong>Market:</strong> Indonesia & Global</p>
+    </div>
+  </div>
+</section>
+
+<section class="company-section dark" id="visi-misi">
+  <div class="company-heading">
+    <h2>Vision & Mission</h2>
+    <p>Arah dan komitmen kami dalam membangun masa depan digital.</p>
+  </div>
+
+  <div class="company-grid">
+    <div class="company-card">
+      <h3>OUR VISION</h3>
+      <p>
+        Menjadi studio digital independen yang profesional,
+        inovatif, dan mampu menghasilkan produk teknologi
+        berkualitas untuk Indonesia dan pasar global.
+      </p>
+    </div>
+
+    <div class="company-card">
+      <h3>OUR MISSION</h3>
+      <p>
+        Mengembangkan produk digital yang bermanfaat,
+        menghadirkan solusi kreatif, mengintegrasikan teknologi,
+        serta membangun ekosistem produk yang berkelanjutan.
+      </p>
+    </div>
+
+    <div class="company-card">
+      <h3>OUR VALUES</h3>
+      <p>
+        Creativity, Innovation, Integrity, Quality,
+        Collaboration, dan Continuous Improvement.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="company-section" id="divisi">
+  <div class="company-heading">
+    <h2>Our Divisions</h2>
+    <p>Enam bidang utama dalam ekosistem FIKA DIGITAL STUDIO.</p>
+  </div>
+
+  <div class="company-grid">
+    <div class="company-card">
+      <div class="company-number">01</div>
+      <h3>FIKA GAMES</h3>
+      <p>Pengembangan game Android, PC, dan pengalaman interaktif.</p>
+    </div>
+
+    <div class="company-card">
+      <div class="company-number">02</div>
+      <h3>FIKA EDU</h3>
+      <p>Teknologi pendidikan, platform asesmen, dan aplikasi pembelajaran.</p>
+    </div>
+
+    <div class="company-card">
+      <div class="company-number">03</div>
+      <h3>FIKA BUSINESS</h3>
+      <p>Solusi digital untuk usaha, administrasi, dan organisasi.</p>
+    </div>
+
+    <div class="company-card">
+      <div class="company-number">04</div>
+      <h3>FIKA TOOLS</h3>
+      <p>Perangkat digital dan aplikasi produktivitas.</p>
+    </div>
+
+    <div class="company-card">
+      <div class="company-number">05</div>
+      <h3>FIKA CREATIVE</h3>
+      <p>Desain visual, identitas merek, dan konten kreatif.</p>
+    </div>
+
+    <div class="company-card">
+      <div class="company-number">06</div>
+      <h3>FIKA GROWTH</h3>
+      <p>Strategi pengembangan, operasional, dan pemasaran digital.</p>
+    </div>
+  </div>
+</section>
+
+<section class="company-section dark" id="portofolio">
+  <div class="company-heading">
+    <h2>Our Digital Products</h2>
+    <p>Beberapa inisiatif produk digital yang sedang kami kembangkan.</p>
+  </div>
+
+  <div class="company-grid">
+    <div class="company-card">
+      <h3>FIKA ASSESSMENT</h3>
+      <p>Platform ujian digital dan evaluasi pendidikan.</p>
+      <p><strong>Status:</strong> Dalam Pengembangan</p>
+    </div>
+
+    <div class="company-card">
+      <h3>GARUDA ADVENTURE</h3>
+      <p>Game petualangan edukatif bertema Pramuka.</p>
+      <p><strong>Status:</strong> Dalam Pengembangan</p>
+    </div>
+
+    <div class="company-card">
+      <h3>FIKA BUSINESS</h3>
+      <p>Solusi aplikasi digital untuk kebutuhan bisnis.</p>
+      <p><strong>Status:</strong> Dalam Pengembangan</p>
+    </div>
+
+    <div class="company-card">
+      <h3>FIKA PDF TOOLS</h3>
+      <p>Perangkat bantu pengelolaan dokumen digital.</p>
+      <p><strong>Status:</strong> Dalam Pengembangan</p>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:35px;">
+    <a class="button" href="produk.html">Explore All Products</a>
+  </div>
+</section>
+
+<section class="company-section">
+  <div class="company-heading">
+    <h2>How We Build</h2>
+    <p>Prinsip kerja dalam mengembangkan gagasan menjadi produk digital.</p>
+  </div>
+
+  <div class="company-process">
+    <div class="process-item">
+      <h3>01. Discover</h3>
+      <p>Memahami kebutuhan dan menemukan peluang.</p>
+    </div>
+
+    <div class="process-item">
+      <h3>02. Design</h3>
+      <p>Merancang konsep dan pengalaman pengguna.</p>
+    </div>
+
+    <div class="process-item">
+      <h3>03. Develop</h3>
+      <p>Membangun dan mengembangkan produk.</p>
+    </div>
+
+    <div class="process-item">
+      <h3>04. Improve</h3>
+      <p>Menguji, mengevaluasi, dan menyempurnakan.</p>
+    </div>
+  </div>
+</section>
+
+<section class="company-cta" id="kontak">
+  <h2>Let's Create Something Great.</h2>
+  <p>
+    Kami terbuka untuk kolaborasi, kemitraan,
+    dan pengembangan proyek digital.
+  </p>
+
+  <a class="button"
+     href="https://wa.me/6282377185097"
+     target="_blank"
+     rel="noopener">
+    Contact via WhatsApp
+  </a>
+
+  <a class="button button-outline"
+     href="mailto:slamet.fika29@guru.smp.belajar.id">
+    Send an Email
+  </a>
+</section>
+
+</main>
+
+<footer class="company-footer">
+  <h3>FIKA DIGITAL STUDIO</h3>
+  <p>Create. Innovate. Inspire.</p>
+  <p>Independent Digital Product & Game Development Studio</p>
+  <p>Indonesia • Serving the World</p>
+  <p>© 2026 FIKA DIGITAL STUDIO. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

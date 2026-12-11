@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio dan project showcase FIKA DIGITAL STUDIO.">
+<title>Portfolio | FIKA DIGITAL STUDIO</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root {
+  --navy: #101b35;
+  --blue: #287bfa;
+  --cyan: #16c8d8;
+  --purple: #8b5cf6;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+.portfolio-hero {
+  padding: 100px 8%;
+  text-align: center;
+  color: white;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(40,123,250,.4), transparent 35%),
+    linear-gradient(135deg, #101b35, #203e70);
+}
+
+.portfolio-hero .tag {
+  color: var(--cyan);
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.portfolio-hero h1 {
+  font-size: clamp(38px, 7vw, 65px);
+  margin: 20px 0;
+}
+
+.portfolio-hero h1 span {
+  color: var(--cyan);
+}
+
+.portfolio-hero p {
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.9;
+}
+
+.portfolio-section {
+  padding: 75px 8%;
+}
+
+.portfolio-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.portfolio-heading h2 {
+  font-size: clamp(27px, 4vw, 40px);
+}
+
+.portfolio-heading p {
+  line-height: 1.8;
+  opacity: .8;
+}
+
+.portfolio-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.filter-btn {
+  padding: 10px 20px;
+  border: 1px solid var(--blue);
+  border-radius: 30px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  transition: .3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--blue);
+  color: white;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  overflow: hidden;
+  border-radius: 18px;
+  background: rgba(40,123,250,.07);
+  border: 1px solid rgba(40,123,250,.2);
+  transition: .3s;
+}
+
+.project-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--blue);
+}
+
+.project-visual {
+  height: 165px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 45px;
+  font-weight: bold;
+  color: white;
+}
+
+.visual-1 { background: linear-gradient(135deg,#174b9a,#16c8d8); }
+.visual-2 { background: linear-gradient(135deg,#173b2e,#8b5cf6); }
+.visual-3 { background: linear-gradient(135deg,#172c50,#287bfa); }
+.visual-4 { background: linear-gradient(135deg,#542c9c,#287bfa); }
+
+.project-content {
+  padding: 23px;
+}
+
+.project-content h3 {
+  margin-top: 0;
+}
+
+.project-content p {
+  line-height: 1.8;
+}
+
+.project-category {
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.project-status {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: rgba(22,200,216,.12);
+  color: var(--cyan);
+  font-size: 12px;
+  margin: 8px 0 15px;
+}
+
+.project-content .button {
+  display: inline-block;
+  margin-top: 8px;
+}
+
+.project-card.hidden {
+  display: none;
+}
+
+.portfolio-cta {
+  padding: 75px 8%;
+  text-align: center;
+  background: linear-gradient(135deg,#101b35,#203e70);
+  color: white;
+}
+
+.portfolio-cta h2 {
+  font-size: clamp(28px,5vw,42px);
+}
+
+.portfolio-cta p {
+  line-height: 1.8;
+}
+
+.portfolio-footer {
+  padding: 35px 5%;
+  text-align: center;
+  background: #0a1225;
+  color: white;
+  line-height: 1.8;
+}
+
+@media(max-width:650px) {
+  .portfolio-hero {
+    padding: 75px 6%;
+  }
+
+  .portfolio-section {
+    padding: 55px 6%;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img src="logo-fika-transparan.svg"
+         alt="FIKA DIGITAL STUDIO"
+         style="width:220px;height:auto;">
+  </div>
+
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a href="index.html#profil">Profil</a>
+    <a href="index.html#divisi">Divisi</a>
+    <a href="produk.html">Produk</a>
+    <a href="company-profile.html">Company Profile</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="index.html#kontak">Kontak</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="portfolio-hero">
+  <div class="tag">OUR WORK • OUR INNOVATION</div>
+  <h1>Portfolio & <span>Projects.</span></h1>
+  <p>
+    Menampilkan gagasan, proyek, dan produk digital
+    yang sedang dikembangkan oleh FIKA DIGITAL STUDIO.
+  </p>
+</section>
+
+<section class="portfolio-section">
+
+  <div class="portfolio-heading">
+    <h2>Explore Our Projects</h2>
+    <p>
+      Jelajahi berbagai bidang inovasi dan pengembangan
+      produk digital kami.
+    </p>
+  </div>
+
+  <div class="portfolio-filters">
+    <button class="filter-btn active" data-filter="all">Semua</button>
+    <button class="filter-btn" data-filter="education">Education</button>
+    <button class="filter-btn" data-filter="games">Games</button>
+    <button class="filter-btn" data-filter="business">Business</button>
+    <button class="filter-btn" data-filter="tools">Tools</button>
+  </div>
+
+  <div class="project-grid">
+
+    <article class="project-card" data-category="education">
+      <div class="project-visual visual-1">FA</div>
+      <div class="project-content">
+        <div class="project-category">FIKA EDU</div>
+        <h3>FIKA ASSESSMENT</h3>
+        <span class="project-status">Dalam Pengembangan</span>
+        <p>
+          Platform asesmen digital untuk ujian,
+          pengelolaan soal, dan evaluasi pendidikan.
+        </p>
+        <a class="button" href="detail-produk.html?produk=assessment">
+          Lihat Proyek
+        </a>
+      </div>
+    </article>
+
+    <article class="project-card" data-category="games">
+      <div class="project-visual visual-2">GA</div>
+      <div class="project-content">
+        <div class="project-category">FIKA GAMES</div>
+        <h3>GARUDA ADVENTURE</h3>
+        <span class="project-status">Dalam Pengembangan</span>
+        <p>
+          Game petualangan edukatif dengan tema
+          Pramuka, karakter, dan kepemimpinan.
+        </p>
+        <a class="button" href="detail-produk.html?produk=garuda">
+          Lihat Proyek
+        </a>
+      </div>
+    </article>
+
+    <article class="project-card" data-category="business">
+      <div class="project-visual visual-3">FB</div>
+      <div class="project-content">
+        <div class="project-category">FIKA BUSINESS</div>
+        <h3>FIKA BUSINESS</h3>
+        <span class="project-status">Dalam Pengembangan</span>
+        <p>
+          Solusi aplikasi digital untuk administrasi,
+          pencatatan, dan kebutuhan bisnis.
+        </p>
+        <a class="button" href="detail-produk.html?produk=business">
+          Lihat Proyek
+        </a>
+      </div>
+    </article>
+
+    <article class="project-card" data-category="tools">
+      <div class="project-visual visual-4">PDF</div>
+      <div class="project-content">
+        <div class="project-category">FIKA TOOLS</div>
+        <h3>FIKA PDF TOOLS</h3>
+        <span class="project-status">Dalam Pengembangan</span>
+        <p>
+          Perangkat bantu pengelolaan dokumen
+          dan produktivitas digital.
+        </p>
+        <a class="button" href="detail-produk.html?produk=pdf">
+          Lihat Proyek
+        </a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="portfolio-section">
+  <div class="portfolio-heading">
+    <h2>Our Development Approach</h2>
+    <p>
+      Setiap proyek dikembangkan melalui proses
+      yang terarah dan berkelanjutan.
+    </p>
+  </div>
+
+  <div class="project-grid">
+    <div class="card">
+      <h3>Research</h3>
+      <p>Memahami kebutuhan dan peluang pengembangan.</p>
+    </div>
+
+    <div class="card">
+      <h3>Design</h3>
+      <p>Menyusun konsep, desain, dan pengalaman pengguna.</p>
+    </div>
+
+    <div class="card">
+      <h3>Development</h3>
+      <p>Membangun fungsi dan teknologi produk.</p>
+    </div>
+
+    <div class="card">
+      <h3>Improvement</h3>
+      <p>Menguji dan menyempurnakan kualitas produk.</p>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio-cta">
+  <h2>Have a Project in Mind?</h2>
+  <p>
+    Mari berkolaborasi menciptakan solusi
+    dan inovasi digital berikutnya.
+  </p>
+
+  <a class="button"
+     href="https://wa.me/6282377185097"
+     target="_blank"
+     rel="noopener">
+    Start a Collaboration
+  </a>
+
+  <a class="button button-outline" href="produk.html">
+    Explore Products
+  </a>
+</section>
+
+</main>
+
+<footer class="portfolio-footer">
+  <h3>FIKA DIGITAL STUDIO</h3>
+  <p>Create. Innovate. Inspire.</p>
+  <p>Independent Digital Product & Game Development Studio</p>
+  <p>© 2026 FIKA DIGITAL STUDIO. All Rights Reserved.</p>
+</footer>
+
+<script>
+const filterButtons = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(".project-card");
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.filter;
+
+    filterButtons.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+
+    projectCards.forEach(card => {
+      const category = card.dataset.category;
+      card.classList.toggle(
+        "hidden",
+        filter !== "all" && category !== filter
+      );
+    });
+  });
+});
+</script>
+
+</body>
+</html>

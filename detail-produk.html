@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detail produk digital FIKA DIGITAL STUDIO">
+  <title>Detail Produk | FIKA DIGITAL STUDIO</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .product-detail {
+      max-width: 1000px;
+      margin: 70px auto;
+      padding: 35px 5%;
+      text-align: center;
+    }
+    .product-detail .tag {
+      color: #16c8d8;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    .product-detail h1 {
+      font-size: clamp(32px, 6vw, 54px);
+      margin: 20px 0;
+    }
+    .product-detail .description {
+      max-width: 700px;
+      margin: 0 auto 30px;
+      line-height: 1.8;
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin: 40px 0;
+      text-align: left;
+    }
+    .detail-box {
+      padding: 25px;
+      border-radius: 15px;
+      background: rgba(40,123,250,.08);
+      border: 1px solid rgba(40,123,250,.2);
+    }
+    .detail-box h3 { margin-bottom: 12px; }
+    .status {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 30px;
+      background: rgba(22,200,216,.12);
+      color: #16c8d8;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="logo-fika-transparan.svg"
+         alt="FIKA DIGITAL STUDIO"
+         style="width:220px;height:auto;">
+  </div>
+  <nav>
+    <a href="index.html#beranda">Beranda</a>
+    <a href="index.html#profil">Profil</a>
+    <a href="index.html#divisi">Divisi</a>
+    <a href="produk.html">Produk</a>
+    <a href="index.html#kontak">Kontak</a>
+  </nav>
+</header>
+
+<main>
+  <section class="product-detail">
+    <div class="tag">FIKA DIGITAL STUDIO • DIGITAL PRODUCTS</div>
+    <div id="product-content"></div>
+    <a class="button back-link" href="produk.html">← Kembali ke Semua Produk</a>
+  </section>
+</main>
+
+<footer>
+  <strong>FIKA DIGITAL STUDIO</strong>
+  <p>Create. Innovate. Inspire.</p>
+  <p>Independent Digital Product & Game Development Studio</p>
+  <p>© 2026 FIKA DIGITAL STUDIO. All Rights Reserved.</p>
+</footer>
+
+<script>
+const products = {
+  assessment: {
+    name: "FIKA ASSESSMENT",
+    division: "FIKA EDU",
+    description: "Platform ujian dan evaluasi pendidikan berbasis digital untuk membantu sekolah mengelola asesmen secara lebih efektif, praktis, dan terstruktur.",
+    features: [
+      ["Ujian Digital", "Pelaksanaan ujian melalui perangkat komputer dan Android."],
+      ["Manajemen Soal", "Pengelolaan soal berdasarkan kelas dan mata pelajaran."],
+      ["Evaluasi Otomatis", "Pengolahan jawaban dan hasil penilaian."],
+      ["Laporan Hasil", "Rekapitulasi hasil asesmen peserta didik."]
+    ]
+  },
+  garuda: {
+    name: "GARUDA ADVENTURE",
+    division: "FIKA GAMES",
+    description: "Game petualangan edukatif yang mengangkat nilai-nilai kepramukaan, karakter, kepemimpinan, kemandirian, dan kerja sama.",
+    features: [
+      ["Petualangan", "Misi eksplorasi dan tantangan dalam permainan."],
+      ["Pendidikan Karakter", "Pembelajaran nilai disiplin dan tanggung jawab."],
+      ["Kerja Sama", "Tantangan individu maupun kelompok."],
+      ["Pengembangan Diri", "Pengalaman belajar melalui permainan."]
+    ]
+  },
+  business: {
+    name: "FIKA BUSINESS",
+    division: "FIKA BUSINESS",
+    description: "Solusi aplikasi digital untuk membantu kebutuhan administrasi, pengelolaan usaha, pencatatan, dan produktivitas organisasi.",
+    features: [
+      ["Administrasi", "Pengelolaan data dan dokumen digital."],
+      ["Manajemen Data", "Pencatatan informasi secara terstruktur."],
+      ["Produktivitas", "Mendukung pekerjaan agar lebih efisien."],
+      ["Laporan", "Membantu penyusunan laporan operasional."]
+    ]
+  },
+  pdf: {
+    name: "FIKA PDF TOOLS",
+    division: "FIKA TOOLS",
+    description: "Perangkat bantu pengelolaan dokumen digital untuk mendukung kebutuhan pekerjaan dan produktivitas sehari-hari.",
+    features: [
+      ["Pengelolaan PDF", "Membantu mengatur dokumen PDF."],
+      ["Konversi Dokumen", "Pengembangan fitur konversi format dokumen."],
+      ["Produktivitas", "Mempermudah pekerjaan berbasis dokumen."],
+      ["Akses Praktis", "Dirancang agar mudah digunakan."]
+    ]
+  }
+};
+
+const params = new URLSearchParams(window.location.search);
+const key = params.get("produk") || "assessment";
+const product = products[key];
+const content = document.getElementById("product-content");
+
+if (product) {
+  content.innerHTML = `
+    <span class="status">Dalam Pengembangan</span>
+    <h1>${product.name}</h1>
+    <p class="tag">${product.division}</p>
+    <p class="description">${product.description}</p>
+    <h2>Fitur dan Pengembangan</h2>
+    <div class="detail-grid">
+      ${product.features.map(item => `
+        <div class="detail-box">
+          <h3>${item[0]}</h3>
+          <p>${item[1]}</p>
+        </div>
+      `).join("")}
+    </div>
+    <p>Produk ini sedang dikembangkan oleh FIKA DIGITAL STUDIO.</p>
+    <a class="button" href="index.html#kontak">Hubungi Studio</a>
+  `;
+} else {
+  content.innerHTML = `
+    <h1>Produk Tidak Ditemukan</h1>
+    <p class="description">Silakan kembali ke halaman semua produk.</p>
+  `;
+}
+</script>
+
+</body>
+</html>
