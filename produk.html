@@ -13,9 +13,11 @@
       flex-direction: column;
       align-items: flex-start;
     }
+
     .product-card .button {
       margin-top: 15px;
     }
+
     .product-status {
       display: inline-block;
       padding: 6px 12px;
@@ -25,21 +27,39 @@
       color: #16c8d8;
       font-size: 12px;
     }
+
+    #produk {
+      background: #f4f7fb;
+    }
+
+    .product-cta {
+      background: #101B35;
+      color: white;
+      text-align: center;
+    }
+
+    .product-cta .section-title,
+    .product-cta .section-desc {
+      color: white;
+    }
   </style>
 </head>
 <body>
 
 <header>
   <div class="brand">
-    <img src="logo-fika-transparan.svg"
-         alt="FIKA DIGITAL STUDIO"
-         style="width:220px;height:auto;">
+    <a href="index.html">
+      <img src="logo-fika-transparan.svg" alt="FIKA DIGITAL STUDIO">
+    </a>
   </div>
+
   <nav>
-    <a href="index.html">Beranda</a>
+    <a href="index.html#beranda">Beranda</a>
     <a href="index.html#profil">Profil</a>
     <a href="index.html#divisi">Divisi</a>
     <a href="produk.html">Produk</a>
+    <a href="company-profile.html">Company Profile</a>
+    <a href="portfolio.html">Portfolio</a>
     <a href="index.html#kontak">Kontak</a>
   </nav>
 </header>
@@ -68,9 +88,7 @@
         <span class="product-status">Dalam Pengembangan</span>
         <p>Platform ujian digital dan evaluasi pendidikan.</p>
         <p><strong>Divisi:</strong> FIKA EDU</p>
-        <a class="button" href="detail-produk.html?produk=assessment">
-          Lihat Detail
-        </a>
+        <a class="button" href="detail-produk.html?produk=assessment">Lihat Detail</a>
       </div>
 
       <div class="card product-card">
@@ -78,9 +96,7 @@
         <span class="product-status">Dalam Pengembangan</span>
         <p>Game petualangan edukatif bertema Pramuka.</p>
         <p><strong>Divisi:</strong> FIKA GAMES</p>
-        <a class="button" href="detail-produk.html?produk=garuda">
-          Lihat Detail
-        </a>
+        <a class="button" href="detail-produk.html?produk=garuda">Lihat Detail</a>
       </div>
 
       <div class="card product-card">
@@ -88,9 +104,7 @@
         <span class="product-status">Dalam Pengembangan</span>
         <p>Solusi aplikasi digital untuk kebutuhan bisnis.</p>
         <p><strong>Divisi:</strong> FIKA BUSINESS</p>
-        <a class="button" href="detail-produk.html?produk=business">
-          Lihat Detail
-        </a>
+        <a class="button" href="detail-produk.html?produk=business">Lihat Detail</a>
       </div>
 
       <div class="card product-card">
@@ -98,22 +112,18 @@
         <span class="product-status">Dalam Pengembangan</span>
         <p>Perangkat bantu pengelolaan dokumen digital.</p>
         <p><strong>Divisi:</strong> FIKA TOOLS</p>
-        <a class="button" href="detail-produk.html?produk=pdf">
-          Lihat Detail
-        </a>
+        <a class="button" href="detail-produk.html?produk=pdf">Lihat Detail</a>
       </div>
 
     </div>
   </section>
 
-  <section>
+  <section class="product-cta">
     <h2 class="section-title">Have an Idea?</h2>
     <p class="section-desc">
       Mari berkolaborasi menciptakan inovasi digital berikutnya.
     </p>
-    <div style="text-align:center;">
-      <a class="button" href="index.html#kontak">Hubungi Kami</a>
-    </div>
+    <a class="button" href="index.html#kontak">Hubungi Kami</a>
   </section>
 
 </main>

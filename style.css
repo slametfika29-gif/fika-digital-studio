@@ -1,8 +1,13 @@
 
+/* =====================================
+   FIKA DIGITAL STUDIO - GLOBAL STYLE
+===================================== */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -12,39 +17,62 @@ body {
   line-height: 1.6;
 }
 
+/* HEADER DAN NAVIGASI */
+
 header {
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 9999;
+  width: 100%;
+  min-height: 85px;
+  padding: 14px 5%;
   background: #101B35;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-  padding: 22px 8%;
+  border-bottom: 1px solid #263653;
+  box-shadow: 0 4px 15px rgba(0,0,0,.25);
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #263653;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
 .brand {
-  font-size: 23px;
-  font-weight: bold;
-  letter-spacing: 1px;
+  flex: 0 0 auto;
 }
 
-.brand span {
-  color: #16C8D8;
+.brand img {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  flex: 1 1 500px;
 }
 
 nav a {
-  color: white;
+  display: inline-block;
+  color: #ffffff;
   text-decoration: none;
-  margin-left: 24px;
   font-size: 14px;
+  font-weight: 600;
+  padding: 8px 3px;
+  transition: color .25s ease;
 }
 
-nav a:hover {
+nav a:hover,
+nav a:focus {
   color: #16C8D8;
 }
+
+/* HERO */
 
 .hero {
   min-height: 570px;
@@ -53,6 +81,7 @@ nav a:hover {
   flex-direction: column;
   justify-content: center;
   background: radial-gradient(circle at 80% 40%, #233d70, #101B35 60%);
+  animation: fadeUp 1s ease;
 }
 
 .tag {
@@ -79,6 +108,8 @@ h1 span {
   font-size: 17px;
 }
 
+/* BUTTON */
+
 .button {
   display: inline-block;
   width: fit-content;
@@ -89,7 +120,7 @@ h1 span {
   color: white;
   text-decoration: none;
   font-weight: bold;
-  transition: 0.3s ease;
+  transition: .3s ease;
 }
 
 .button:hover {
@@ -97,118 +128,18 @@ h1 span {
   transform: translateY(-3px);
 }
 
+.button-outline {
+  border: 1px solid #16C8D8;
+  background: transparent;
+  color: white;
+}
+
+/* SECTION */
+
 section {
   padding: 75px 8%;
   scroll-margin-top: 110px;
 }
-
-.section-title {
-  font-size: 32px;
-  margin-bottom: 15px;
-}
-
-.section-desc {
-  color: #B8C5DA;
-  margin-bottom: 35px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 20px;
-}
-
-.card {
-  background: #192946;
-  border: 1px solid #2C4266;
-  border-radius: 12px;
-  padding: 25px;
-  transition: transform 0.3s ease, border-color 0.3s ease,
-              box-shadow 0.3s ease;
-  animation: fadeUp 0.8s ease;
-}
-
-.card:hover {
-  transform: translateY(-8px);
-  border-color: #16C8D8;
-  box-shadow: 0 12px 30px rgba(22, 200, 216, 0.15);
-}
-
-.card h3 {
-  color: #16C8D8;
-  margin-bottom: 12px;
-}
-
-.card p {
-  color: #C3CEE2;
-  font-size: 14px;
-}
-
-footer {
-  text-align: center;
-  padding: 28px;
-  background: #0B1428;
-  color: #9EADC5;
-  font-size: 13px;
-}
-
-@media (max-width: 650px) {
-  header {
-    flex-direction: column;
-    gap: 15px;
-    padding: 16px 5%;
-  }
-
-  .brand img {
-    width: 180px !important;
-  }
-
-  nav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  nav a {
-    margin: 0;
-    font-size: 13px;
-  }
-
-  .hero {
-    padding: 75px 6%;
-    min-height: 450px;
-  }
-
-  section {
-    padding: 55px 6%;
-  }
-
-  .section-title {
-    font-size: 27px;
-  }
-
-  .cards {
-    grid-template-columns: 1fr;
-  }
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hero {
-  animation: fadeUp 1s ease;
-}
-
-/* FIKA DIGITAL STUDIO - DIVISION & PROFILE ENHANCEMENT */
 
 #profil,
 #divisi,
@@ -233,6 +164,8 @@ footer {
   color: #64748b;
 }
 
+/* CARDS */
+
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -241,16 +174,17 @@ footer {
 
 .card {
   background: #ffffff;
+  color: #101B35;
   border: 1px solid #e5eaf2;
   border-radius: 18px;
   padding: 30px;
-  box-shadow: 0 8px 28px rgba(16, 27, 53, 0.06);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 8px 28px rgba(16,27,53,.06);
+  transition: .3s ease;
 }
 
 .card:hover {
   transform: translateY(-7px);
-  box-shadow: 0 16px 35px rgba(40, 123, 250, 0.13);
+  box-shadow: 0 16px 35px rgba(40,123,250,.13);
 }
 
 .card h3 {
@@ -264,15 +198,83 @@ footer {
   line-height: 1.8;
 }
 
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 28px;
+  background: #0B1428;
+  color: #9EADC5;
+  font-size: 13px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE DAN TABLET */
+
+@media (max-width: 900px) {
+  header {
+    justify-content: center;
+  }
+
+  nav {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
 @media (max-width: 650px) {
+  header {
+    flex-direction: column;
+    padding: 15px 5%;
+    gap: 10px;
+  }
+
+  .brand img {
+    width: 180px;
+  }
+
+  nav {
+    width: 100%;
+    flex: 1 1 100%;
+    justify-content: center;
+    gap: 5px 14px;
+  }
+
+  nav a {
+    font-size: 13px;
+    padding: 6px 2px;
+  }
+
+  .hero {
+    padding: 75px 6%;
+    min-height: 450px;
+  }
+
+  section,
   #profil,
   #divisi,
   #produk,
   #kontak {
-    padding: 60px 5%;
+    padding: 55px 6%;
   }
 
   .cards {
     grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    font-size: 27px;
   }
 }
