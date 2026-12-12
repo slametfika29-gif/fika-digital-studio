@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | FIKA DIGITAL STUDIO</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #101b35;
+      color: white;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+      padding: 35px;
+      background: #192847;
+      border: 1px solid #344665;
+      border-radius: 18px;
+      box-shadow: 0 15px 45px #0005;
+    }
+
+    h1 { font-size: 25px; margin-bottom: 8px; }
+    .subtitle { color: #aab8d0; margin-bottom: 28px; }
+
+    label {
+      display: block;
+      margin: 16px 0 8px;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #405477;
+      border-radius: 8px;
+      background: #101b35;
+      color: white;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 22px;
+      border: 0;
+      border-radius: 8px;
+      background: #287bfa;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover { background: #1765dc; }
+
+    #message {
+      margin-top: 18px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .dashboard { display: none; }
+    .brand { color: #16c8d8; font-weight: bold; }
+  </style>
+</head>
+
+<body>
+
+  <main class="login-box">
+    <div class="brand">FIKA DIGITAL STUDIO</div>
+
+    <section id="loginSection">
+      <h1>Admin Login</h1>
+      <p class="subtitle">Masuk ke panel administrator studio.</p>
+
+      <form id="loginForm">
+        <label for="email">Email Administrator</label>
+        <input
+          type="email"
+          id="email"
+          value="slamet.fika29@guru.smp.belajar.id"
+          required
+        >
+
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Masukkan password admin"
+          required
+        >
+
+        <button type="submit" id="loginButton">LOGIN ADMIN</button>
+      </form>
+    </section>
+
+    <section id="dashboardSection" class="dashboard">
+      <h1>Dashboard Admin</h1>
+      <p>Selamat datang di panel administrator.</p>
+      <p class="brand">FIKA DIGITAL STUDIO</p>
+      <p id="adminEmail"></p>
+      <button id="logoutButton">LOGOUT</button>
+    </section>
+
+    <div id="message" role="status"></div>
+  </main>
+
+  <script type="module">
+    import { supabase } from "./supabase-config.js";
+
+    const loginForm = document.getElementById("loginForm");
+    const loginSection = document.getElementById("loginSection");
+    const dashboardSection = document.getElementById("dashboardSection");
+    const message = document.getElementById("message");
+    const loginButton = document.getElementById("loginButton");
+
+    async function verifyAdmin() {
+      const { data: { user } } = await supabase.auth.getUser();
+
+      if (!user) {
+        loginSection.style.display = "block";
+        dashboardSection.style.display = "none";
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from("admin_users")
+        .select("user_id")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+      if (error || !data) {
+        await supabase.auth.signOut();
+        loginSection.style.display = "block";
+        dashboardSection.style.display = "none";
+        message.textContent = "Akun ini tidak memiliki hak administrator.";
+        return;
+      }
+
+      loginSection.style.display = "none";
+      dashboardSection.style.display = "block";
+      document.getElementById("adminEmail").textContent = user.email;
+      message.textContent = "Login administrator berhasil.";
+    }
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      loginButton.disabled = true;
+      loginButton.textContent = "MEMERIKSA...";
+      message.textContent = "";
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        message.textContent = "Login gagal: " + error.message;
+      } else {
+        await verifyAdmin();
+      }
+
+      loginButton.disabled = false;
+      loginButton.textContent = "LOGIN ADMIN";
+    });
+
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+      await supabase.auth.signOut();
+      message.textContent = "Kamu sudah logout.";
+      await verifyAdmin();
+    });
+
+    verifyAdmin();
+  </script>
+
+</body>
+</html>
