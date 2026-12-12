@@ -301,11 +301,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Manage pricing tiers, stock licenses, and publication status.</p>
           </div>
           <div class="flex flex-wrap items-center gap-gutter-sm">
-            <button type="button" onclick="toggleEmptyState()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <button type="button" disabled class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
               <span data-design-text-token="label-lg" class="font-label text-label-lg">Preview Empty State</span>
             </button>
             <!-- COMPONENT: button-with-icon -->
-            <button type="button" onclick="openProductModal()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary shadow-sm hover:bg-midnight-navy transition-colors duration-state-change">
+            <button type="button" disabled data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary shadow-sm hover:bg-midnight-navy transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
               <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Product</span>
             </button>
@@ -366,7 +366,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Published</span>
                   </td>
                   <td class="px-gutter-md py-3.5 text-right">
-                    <button type="button" onclick="openProductModal()" aria-label="Edit Fika Commerce Suite" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low">
+                    <button type="button" disabled aria-label="Edit Fika Commerce Suite" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low">
                       <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
                     </button>
                   </td>
@@ -390,7 +390,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Published</span>
                   </td>
                   <td class="px-gutter-md py-3.5 text-right">
-                    <button type="button" onclick="openProductModal()" aria-label="Edit Nordic Design System Pro" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low">
+                    <button type="button" disabled aria-label="Edit Nordic Design System Pro" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low">
                       <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
                     </button>
                   </td>
@@ -414,7 +414,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Draft</span>
                   </td>
                   <td class="px-gutter-md py-3.5 text-right">
-                    <button type="button" onclick="openProductModal()" aria-label="Edit Fika Brand Identity Kit" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low">
+                    <button type="button" disabled aria-label="Edit Fika Brand Identity Kit" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low">
                       <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
                     </button>
                   </td>
@@ -441,44 +441,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Clear your active filters or add a new digital product to the Supabase <code class="font-mono text-mono-sm">products</code> table.</p>
           </div>
           <div class="flex items-center gap-gutter-sm">
-            <button type="button" onclick="toggleEmptyState()" class="px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg">Reset Filters</button>
-            <button type="button" onclick="openProductModal()" class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Add Product</button>
+            <button type="button" disabled class="px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg">Reset Filters</button>
+            <button type="button" disabled class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Add Product</button>
           </div>
         </div>
 
       </main>
-    </div>
-  </div>
-
-  <!-- Add/Edit Product Modal -->
-  <div id="product-modal" hidden class="fixed inset-0 z-50 bg-midnight-navy/50 flex items-center justify-center p-gutter-md">
-    <div class="bg-light-surface border border-light-outline-variant rounded-md shadow-lg w-full max-w-lg overflow-hidden">
-      <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
-        <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Product Details</h3>
-        <button type="button" onclick="closeProductModal()" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
-        </button>
-      </header>
-      <form onsubmit="event.preventDefault(); closeProductModal();" class="p-gutter-lg flex flex-col gap-gutter-md">
-        <label class="flex flex-col gap-1.5">
-          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Product Name</span>
-          <input type="text" value="Fika Commerce Suite" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-electric-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
-        </label>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-          <label class="flex flex-col gap-1.5">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">SKU</span>
-            <input type="text" value="FKA-COM-01" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-mono-md focus:border-electric-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
-          </label>
-          <label class="flex flex-col gap-1.5">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Price (USD)</span>
-            <input type="number" value="2400" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md tabular-nums focus:border-electric-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
-          </label>
-        </div>
-        <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-end gap-gutter-sm">
-          <button type="button" onclick="closeProductModal()" class="px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg">Cancel</button>
-          <button type="submit" class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-midnight-navy">Save Product</button>
-        </footer>
-      </form>
     </div>
   </div>
 
@@ -487,20 +455,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('app-sidebar').classList.toggle('-translate-x-full');
       document.getElementById('sidebar-backdrop').classList.toggle('hidden');
     }
-    function openProductModal() { document.getElementById('product-modal').hidden = false; }
-    function closeProductModal() { document.getElementById('product-modal').hidden = true; }
-    function toggleEmptyState() {
-      const tbl = document.getElementById('products-table-wrap');
-      const emp = document.getElementById('products-empty');
-      tbl.hidden = !tbl.hidden;
-      emp.hidden = !emp.hidden;
-    }
-    function filterProducts() {
-      const q = document.getElementById('product-search').value.toLowerCase();
-      document.querySelectorAll('.product-row').forEach(r => {
-        r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none';
-      });
-    }
     function toggleNotifications() {
       const popover = document.getElementById('notifications-popover');
       if (popover) popover.hidden = !popover.hidden;
@@ -508,4 +462,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+  <script type="module" src="../js/admin-pages.js"></script>
 </body></html>
