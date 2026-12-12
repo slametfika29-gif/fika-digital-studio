@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIKA DIGITAL STUDIO | Admin Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101b35;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 5%;background:#192847;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-weight:bold;color:#16c8d8;letter-spacing:1px}
+button{padding:11px 17px;border:0;border-radius:7px;background:#287bfa;color:white;cursor:pointer;font-weight:bold}
+button.danger{background:#dc3545}
+button.secondary{background:#405477}
+main{max-width:1100px;margin:35px auto;padding:0 20px}
+h1{font-size:27px}
+.muted{color:#aab8d0}
+.panel{background:#192847;border:1px solid #344665;border-radius:12px;padding:22px;margin:20px 0}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 15px;background:#101b35;color:white;border:1px solid #405477;border-radius:7px}
+label{font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.product{padding:17px;background:#223454;border-radius:9px;margin:12px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#message{margin:15px 0;color:#16c8d8}
+#loginSection{max-width:420px;margin:70px auto}
+#dashboardSection{display:none}
+@media(max-width:600px){.grid{grid-template-columns:1fr}header{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">FIKA DIGITAL STUDIO</div>
+  <div>
+    <span id="adminEmail" class="muted"></span>
+    <button id="logoutButton" class="danger">Logout</button>
+  </div>
+</header>
+
+<main>
+<section id="loginSection" class="panel">
+  <h1>Admin Login</h1>
+  <p class="muted">Masuk ke panel pengelolaan produk.</p>
+  <form id="loginForm">
+    <label>Email</label>
+    <input id="email" type="email" value="slamet.fika29@guru.smp.belajar.id" required>
+    <label>Password</label>
+    <input id="password" type="password" required>
+    <button type="submit">LOGIN ADMIN</button>
+  </form>
+</section>
+
+<section id="dashboardSection">
+  <h1>Dashboard Admin</h1>
+  <p class="muted">Kelola seluruh produk FIKA DIGITAL STUDIO.</p>
+
+  <div class="panel">
+    <h2 id="formTitle">Tambah Produk Baru</h2>
+    <form id="productForm">
+      <input type="hidden" id="productId">
+
+      <div class="grid">
+        <div>
+          <label>Nama Produk</label>
+          <input id="productName" required placeholder="Contoh: FIKA ASSESSMENT">
+        </div>
+        <div>
+          <label>Divisi</label>
+          <select id="division">
+            <option>FIKA GAMES</option>
+            <option>FIKA EDU</option>
+            <option>FIKA BUSINESS</option>
+            <option>FIKA TOOLS</option>
+            <option>FIKA CREATIVE</option>
+            <option>FIKA GROWTH</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Deskripsi Produk</label>
+      <textarea id="description" rows="4" placeholder="Deskripsi produk..."></textarea>
+
+      <label>URL Gambar</label>
+      <input id="imageUrl" type="url" placeholder="https://alamat-gambar.jpg">
+
+      <label>Status Produk</label>
+      <select id="status">
+        <option value="development">Dalam Pengembangan</option>
+        <option value="active">Aktif</option>
+        <option value="completed">Selesai</option>
+      </select>
+
+      <button type="submit" id="saveButton">SIMPAN PRODUK</button>
+      <button type="button" class="secondary" id="cancelButton">BATAL / RESET</button>
+    </form>
+    <div id="message"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Daftar Produk</h2>
+    <div id="productList">Memuat produk...</div>
+  </div>
+</section>
+</main>
+
+<script type="module">
+import { supabase } from "./supabase-config.js";
+
+const $ = id => document.getElementById(id);
+let currentUser = null;
+
+function showMessage(text){
+  $("message").textContent = text;
+}
+
+async function checkAdmin(){
+  const {data:{user},error:authError} = await supabase.auth.getUser();
+
+  if(authError || !user){
+    $("loginSection").style.display = "block";
+    $("dashboardSection").style.display = "none";
+    $("logoutButton").style.display = "none";
+    return;
+  }
+
+  const {data:admin,error} = await supabase
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+  if(error || !admin){
+    await supabase.auth.signOut();
+    $("loginSection").style.display = "block";
+    $("dashboardSection").style.display = "none";
+    showMessage("Akun tidak memiliki hak administrator.");
+    return;
+  }
+
+  currentUser = user;
+  $("loginSection").style.display = "none";
+  $("dashboardSection").style.display = "block";
+  $("logoutButton").style.display = "inline-block";
+  $("adminEmail").textContent = user.email;
+  await loadProducts();
+}
+
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const {error} = await supabase.auth.signInWithPassword({
+    email:$("email").value.trim(),
+    password:$("password").value
+  });
+  if(error){
+    alert("Login gagal: "+error.message);
+    return;
+  }
+  await checkAdmin();
+});
+
+$("logoutButton").addEventListener("click",async()=>{
+  await supabase.auth.signOut();
+  location.reload();
+});
+
+function resetForm(){
+  $("productForm").reset();
+  $("productId").value="";
+  $("formTitle").textContent="Tambah Produk Baru";
+  $("saveButton").textContent="SIMPAN PRODUK";
+  showMessage("");
+}
+
+$("cancelButton").addEventListener("click",resetForm);
+
+$("productForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  const name=$("productName").value.trim();
+  const slug=name.toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+
+  const product={
+    name,
+    slug,
+    division:$("division").value,
+    description:$("description").value.trim(),
+    image_url:$("imageUrl").value.trim() || null,
+    status:$("status").value,
+    updated_at:new Date().toISOString()
+  };
+
+  const id=$("productId").value;
+  $("saveButton").disabled=true;
+
+  let result;
+
+  if(id){
+    result=await supabase.from("products").update(product).eq("id",id);
+  }else{
+    result=await supabase.from("products").insert(product);
+  }
+
+  $("saveButton").disabled=false;
+
+  if(result.error){
+    showMessage("Gagal menyimpan: "+result.error.message);
+    return;
+  }
+
+  showMessage("Produk berhasil disimpan.");
+  resetForm();
+  await loadProducts();
+});
+
+async function loadProducts(){
+  $("productList").textContent="Memuat produk...";
+
+  const {data,error}=await supabase
+    .from("products")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    $("productList").textContent="Gagal memuat: "+error.message;
+    return;
+  }
+
+  if(!data.length){
+    $("productList").textContent="Belum ada produk. Silakan tambahkan produk pertama.";
+    return;
+  }
+
+  $("productList").replaceChildren();
+
+  data.forEach(product=>{
+    const card=document.createElement("div");
+    card.className="product";
+
+    const title=document.createElement("h3");
+    title.textContent=product.name;
+
+    const detail=document.createElement("p");
+    detail.className="muted";
+    detail.textContent=(product.division||"-")+" | "+product.status;
+
+    const description=document.createElement("p");
+    description.textContent=product.description||"Tidak ada deskripsi.";
+
+    const actions=document.createElement("div");
+    actions.className="actions";
+
+    const edit=document.createElement("button");
+    edit.textContent="EDIT";
+    edit.addEventListener("click",()=>editProduct(product));
+
+    const remove=document.createElement("button");
+    remove.textContent="HAPUS";
+    remove.className="danger";
+    remove.addEventListener("click",()=>deleteProduct(product.id,product.name));
+
+    actions.append(edit,remove);
+    card.append(title,detail,description,actions);
+    $("productList").append(card);
+  });
+}
+
+function editProduct(product){
+  $("productId").value=product.id;
+  $("productName").value=product.name;
+  $("division").value=product.division||"FIKA GAMES";
+  $("description").value=product.description||"";
+  $("imageUrl").value=product.image_url||"";
+  $("status").value=product.status||"development";
+  $("formTitle").textContent="Edit Produk";
+  $("saveButton").textContent="UPDATE PRODUK";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function deleteProduct(id,name){
+  if(!confirm("Hapus produk "+name+"?"))return;
+
+  const {error}=await supabase.from("products").delete().eq("id",id);
+
+  if(error){
+    alert("Gagal menghapus: "+error.message);
+    return;
+  }
+
+  showMessage("Produk berhasil dihapus.");
+  await loadProducts();
+}
+
+checkAdmin();
+</script>
+</body>
+</html>
