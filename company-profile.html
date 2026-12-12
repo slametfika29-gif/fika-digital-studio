@@ -4,252 +4,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Company Profile FIKA DIGITAL STUDIO - Independent Digital Product & Game Development Studio.">
+<meta name="description" content="Company Profile FIKA DIGITAL STUDIO">
 <title>Company Profile | FIKA DIGITAL STUDIO</title>
 <link rel="stylesheet" href="style.css">
-
 <style>
-:root {
-  --navy: #101b35;
-  --blue: #287bfa;
-  --cyan: #16c8d8;
-  --purple: #8b5cf6;
-}
-
-* {
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-}
-
-.company-hero {
-  min-height: 570px;
-  padding: 110px 8%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background:
-    radial-gradient(circle at 85% 20%, rgba(40,123,250,.35), transparent 35%),
-    linear-gradient(135deg, #101b35, #172c50);
-  color: white;
-}
-
-.company-hero .eyebrow {
-  color: var(--cyan);
-  font-weight: bold;
-  letter-spacing: 3px;
-  font-size: 13px;
-}
-
-.company-hero h1 {
-  font-size: clamp(38px, 7vw, 76px);
-  line-height: 1.1;
-  margin: 22px 0;
-  max-width: 850px;
-}
-
-.company-hero h1 span {
-  color: var(--cyan);
-}
-
-.company-hero p {
-  max-width: 700px;
-  line-height: 1.9;
-  font-size: 17px;
-  color: #dce7f8;
-}
-
-.company-section {
-  padding: 75px 8%;
-}
-
-.company-section.dark {
-  background: #101b35;
-  color: white;
-}
-
-.company-heading {
-  text-align: center;
-  margin-bottom: 42px;
-}
-
-.company-heading h2 {
-  font-size: clamp(27px, 4vw, 40px);
-  margin-bottom: 12px;
-}
-
-.company-heading p {
-  max-width: 700px;
-  margin: auto;
-  line-height: 1.8;
-  opacity: .8;
-}
-
-.company-intro {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 45px;
-  align-items: center;
-}
-
-.company-intro h2 {
-  font-size: 34px;
-}
-
-.company-intro p {
-  line-height: 1.9;
-}
-
-.company-highlight {
-  padding: 32px;
-  border-radius: 20px;
-  background: linear-gradient(135deg, #172c50, #203e70);
-  color: white;
-}
-
-.company-highlight h3 {
-  color: var(--cyan);
-}
-
-.company-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 22px;
-}
-
-.company-card {
-  padding: 27px;
-  border-radius: 17px;
-  background: rgba(40,123,250,.07);
-  border: 1px solid rgba(40,123,250,.18);
-  transition: .3s;
-}
-
-.company-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--blue);
-}
-
-.company-card h3 {
-  margin-top: 0;
-}
-
-.company-card p {
-  line-height: 1.8;
-}
-
-.company-number {
-  color: var(--cyan);
-  font-size: 28px;
-  font-weight: bold;
-  margin-bottom: 15px;
-}
-
-.company-process {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 18px;
-  text-align: center;
-}
-
-.process-item {
-  padding: 25px 15px;
-  border: 1px solid rgba(255,255,255,.15);
-  border-radius: 15px;
-}
-
-.process-item h3 {
-  color: var(--cyan);
-}
-
-.company-cta {
-  padding: 75px 8%;
-  text-align: center;
-  background: linear-gradient(135deg, #172c50, #101b35);
-  color: white;
-}
-
-.company-cta h2 {
-  font-size: clamp(28px, 5vw, 43px);
-}
-
-.company-cta p {
-  line-height: 1.8;
-}
-
-.company-cta .button {
-  display: inline-block;
-  margin: 12px 7px;
-}
-
-.company-footer {
-  padding: 35px 5%;
-  text-align: center;
-  background: #0a1225;
-  color: white;
-  line-height: 1.8;
-}
-
-@media(max-width: 750px) {
-  .company-hero {
-    padding: 85px 6%;
-    min-height: 480px;
-  }
-
-  .company-section {
-    padding: 55px 6%;
-  }
-
-  .company-intro {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-}
+:root{--navy:#101b35;--blue:#287bfa;--cyan:#16c8d8}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0}
+.company-hero{min-height:570px;padding:110px 8%;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 85% 20%,rgba(40,123,250,.35),transparent 35%),linear-gradient(135deg,#101b35,#172c50);color:white}
+.eyebrow{color:var(--cyan);font-weight:bold;letter-spacing:3px;font-size:13px}
+.company-hero h1{font-size:clamp(38px,7vw,76px);line-height:1.1;margin:22px 0;max-width:850px}
+.company-hero h1 span{color:var(--cyan)}
+.company-hero p{max-width:700px;line-height:1.9;font-size:17px;color:#dce7f8}
+.company-section{padding:75px 8%}
+.company-section.dark{background:#101b35;color:white}
+.company-heading{text-align:center;margin-bottom:42px}
+.company-heading h2{font-size:clamp(27px,4vw,40px);margin-bottom:12px}
+.company-heading p{max-width:700px;margin:auto;line-height:1.8;opacity:.8}
+.company-intro{display:grid;grid-template-columns:1.2fr 1fr;gap:45px;align-items:center}
+.company-intro h2{font-size:34px}
+.company-intro p{line-height:1.9}
+.company-highlight{padding:32px;border-radius:20px;background:linear-gradient(135deg,#172c50,#203e70);color:white}
+.company-highlight h3{color:var(--cyan)}
+.company-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.company-card{padding:27px;border-radius:17px;background:rgba(40,123,250,.07);border:1px solid rgba(40,123,250,.18);transition:.3s}
+.company-card:hover{transform:translateY(-6px);border-color:var(--blue)}
+.company-card h3{margin-top:0}
+.company-card p{line-height:1.8}
+.company-number{color:var(--cyan);font-size:28px;font-weight:bold;margin-bottom:15px}
+.company-process{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;text-align:center}
+.process-item{padding:25px 15px;border:1px solid rgba(255,255,255,.15);border-radius:15px}
+.process-item h3{color:var(--cyan)}
+.company-cta{padding:75px 8%;text-align:center;background:linear-gradient(135deg,#172c50,#101b35);color:white}
+.company-cta h2{font-size:clamp(28px,5vw,43px)}
+.company-cta p{line-height:1.8}
+.company-cta .button{display:inline-block;margin:12px 7px}
+.company-footer{padding:35px 5%;text-align:center;background:#0a1225;color:white;line-height:1.8}
+.product-status{color:var(--cyan);font-weight:bold}
+.loading{opacity:.7;text-align:center;padding:20px}
+@media(max-width:750px){.company-hero{padding:85px 6%;min-height:480px}.company-section{padding:55px 6%}.company-intro{grid-template-columns:1fr;gap:25px}}
 </style>
 </head>
-
 <body>
 
 <header>
   <div class="brand">
-    <img src="logo-fika-transparan.svg"
-         alt="FIKA DIGITAL STUDIO"
-         style="width:220px;height:auto;">
+    <img src="logo-fika-transparan.svg" alt="FIKA DIGITAL STUDIO" style="width:220px;height:auto;">
   </div>
-
- 
-<nav>
-  <a href="index.html#beranda">Beranda</a>
-  <a href="index.html#profil">Profil</a>
-  <a href="index.html#divisi">Divisi</a>
-  <a href="produk.html">Produk</a>
-  <a href="company-profile.html">Company Profile</a>
-  <a href="portfolio.html">Portfolio</a>
-  <a href="index.html#kontak">Kontak</a>
-</nav>
-
+  <nav>
+    <a href="index.html#beranda">Beranda</a>
+    <a href="index.html#profil">Profil</a>
+    <a href="index.html#divisi">Divisi</a>
+    <a href="produk.html">Produk</a>
+    <a href="company-profile.html">Company Profile</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="index.html#kontak">Kontak</a>
+  </nav>
 </header>
 
 <main>
-
 <section class="company-hero">
   <div class="eyebrow">OFFICIAL COMPANY PROFILE • EST. 2026</div>
-
-  <h1>
-    Building Digital<br>
-    <span>Experiences.</span>
-  </h1>
-
-  <p>
-    FIKA DIGITAL STUDIO adalah studio pengembangan produk digital
-    independen yang berfokus pada teknologi, aplikasi, game,
-    pendidikan, dan solusi kreatif untuk Indonesia dan dunia.
-  </p>
-
-  <div style="margin-top:25px;">
+  <h1>Building Digital<br><span>Experiences.</span></h1>
+  <p id="heroDescription">FIKA DIGITAL STUDIO adalah studio pengembangan produk digital independen yang berfokus pada teknologi, aplikasi, game, pendidikan, dan solusi kreatif untuk Indonesia dan dunia.</p>
+  <div style="margin-top:25px">
     <a class="button" href="#tentang">Explore Our Studio</a>
     <a class="button button-outline" href="produk.html">Our Products</a>
   </div>
@@ -259,29 +77,14 @@ body {
   <div class="company-intro">
     <div>
       <h2>Who We Are</h2>
-      <p>
-        FIKA DIGITAL STUDIO merupakan studio digital independen
-        yang dibangun dengan semangat kreativitas, inovasi,
-        dan pengembangan teknologi.
-      </p>
-      <p>
-        Kami mengembangkan berbagai gagasan menjadi produk digital
-        yang memiliki nilai guna, mudah diakses, dan mampu
-        memberikan kontribusi positif bagi masyarakat.
-      </p>
-      <p>
-        Fokus kami mencakup pengembangan aplikasi, game,
-        teknologi pendidikan, perangkat produktivitas,
-        serta solusi digital untuk bisnis dan organisasi.
-      </p>
+      <p id="companyDescription">FIKA DIGITAL STUDIO merupakan studio digital independen yang dibangun dengan semangat kreativitas, inovasi, dan pengembangan teknologi.</p>
     </div>
-
     <div class="company-highlight">
       <h3>OUR IDENTITY</h3>
-      <h2>FIKA DIGITAL STUDIO</h2>
+      <h2 id="companyName">FIKA DIGITAL STUDIO</h2>
       <p>Independent Digital Product & Game Development Studio.</p>
-      <p><strong>Tagline:</strong> Create. Innovate. Inspire.</p>
-      <p><strong>Base:</strong> Indonesia</p>
+      <p><strong>Tagline:</strong> <span id="companyTagline">Create. Innovate. Inspire.</span></p>
+      <p><strong>Base:</strong> <span id="companyAddress">Indonesia</span></p>
       <p><strong>Market:</strong> Indonesia & Global</p>
     </div>
   </div>
@@ -292,32 +95,18 @@ body {
     <h2>Vision & Mission</h2>
     <p>Arah dan komitmen kami dalam membangun masa depan digital.</p>
   </div>
-
   <div class="company-grid">
     <div class="company-card">
       <h3>OUR VISION</h3>
-      <p>
-        Menjadi studio digital independen yang profesional,
-        inovatif, dan mampu menghasilkan produk teknologi
-        berkualitas untuk Indonesia dan pasar global.
-      </p>
+      <p id="companyVision">Menjadi studio digital independen yang profesional, inovatif, dan mampu menghasilkan produk teknologi berkualitas untuk Indonesia dan pasar global.</p>
     </div>
-
     <div class="company-card">
       <h3>OUR MISSION</h3>
-      <p>
-        Mengembangkan produk digital yang bermanfaat,
-        menghadirkan solusi kreatif, mengintegrasikan teknologi,
-        serta membangun ekosistem produk yang berkelanjutan.
-      </p>
+      <p id="companyMission">Mengembangkan produk digital yang bermanfaat, menghadirkan solusi kreatif, mengintegrasikan teknologi, serta membangun ekosistem produk yang berkelanjutan.</p>
     </div>
-
     <div class="company-card">
       <h3>OUR VALUES</h3>
-      <p>
-        Creativity, Innovation, Integrity, Quality,
-        Collaboration, dan Continuous Improvement.
-      </p>
+      <p>Creativity, Innovation, Integrity, Quality, Collaboration, dan Continuous Improvement.</p>
     </div>
   </div>
 </section>
@@ -327,79 +116,25 @@ body {
     <h2>Our Divisions</h2>
     <p>Enam bidang utama dalam ekosistem FIKA DIGITAL STUDIO.</p>
   </div>
-
   <div class="company-grid">
-    <div class="company-card">
-      <div class="company-number">01</div>
-      <h3>FIKA GAMES</h3>
-      <p>Pengembangan game Android, PC, dan pengalaman interaktif.</p>
-    </div>
-
-    <div class="company-card">
-      <div class="company-number">02</div>
-      <h3>FIKA EDU</h3>
-      <p>Teknologi pendidikan, platform asesmen, dan aplikasi pembelajaran.</p>
-    </div>
-
-    <div class="company-card">
-      <div class="company-number">03</div>
-      <h3>FIKA BUSINESS</h3>
-      <p>Solusi digital untuk usaha, administrasi, dan organisasi.</p>
-    </div>
-
-    <div class="company-card">
-      <div class="company-number">04</div>
-      <h3>FIKA TOOLS</h3>
-      <p>Perangkat digital dan aplikasi produktivitas.</p>
-    </div>
-
-    <div class="company-card">
-      <div class="company-number">05</div>
-      <h3>FIKA CREATIVE</h3>
-      <p>Desain visual, identitas merek, dan konten kreatif.</p>
-    </div>
-
-    <div class="company-card">
-      <div class="company-number">06</div>
-      <h3>FIKA GROWTH</h3>
-      <p>Strategi pengembangan, operasional, dan pemasaran digital.</p>
-    </div>
+    <div class="company-card"><div class="company-number">01</div><h3>FIKA GAMES</h3><p id="divisionGames">Pengembangan game Android, PC, dan pengalaman interaktif.</p></div>
+    <div class="company-card"><div class="company-number">02</div><h3>FIKA EDU</h3><p id="divisionEdu">Teknologi pendidikan, platform asesmen, dan aplikasi pembelajaran.</p></div>
+    <div class="company-card"><div class="company-number">03</div><h3>FIKA BUSINESS</h3><p id="divisionBusiness">Solusi digital untuk usaha, administrasi, dan organisasi.</p></div>
+    <div class="company-card"><div class="company-number">04</div><h3>FIKA TOOLS</h3><p id="divisionTools">Perangkat digital dan aplikasi produktivitas.</p></div>
+    <div class="company-card"><div class="company-number">05</div><h3>FIKA CREATIVE</h3><p id="divisionCreative">Desain visual, identitas merek, dan konten kreatif.</p></div>
+    <div class="company-card"><div class="company-number">06</div><h3>FIKA GROWTH</h3><p id="divisionGrowth">Strategi pengembangan, operasional, dan pemasaran digital.</p></div>
   </div>
 </section>
 
 <section class="company-section dark" id="portofolio">
   <div class="company-heading">
     <h2>Our Digital Products</h2>
-    <p>Beberapa inisiatif produk digital yang sedang kami kembangkan.</p>
+    <p>Produk digital dalam ekosistem FIKA DIGITAL STUDIO.</p>
   </div>
-
-  <div class="company-grid">
-    <div class="company-card">
-      <h3>FIKA ASSESSMENT</h3>
-      <p>Platform ujian digital dan evaluasi pendidikan.</p>
-      <p><strong>Status:</strong> Dalam Pengembangan</p>
-    </div>
-
-    <div class="company-card">
-      <h3>GARUDA ADVENTURE</h3>
-      <p>Game petualangan edukatif bertema Pramuka.</p>
-      <p><strong>Status:</strong> Dalam Pengembangan</p>
-    </div>
-
-    <div class="company-card">
-      <h3>FIKA BUSINESS</h3>
-      <p>Solusi aplikasi digital untuk kebutuhan bisnis.</p>
-      <p><strong>Status:</strong> Dalam Pengembangan</p>
-    </div>
-
-    <div class="company-card">
-      <h3>FIKA PDF TOOLS</h3>
-      <p>Perangkat bantu pengelolaan dokumen digital.</p>
-      <p><strong>Status:</strong> Dalam Pengembangan</p>
-    </div>
+  <div class="company-grid" id="companyProducts">
+    <p class="loading">Memuat produk...</p>
   </div>
-
-  <div style="text-align:center;margin-top:35px;">
+  <div style="text-align:center;margin-top:35px">
     <a class="button" href="produk.html">Explore All Products</a>
   </div>
 </section>
@@ -409,59 +144,138 @@ body {
     <h2>How We Build</h2>
     <p>Prinsip kerja dalam mengembangkan gagasan menjadi produk digital.</p>
   </div>
-
   <div class="company-process">
-    <div class="process-item">
-      <h3>01. Discover</h3>
-      <p>Memahami kebutuhan dan menemukan peluang.</p>
-    </div>
-
-    <div class="process-item">
-      <h3>02. Design</h3>
-      <p>Merancang konsep dan pengalaman pengguna.</p>
-    </div>
-
-    <div class="process-item">
-      <h3>03. Develop</h3>
-      <p>Membangun dan mengembangkan produk.</p>
-    </div>
-
-    <div class="process-item">
-      <h3>04. Improve</h3>
-      <p>Menguji, mengevaluasi, dan menyempurnakan.</p>
-    </div>
+    <div class="process-item"><h3>01. Discover</h3><p>Memahami kebutuhan dan menemukan peluang.</p></div>
+    <div class="process-item"><h3>02. Design</h3><p>Merancang konsep dan pengalaman pengguna.</p></div>
+    <div class="process-item"><h3>03. Develop</h3><p>Membangun dan mengembangkan produk.</p></div>
+    <div class="process-item"><h3>04. Improve</h3><p>Menguji, mengevaluasi, dan menyempurnakan.</p></div>
   </div>
 </section>
 
 <section class="company-cta" id="kontak">
   <h2>Let's Create Something Great.</h2>
-  <p>
-    Kami terbuka untuk kolaborasi, kemitraan,
-    dan pengembangan proyek digital.
-  </p>
-
-  <a class="button"
-     href="https://wa.me/6282377185097"
-     target="_blank"
-     rel="noopener">
-    Contact via WhatsApp
-  </a>
-
-  <a class="button button-outline"
-     href="mailto:slamet.fika29@guru.smp.belajar.id">
-    Send an Email
-  </a>
+  <p>Kami terbuka untuk kolaborasi, kemitraan, dan pengembangan proyek digital.</p>
+  <a class="button" id="whatsappLink" href="https://wa.me/6282377185097" target="_blank" rel="noopener">Contact via WhatsApp</a>
+  <a class="button button-outline" id="emailLink" href="mailto:slamet.fika29@guru.smp.belajar.id">Send an Email</a>
 </section>
-
 </main>
 
 <footer class="company-footer">
-  <h3>FIKA DIGITAL STUDIO</h3>
-  <p>Create. Innovate. Inspire.</p>
+  <h3 id="footerName">FIKA DIGITAL STUDIO</h3>
+  <p id="footerTagline">Create. Innovate. Inspire.</p>
   <p>Independent Digital Product & Game Development Studio</p>
   <p>Indonesia • Serving the World</p>
   <p>© 2026 FIKA DIGITAL STUDIO. All Rights Reserved.</p>
 </footer>
+
+<script type="module">
+import { supabase } from "./supabase-config.js";
+
+const fields = {
+  company_name:"companyName",
+  company_tagline:"companyTagline",
+  company_description:"companyDescription",
+  company_vision:"companyVision",
+  company_mission:"companyMission",
+  division_games:"divisionGames",
+  division_edu:"divisionEdu",
+  division_business:"divisionBusiness",
+  division_tools:"divisionTools",
+  division_creative:"divisionCreative",
+  division_growth:"divisionGrowth",
+  company_email:"emailLink",
+  company_whatsapp:"whatsappLink",
+  company_address:"companyAddress"
+};
+
+async function loadCompanyProfile(){
+  const {data,error}=await supabase.from("site_content").select("*");
+
+  if(error){
+    console.error("Gagal memuat profil:",error.message);
+    return;
+  }
+
+  const values=Object.fromEntries((data||[]).map(item=>[
+    item.content_key,item.content_value
+  ]));
+
+  Object.entries(fields).forEach(([key,id])=>{
+    const value=values[key];
+    if(!value)return;
+
+    const element=document.getElementById(id);
+    if(!element)return;
+
+    if(key==="company_email"){
+      element.href="mailto:"+value;
+    }else if(key==="company_whatsapp"){
+      const number=value.replace(/\D/g,"");
+      element.href="https://wa.me/"+number;
+    }else{
+      element.textContent=value;
+    }
+  });
+
+  const name=values.company_name||"FIKA DIGITAL STUDIO";
+  const tagline=values.company_tagline||"Create. Innovate. Inspire.";
+
+  document.title="Company Profile | "+name;
+  document.getElementById("footerName").textContent=name;
+  document.getElementById("footerTagline").textContent=tagline;
+
+  if(values.company_description){
+    document.getElementById("heroDescription").textContent=values.company_description;
+  }
+}
+
+async function loadCompanyProducts(){
+  const container=document.getElementById("companyProducts");
+
+  const {data,error}=await supabase.from("products")
+    .select("name,division,description,status")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    container.textContent="Produk belum dapat dimuat.";
+    console.error(error.message);
+    return;
+  }
+
+  container.replaceChildren();
+
+  if(!data||!data.length){
+    container.textContent="Belum ada produk.";
+    return;
+  }
+
+  data.forEach(product=>{
+    const card=document.createElement("div");
+    card.className="company-card";
+
+    const title=document.createElement("h3");
+    title.textContent=product.name;
+
+    const description=document.createElement("p");
+    description.textContent=product.description||"Produk digital FIKA DIGITAL STUDIO.";
+
+    const division=document.createElement("p");
+    division.textContent=product.division||"FIKA DIGITAL STUDIO";
+
+    const status=document.createElement("p");
+    status.className="product-status";
+    status.textContent="Status: "+(
+      product.status==="active"?"Aktif":
+      product.status==="completed"?"Selesai":"Dalam Pengembangan"
+    );
+
+    card.append(title,division,description,status);
+    container.append(card);
+  });
+}
+
+await Promise.all([loadCompanyProfile(),loadCompanyProducts()]);
+</script>
 
 </body>
 </html>
