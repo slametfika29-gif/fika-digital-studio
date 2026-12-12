@@ -1,106 +1,268 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FIKA DIGITAL STUDIO | Admin Dashboard</title>
+<meta name="theme-color" content="#101b35">
+<title>Admin Panel | FIKA DIGITAL STUDIO</title>
+
 <style>
+:root{
+  --bg:#0b1428;
+  --panel:#152440;
+  --panel2:#1c2e4d;
+  --border:#304363;
+  --blue:#287bfa;
+  --cyan:#16c8d8;
+  --purple:#8b5cf6;
+  --green:#16a36b;
+  --red:#dc3545;
+  --text:#fff;
+  --muted:#aab8d0;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#101b35;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px 5%;background:#192847;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.brand{font-weight:bold;color:#16c8d8;letter-spacing:1px}
-button{padding:11px 17px;border:0;border-radius:7px;background:#287bfa;color:white;cursor:pointer;font-weight:bold;margin:3px}
-button.danger{background:#dc3545}
-button.secondary{background:#405477}
-button.success{background:#16865b}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  position:sticky;top:0;z-index:10;
+  padding:17px 5%;background:#152440;
+  border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;flex-wrap:wrap;
+}
+.brand{font-weight:bold;color:var(--cyan);letter-spacing:1px}
+main{max-width:1250px;margin:30px auto;padding:0 20px}
+h1{font-size:27px;margin:0 0 8px}
+h2{font-size:20px}
+h3{font-size:17px}
+.muted{color:var(--muted)}
+.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:13px;padding:22px;margin:18px 0;
+}
+button{
+  padding:11px 16px;border:0;border-radius:7px;
+  background:var(--blue);color:white;font-weight:bold;
+  cursor:pointer;margin:3px;
+}
+button:hover{filter:brightness(1.12)}
 button:disabled{opacity:.5;cursor:not-allowed}
-main{max-width:1100px;margin:35px auto;padding:0 20px}
-h1{font-size:27px}
-.muted{color:#aab8d0}
-.panel{background:#192847;border:1px solid #344665;border-radius:12px;padding:22px;margin:20px 0}
-input,textarea,select{width:100%;padding:12px;margin:7px 0 15px;background:#101b35;color:white;border:1px solid #405477;border-radius:7px}
+button.danger{background:var(--red)}
+button.secondary{background:#405477}
+button.success{background:var(--green)}
+input,textarea,select{
+  width:100%;padding:12px;margin:7px 0 15px;
+  background:var(--bg);color:white;
+  border:1px solid #405477;border-radius:7px;
+  font:inherit;
+}
 label{font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.item{padding:17px;background:#223454;border-radius:9px;margin:12px 0;overflow-wrap:anywhere}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.message{margin:15px 0;color:#16c8d8}
-#loginSection{max-width:420px;margin:70px auto}
-#dashboardSection{display:none}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
-.tab.active{background:#16c8d8;color:#101b35}
+textarea{resize:vertical}
+.grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;margin:22px 0;
+}
+.stat{
+  background:var(--panel);border:1px solid var(--border);
+  padding:20px;border-radius:12px;
+}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:28px;margin-top:12px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:22px 0}
+.tab.active{background:var(--cyan);color:#101b35}
 .tab-content{display:none}
 .tab-content.active{display:block}
-.preview{max-width:150px;max-height:100px;object-fit:cover;border-radius:8px;margin-top:8px}
-.status{display:inline-block;padding:5px 10px;background:#405477;border-radius:20px;font-size:12px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}header{padding:18px}main{margin-top:20px}}
+.item{
+  padding:17px;background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:10px;margin:12px 0;
+  overflow-wrap:anywhere;
+}
+.actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.actions select{max-width:160px;margin:3px}
+.message{margin:13px 0;color:var(--cyan);line-height:1.5}
+.status{
+  display:inline-block;padding:5px 10px;
+  background:#405477;border-radius:20px;font-size:12px;
+}
+.status-new{background:#8b5cf6}
+.status-done{background:#16865b}
+.preview{max-width:150px;max-height:100px;object-fit:cover;border-radius:8px}
+a{color:var(--cyan)}
+#loginSection{max-width:430px;margin:65px auto}
+#dashboardSection{display:none}
+#notification{
+  display:none;background:#3b2d0b;color:#ffe09a;
+  padding:12px;border-radius:8px;margin:15px 0;
+}
+footer{
+  text-align:center;color:var(--muted);
+  padding:30px 10px;font-size:13px;
+}
+@media(max-width:800px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:550px){
+  .grid,.stats{grid-template-columns:1fr}
+  header{padding:15px}
+  main{margin-top:20px}
+  .panel{padding:16px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="brand">FIKA DIGITAL STUDIO</div>
   <div>
+    <div class="brand">FIKA DIGITAL STUDIO</div>
+    <small class="muted">ADMINISTRATION CONTROL PANEL</small>
+  </div>
+  <div class="actions">
     <span id="adminEmail" class="muted"></span>
-    <button id="logoutButton" class="danger" style="display:none">Logout</button>
+    <button id="logoutButton" class="danger" style="display:none">LOGOUT</button>
   </div>
 </header>
 
 <main>
+
 <section id="loginSection" class="panel">
   <h1>Admin Login</h1>
-  <p class="muted">Masuk ke panel administrator.</p>
+  <p class="muted">Masuk ke pusat kendali FIKA DIGITAL STUDIO.</p>
+
   <form id="loginForm">
-    <label>Email</label>
-    <input id="email" type="email" value="slamet.fika29@guru.smp.belajar.id" required>
+    <label>Email Administrator</label>
+    <input id="email" type="email"
+      value="slamet.fika29@guru.smp.belajar.id" required>
+
     <label>Password</label>
-    <input id="password" type="password" required>
+    <input id="password" type="password"
+      placeholder="Masukkan password" required>
+
     <button type="submit" id="loginButton">LOGIN ADMIN</button>
   </form>
   <div id="loginMessage" class="message"></div>
 </section>
 
 <section id="dashboardSection">
-  <h1>Dashboard Admin</h1>
-  <p class="muted">Kelola seluruh konten FIKA DIGITAL STUDIO.</p>
 
-  <div class="tabs">
-    <button class="tab active" data-tab="products">KELOLA PRODUK</button>
-    <button class="tab" data-tab="portfolio">KELOLA PORTFOLIO</button>
-    <button class="tab" data-tab="company">COMPANY PROFILE</button>
-    <button class="tab" data-tab="messages">PESAN MASUK</button>
+  <h1>Dashboard Overview</h1>
+  <p class="muted">Pusat pengelolaan produk, proyek, perusahaan, dan pelanggan.</p>
+
+  <div id="notification"></div>
+
+  <div class="stats">
+    <div class="stat">
+      <small>TOTAL PRODUK</small>
+      <strong id="statProducts">0</strong>
+    </div>
+    <div class="stat">
+      <small>TOTAL PORTFOLIO</small>
+      <strong id="statPortfolio">0</strong>
+    </div>
+    <div class="stat">
+      <small>TOTAL PESAN</small>
+      <strong id="statMessages">0</strong>
+    </div>
+    <div class="stat">
+      <small>PESAN BARU</small>
+      <strong id="statNewMessages">0</strong>
+    </div>
   </div>
 
+  <div class="tabs">
+    <button class="tab active" data-tab="overview">OVERVIEW</button>
+    <button class="tab" data-tab="products">PRODUK</button>
+    <button class="tab" data-tab="portfolio">PORTFOLIO</button>
+    <button class="tab" data-tab="company">COMPANY PROFILE</button>
+    <button class="tab" data-tab="messages">
+      PESAN MASUK <span id="newBadge"></span>
+    </button>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section id="overview" class="tab-content active">
+    <div class="panel">
+      <h2>Selamat Datang di Admin Panel</h2>
+      <p class="muted">
+        Kelola seluruh aktivitas digital FIKA DIGITAL STUDIO
+        melalui satu dashboard.
+      </p>
+      <div class="actions">
+        <button onclick="document.querySelector('[data-tab=products]').click()">
+          KELOLA PRODUK
+        </button>
+        <button onclick="document.querySelector('[data-tab=portfolio]').click()">
+          KELOLA PORTFOLIO
+        </button>
+        <button onclick="document.querySelector('[data-tab=messages]').click()">
+          LIHAT PESAN
+        </button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Informasi Sistem</h2>
+      <p class="muted">Status koneksi database</p>
+      <p id="systemStatus">Memeriksa koneksi...</p>
+      <button class="secondary" id="refreshAll">PERBARUI DASHBOARD</button>
+    </div>
+
+    <div class="panel">
+      <h2>Pesan Terbaru</h2>
+      <div id="recentMessages">Memuat...</div>
+    </div>
+  </section>
+
   <!-- PRODUK -->
-  <section id="products" class="tab-content active">
+  <section id="products" class="tab-content">
     <div class="panel">
       <h2 id="productFormTitle">Tambah Produk Baru</h2>
       <form id="productForm">
         <input type="hidden" id="productId">
+
         <label>Nama Produk</label>
         <input id="productName" required>
+
         <label>Divisi</label>
         <select id="division">
-          <option>FIKA GAMES</option><option>FIKA EDU</option>
-          <option>FIKA BUSINESS</option><option>FIKA TOOLS</option>
-          <option>FIKA CREATIVE</option><option>FIKA GROWTH</option>
+          <option>FIKA GAMES</option>
+          <option>FIKA EDU</option>
+          <option>FIKA BUSINESS</option>
+          <option>FIKA TOOLS</option>
+          <option>FIKA CREATIVE</option>
+          <option>FIKA GROWTH</option>
         </select>
+
         <label>Deskripsi</label>
         <textarea id="description" rows="4"></textarea>
+
         <label>URL Gambar</label>
         <input id="imageUrl" type="url">
+
         <label>Status</label>
         <select id="status">
           <option value="development">Dalam Pengembangan</option>
           <option value="active">Aktif</option>
           <option value="completed">Selesai</option>
         </select>
+
         <button type="submit" id="saveProduct">SIMPAN PRODUK</button>
         <button type="button" class="secondary" id="cancelProduct">RESET</button>
       </form>
       <div id="productMessage" class="message"></div>
     </div>
-    <div class="panel"><h2>Daftar Produk</h2><div id="productList">Memuat...</div></div>
+
+    <div class="panel">
+      <h2>Daftar Produk</h2>
+      <div id="productList">Memuat...</div>
+    </div>
   </section>
 
   <!-- PORTFOLIO -->
@@ -109,54 +271,99 @@ label{font-size:14px}
       <h2 id="portfolioFormTitle">Tambah Portfolio Baru</h2>
       <form id="portfolioForm">
         <input type="hidden" id="portfolioId">
+
         <label>Judul Proyek</label>
         <input id="portfolioTitle" required>
+
         <label>Kategori</label>
         <select id="portfolioCategory">
-          <option>FIKA GAMES</option><option>FIKA EDU</option>
-          <option>FIKA BUSINESS</option><option>FIKA TOOLS</option>
-          <option>FIKA CREATIVE</option><option>FIKA GROWTH</option>
-          <option>Website</option><option>Aplikasi</option>
+          <option>FIKA GAMES</option>
+          <option>FIKA EDU</option>
+          <option>FIKA BUSINESS</option>
+          <option>FIKA TOOLS</option>
+          <option>FIKA CREATIVE</option>
+          <option>FIKA GROWTH</option>
+          <option>Website</option>
+          <option>Aplikasi</option>
         </select>
+
         <label>Deskripsi</label>
         <textarea id="portfolioDescription" rows="4"></textarea>
+
         <label>URL Gambar</label>
         <input id="portfolioImage" type="url">
+
         <label>URL Proyek / Demo</label>
         <input id="portfolioUrl" type="url">
+
         <button type="submit" id="savePortfolio">SIMPAN PORTFOLIO</button>
         <button type="button" class="secondary" id="cancelPortfolio">RESET</button>
       </form>
       <div id="portfolioMessage" class="message"></div>
     </div>
-    <div class="panel"><h2>Daftar Portfolio</h2><div id="portfolioList">Memuat...</div></div>
+
+    <div class="panel">
+      <h2>Daftar Portfolio</h2>
+      <div id="portfolioList">Memuat...</div>
+    </div>
   </section>
 
   <!-- COMPANY PROFILE -->
   <section id="company" class="tab-content">
     <div class="panel">
-      <h2>CMS COMPANY PROFILE</h2>
-      <p class="muted">Kelola informasi perusahaan melalui dashboard.</p>
+      <h2>CMS Company Profile</h2>
+      <p class="muted">Kelola informasi perusahaan.</p>
+
       <form id="companyForm">
-        <label>Nama Studio</label><input id="company_name" required>
-        <label>Tagline</label><input id="company_tagline">
-        <label>Deskripsi Perusahaan</label><textarea id="company_description" rows="4"></textarea>
-        <label>Visi</label><textarea id="company_vision" rows="3"></textarea>
-        <label>Misi</label><textarea id="company_mission" rows="5"></textarea>
+        <label>Nama Studio</label>
+        <input id="company_name" required>
+
+        <label>Tagline</label>
+        <input id="company_tagline">
+
+        <label>Deskripsi Perusahaan</label>
+        <textarea id="company_description" rows="4"></textarea>
+
+        <label>Visi</label>
+        <textarea id="company_vision" rows="3"></textarea>
+
+        <label>Misi</label>
+        <textarea id="company_mission" rows="5"></textarea>
 
         <h3>Enam Divisi Studio</h3>
-        <label>FIKA GAMES</label><textarea id="division_games" rows="2"></textarea>
-        <label>FIKA EDU</label><textarea id="division_edu" rows="2"></textarea>
-        <label>FIKA BUSINESS</label><textarea id="division_business" rows="2"></textarea>
-        <label>FIKA TOOLS</label><textarea id="division_tools" rows="2"></textarea>
-        <label>FIKA CREATIVE</label><textarea id="division_creative" rows="2"></textarea>
-        <label>FIKA GROWTH</label><textarea id="division_growth" rows="2"></textarea>
+
+        <label>FIKA GAMES</label>
+        <textarea id="division_games" rows="2"></textarea>
+
+        <label>FIKA EDU</label>
+        <textarea id="division_edu" rows="2"></textarea>
+
+        <label>FIKA BUSINESS</label>
+        <textarea id="division_business" rows="2"></textarea>
+
+        <label>FIKA TOOLS</label>
+        <textarea id="division_tools" rows="2"></textarea>
+
+        <label>FIKA CREATIVE</label>
+        <textarea id="division_creative" rows="2"></textarea>
+
+        <label>FIKA GROWTH</label>
+        <textarea id="division_growth" rows="2"></textarea>
 
         <h3>Informasi Kontak</h3>
-        <label>Email</label><input id="company_email" type="email">
-        <label>WhatsApp</label><input id="company_whatsapp">
-        <label>Alamat / Lokasi</label><textarea id="company_address" rows="2"></textarea>
-        <button type="submit" id="saveCompany">SIMPAN COMPANY PROFILE</button>
+
+        <label>Email</label>
+        <input id="company_email" type="email">
+
+        <label>WhatsApp</label>
+        <input id="company_whatsapp">
+
+        <label>Alamat / Lokasi</label>
+        <textarea id="company_address" rows="2"></textarea>
+
+        <button type="submit" id="saveCompany">
+          SIMPAN COMPANY PROFILE
+        </button>
       </form>
       <div id="companyMessage" class="message"></div>
     </div>
@@ -166,227 +373,32 @@ label{font-size:14px}
   <section id="messages" class="tab-content">
     <div class="panel">
       <h2>Pesan Pengunjung</h2>
-      <p class="muted">Pesan yang dikirim melalui formulir kontak website.</p>
+      <p class="muted">Kelola pesan yang dikirim melalui formulir kontak.</p>
+
       <button type="button" id="refreshMessages">MUAT ULANG PESAN</button>
       <div id="messageCount" class="message"></div>
       <div id="inboxList">Memuat pesan...</div>
     </div>
   </section>
+
 </section>
 </main>
 
+<footer>
+  © 2026 FIKA DIGITAL STUDIO · Create. Innovate. Inspire.
+</footer>
+
 <script type="module">
 import { supabase } from "./supabase-config.js";
+
 const $ = id => document.getElementById(id);
-const say = (id,text) => $(id).textContent=text;
+const say = (id, text) => $(id).textContent = text;
 
-document.querySelectorAll(".tab").forEach(button=>{
-  button.addEventListener("click",()=>{
-    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
-    document.querySelectorAll(".tab-content").forEach(t=>t.classList.remove("active"));
-    button.classList.add("active");
-    $(button.dataset.tab).classList.add("active");
+let currentUser = null;
+let knownNewMessages = 0;
+let refreshTimer = null;
 
-    if(button.dataset.tab==="company") loadCompany();
-    if(button.dataset.tab==="messages") loadMessages();
-  });
-});
-
-async function checkAdmin(){
-  const {data:{user},error:authError}=await supabase.auth.getUser();
-  if(authError||!user){
-    $("loginSection").style.display="block";
-    $("dashboardSection").style.display="none";
-    $("logoutButton").style.display="none";
-    return;
-  }
-
-  const {data:admin,error}=await supabase.from("admin_users")
-    .select("user_id").eq("user_id",user.id).maybeSingle();
-
-  if(error||!admin){
-    await supabase.auth.signOut();
-    $("loginSection").style.display="block";
-    $("dashboardSection").style.display="none";
-    say("loginMessage","Akun tidak memiliki hak administrator.");
-    return;
-  }
-
-  $("loginSection").style.display="none";
-  $("dashboardSection").style.display="block";
-  $("logoutButton").style.display="inline-block";
-  $("adminEmail").textContent=user.email;
-  await Promise.all([loadProducts(),loadPortfolio(),loadCompany()]);
-}
-
-$("loginForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  $("loginButton").disabled=true;
-  say("loginMessage","Memeriksa akun...");
-  const {error}=await supabase.auth.signInWithPassword({
-    email:$("email").value.trim(),password:$("password").value
-  });
-  $("loginButton").disabled=false;
-  if(error){say("loginMessage","Login gagal: "+error.message);return;}
-  await checkAdmin();
-});
-
-$("logoutButton").addEventListener("click",async()=>{
-  await supabase.auth.signOut();
-  location.reload();
-});
-
-function slugify(value){
-  return value.toLowerCase().normalize("NFD")
-    .replace(/[\u0300-\u036f]/g,"")
-    .replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-}
-
-// PRODUK
-function resetProduct(){
-  $("productForm").reset();
-  $("productId").value="";
-  $("productFormTitle").textContent="Tambah Produk Baru";
-  $("saveProduct").textContent="SIMPAN PRODUK";
-  say("productMessage","");
-}
-$("cancelProduct").addEventListener("click",resetProduct);
-
-$("productForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const name=$("productName").value.trim();
-  const product={
-    name,slug:slugify(name),division:$("division").value,
-    description:$("description").value.trim(),
-    image_url:$("imageUrl").value.trim()||null,
-    status:$("status").value,updated_at:new Date().toISOString()
-  };
-  const id=$("productId").value;
-  $("saveProduct").disabled=true;
-  const result=id
-    ? await supabase.from("products").update(product).eq("id",id)
-    : await supabase.from("products").insert(product);
-  $("saveProduct").disabled=false;
-  if(result.error){say("productMessage","Gagal: "+result.error.message);return;}
-  say("productMessage","Produk berhasil disimpan.");
-  resetProduct();await loadProducts();
-});
-
-async function loadProducts(){
-  $("productList").textContent="Memuat produk...";
-  const {data,error}=await supabase.from("products").select("*")
-    .order("created_at",{ascending:false});
-  if(error){$("productList").textContent=error.message;return;}
-  $("productList").replaceChildren();
-  if(!data.length){$("productList").textContent="Belum ada produk.";return;}
-
-  data.forEach(p=>{
-    const card=document.createElement("div");card.className="item";
-    const title=document.createElement("h3");title.textContent=p.name;
-    const info=document.createElement("p");info.className="muted";
-    info.textContent=(p.division||"-")+" | "+p.status;
-    const desc=document.createElement("p");desc.textContent=p.description||"-";
-
-    const edit=document.createElement("button");edit.textContent="EDIT";
-    edit.onclick=()=>{
-      $("productId").value=p.id;$("productName").value=p.name;
-      $("division").value=p.division||"FIKA GAMES";
-      $("description").value=p.description||"";
-      $("imageUrl").value=p.image_url||"";$("status").value=p.status||"development";
-      $("productFormTitle").textContent="Edit Produk";
-      $("saveProduct").textContent="UPDATE PRODUK";
-      document.querySelector('[data-tab="products"]').click();
-      window.scrollTo({top:0,behavior:"smooth"});
-    };
-
-    const del=document.createElement("button");del.textContent="HAPUS";del.className="danger";
-    del.onclick=async()=>{
-      if(!confirm("Hapus produk "+p.name+"?"))return;
-      const {error}=await supabase.from("products").delete().eq("id",p.id);
-      if(error)alert(error.message);else loadProducts();
-    };
-    card.append(title,info,desc,edit,del);
-    $("productList").append(card);
-  });
-}
-
-// PORTFOLIO
-function resetPortfolio(){
-  $("portfolioForm").reset();$("portfolioId").value="";
-  $("portfolioFormTitle").textContent="Tambah Portfolio Baru";
-  $("savePortfolio").textContent="SIMPAN PORTFOLIO";
-  say("portfolioMessage","");
-}
-$("cancelPortfolio").addEventListener("click",resetPortfolio);
-
-$("portfolioForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const project={
-    title:$("portfolioTitle").value.trim(),
-    category:$("portfolioCategory").value,
-    description:$("portfolioDescription").value.trim(),
-    image_url:$("portfolioImage").value.trim()||null,
-    project_url:$("portfolioUrl").value.trim()||null
-  };
-  const id=$("portfolioId").value;
-  $("savePortfolio").disabled=true;
-  const result=id
-    ? await supabase.from("portfolio").update(project).eq("id",id)
-    : await supabase.from("portfolio").insert(project);
-  $("savePortfolio").disabled=false;
-  if(result.error){say("portfolioMessage","Gagal: "+result.error.message);return;}
-  say("portfolioMessage","Portfolio berhasil disimpan.");
-  resetPortfolio();await loadPortfolio();
-});
-
-async function loadPortfolio(){
-  $("portfolioList").textContent="Memuat portfolio...";
-  const {data,error}=await supabase.from("portfolio").select("*")
-    .order("created_at",{ascending:false});
-  if(error){$("portfolioList").textContent=error.message;return;}
-  $("portfolioList").replaceChildren();
-  if(!data.length){$("portfolioList").textContent="Belum ada portfolio.";return;}
-
-  data.forEach(p=>{
-    const card=document.createElement("div");card.className="item";
-    const title=document.createElement("h3");title.textContent=p.title;
-    const category=document.createElement("p");category.className="muted";
-    category.textContent=p.category||"-";
-    const desc=document.createElement("p");desc.textContent=p.description||"-";
-    card.append(title,category,desc);
-
-    if(p.image_url){
-      const img=document.createElement("img");img.src=p.image_url;
-      img.alt=p.title;img.className="preview";img.onerror=()=>img.remove();
-      card.append(img);
-    }
-
-    const edit=document.createElement("button");edit.textContent="EDIT";
-    edit.onclick=()=>{
-      $("portfolioId").value=p.id;$("portfolioTitle").value=p.title;
-      $("portfolioCategory").value=p.category||"Website";
-      $("portfolioDescription").value=p.description||"";
-      $("portfolioImage").value=p.image_url||"";
-      $("portfolioUrl").value=p.project_url||"";
-      $("portfolioFormTitle").textContent="Edit Portfolio";
-      $("savePortfolio").textContent="UPDATE PORTFOLIO";
-      document.querySelector('[data-tab="portfolio"]').click();
-      window.scrollTo({top:0,behavior:"smooth"});
-    };
-
-    const del=document.createElement("button");del.textContent="HAPUS";del.className="danger";
-    del.onclick=async()=>{
-      if(!confirm("Hapus portfolio "+p.title+"?"))return;
-      const {error}=await supabase.from("portfolio").delete().eq("id",p.id);
-      if(error)alert(error.message);else loadPortfolio();
-    };
-    card.append(edit,del);
-    $("portfolioList").append(card);
-  });
-}
-
-// COMPANY PROFILE CMS
-const companyFields=[
+const companyFields = [
   "company_name","company_tagline","company_description",
   "company_vision","company_mission",
   "division_games","division_edu","division_business",
@@ -394,131 +406,486 @@ const companyFields=[
   "company_email","company_whatsapp","company_address"
 ];
 
-async function loadCompany(){
-  say("companyMessage","Memuat Company Profile...");
-  const {data,error}=await supabase.from("site_content").select("*");
-  if(error){say("companyMessage","Gagal memuat: "+error.message);return;}
-  const values=Object.fromEntries(data.map(item=>[item.content_key,item.content_value]));
-  companyFields.forEach(key=>{$(key).value=values[key]||"";});
-  if(!values.company_name)$("company_name").value="FIKA DIGITAL STUDIO";
-  if(!values.company_tagline)$("company_tagline").value="Create. Innovate. Inspire.";
-  say("companyMessage","Data Company Profile siap diedit.");
+function showTab(name) {
+  document.querySelectorAll(".tab").forEach(t => {
+    t.classList.toggle("active", t.dataset.tab === name);
+  });
+  document.querySelectorAll(".tab-content").forEach(s => {
+    s.classList.toggle("active", s.id === name);
+  });
+
+  if (name === "products") loadProducts();
+  if (name === "portfolio") loadPortfolio();
+  if (name === "company") loadCompany();
+  if (name === "messages") loadMessages();
 }
 
-$("companyForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const records=companyFields.map(key=>({
-    content_key:key,
-    content_value:$(key).value.trim(),
-    updated_at:new Date().toISOString()
-  }));
-  $("saveCompany").disabled=true;
-  say("companyMessage","Menyimpan data...");
-  const {error}=await supabase.from("site_content")
-    .upsert(records,{onConflict:"content_key"});
-  $("saveCompany").disabled=false;
-  if(error){say("companyMessage","Gagal menyimpan: "+error.message);return;}
-  say("companyMessage","Company Profile berhasil disimpan ke Supabase.");
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => showTab(button.dataset.tab));
 });
 
-// PESAN MASUK
-async function loadMessages(){
-  const list=$("inboxList");
-  list.textContent="Memuat pesan...";
-  const {data,error}=await supabase.from("contact_messages")
-    .select("*").order("created_at",{ascending:false});
+async function checkAdmin() {
+  const { data: { user }, error: authError } =
+    await supabase.auth.getUser();
 
-  if(error){
-    list.textContent="Gagal memuat pesan: "+error.message;
-    say("messageCount","");
+  if (authError || !user) {
+    $("loginSection").style.display = "block";
+    $("dashboardSection").style.display = "none";
+    $("logoutButton").style.display = "none";
+    if (refreshTimer) clearInterval(refreshTimer);
     return;
   }
 
-  const newCount=data.filter(m=>m.status==="Baru").length;
-  say("messageCount",`Total ${data.length} pesan • ${newCount} pesan baru`);
+  const { data: admin, error } = await supabase
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (error || !admin) {
+    await supabase.auth.signOut();
+    $("loginSection").style.display = "block";
+    $("dashboardSection").style.display = "none";
+    say("loginMessage", "Akun tidak memiliki hak administrator.");
+    return;
+  }
+
+  currentUser = user;
+  $("loginSection").style.display = "none";
+  $("dashboardSection").style.display = "block";
+  $("logoutButton").style.display = "inline-block";
+  $("adminEmail").textContent = user.email;
+
+  await refreshDashboard();
+
+  if (refreshTimer) clearInterval(refreshTimer);
+  refreshTimer = setInterval(refreshDashboard, 60000);
+}
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("loginButton").disabled = true;
+  say("loginMessage", "Memeriksa akun...");
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email: $("email").value.trim(),
+    password: $("password").value
+  });
+
+  $("loginButton").disabled = false;
+
+  if (error) {
+    say("loginMessage", "Login gagal: " + error.message);
+    return;
+  }
+
+  await checkAdmin();
+});
+
+$("logoutButton").addEventListener("click", async () => {
+  if (refreshTimer) clearInterval(refreshTimer);
+  await supabase.auth.signOut();
+  location.reload();
+});
+
+function slugify(value) {
+  return value.toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function makeElement(tag, text, className) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  if (className) el.className = className;
+  return el;
+}
+
+async function refreshDashboard() {
+  await Promise.all([
+    loadProducts(),
+    loadPortfolio(),
+    loadMessages(),
+    loadCompany()
+  ]);
+  say("systemStatus", "Terhubung ke Supabase.");
+}
+
+$("refreshAll").addEventListener("click", refreshDashboard);
+
+// PRODUK
+function resetProduct() {
+  $("productForm").reset();
+  $("productId").value = "";
+  $("productFormTitle").textContent = "Tambah Produk Baru";
+  $("saveProduct").textContent = "SIMPAN PRODUK";
+  say("productMessage", "");
+}
+
+$("cancelProduct").addEventListener("click", resetProduct);
+
+$("productForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const name = $("productName").value.trim();
+  const product = {
+    name,
+    slug: slugify(name),
+    division: $("division").value,
+    description: $("description").value.trim(),
+    image_url: $("imageUrl").value.trim() || null,
+    status: $("status").value,
+    updated_at: new Date().toISOString()
+  };
+
+  const id = $("productId").value;
+  $("saveProduct").disabled = true;
+
+  const result = id
+    ? await supabase.from("products").update(product).eq("id", id)
+    : await supabase.from("products").insert(product);
+
+  $("saveProduct").disabled = false;
+
+  if (result.error) {
+    say("productMessage", "Gagal: " + result.error.message);
+    return;
+  }
+
+  say("productMessage", "Produk berhasil disimpan.");
+  resetProduct();
+  await loadProducts();
+});
+
+async function loadProducts() {
+  const list = $("productList");
+  list.textContent = "Memuat produk...";
+
+  const { data, error } = await supabase
+    .from("products").select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    list.textContent = error.message;
+    return;
+  }
+
+  $("statProducts").textContent = data.length;
   list.replaceChildren();
 
-  if(!data.length){
-    list.textContent="Belum ada pesan dari pengunjung.";
+  if (!data.length) {
+    list.textContent = "Belum ada produk.";
     return;
   }
 
-  data.forEach(m=>{
-    const card=document.createElement("article");
-    card.className="item";
+  data.forEach(p => {
+    const card = makeElement("div", undefined, "item");
+    card.append(makeElement("h3", p.name));
+    card.append(makeElement("p",
+      (p.division || "-") + " | " + (p.status || "-"), "muted"));
+    card.append(makeElement("p", p.description || "-"));
 
-    const title=document.createElement("h3");
-    title.textContent=m.subject||"Tanpa subjek";
-
-    const status=document.createElement("span");
-    status.className="status";
-    status.textContent=m.status||"Baru";
-
-    const name=document.createElement("p");
-    name.textContent="Nama: "+m.name;
-
-    const email=document.createElement("p");
-    email.textContent="Email: "+m.email;
-
-    const date=document.createElement("p");
-    date.className="muted";
-    date.textContent="Dikirim: "+new Date(m.created_at).toLocaleString("id-ID");
-
-    const body=document.createElement("p");
-    body.style.whiteSpace="pre-wrap";
-    body.textContent=m.message;
-
-    const actions=document.createElement("div");
-    actions.className="actions";
-
-    const statusSelect=document.createElement("select");
-    ["Baru","Dibaca","Selesai"].forEach(value=>{
-      const option=document.createElement("option");
-      option.value=value;
-      option.textContent=value;
-      statusSelect.append(option);
-    });
-    statusSelect.value=m.status||"Baru";
-    statusSelect.style.maxWidth="170px";
-    statusSelect.style.margin="3px";
-
-    const update=document.createElement("button");
-    update.textContent="UPDATE STATUS";
-    update.className="success";
-    update.onclick=async()=>{
-      update.disabled=true;
-      const {error}=await supabase.from("contact_messages")
-        .update({status:statusSelect.value}).eq("id",m.id);
-      update.disabled=false;
-      if(error){alert("Gagal mengubah status: "+error.message);return;}
-      await loadMessages();
+    const edit = makeElement("button", "EDIT");
+    edit.onclick = () => {
+      $("productId").value = p.id;
+      $("productName").value = p.name;
+      $("division").value = p.division || "FIKA GAMES";
+      $("description").value = p.description || "";
+      $("imageUrl").value = p.image_url || "";
+      $("status").value = p.status || "development";
+      $("productFormTitle").textContent = "Edit Produk";
+      $("saveProduct").textContent = "UPDATE PRODUK";
+      showTab("products");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    const del=document.createElement("button");
-    del.textContent="HAPUS PESAN";
-    del.className="danger";
-    del.onclick=async()=>{
-      if(!confirm("Hapus pesan dari "+m.name+"?"))return;
-      const {error}=await supabase.from("contact_messages").delete().eq("id",m.id);
-      if(error){alert("Gagal menghapus: "+error.message);return;}
-      await loadMessages();
+    const del = makeElement("button", "HAPUS", "danger");
+    del.onclick = async () => {
+      if (!confirm("Hapus produk " + p.name + "?")) return;
+      const { error } = await supabase.from("products")
+        .delete().eq("id", p.id);
+      if (error) alert(error.message);
+      else loadProducts();
     };
 
-    const reply=document.createElement("a");
-    reply.href="mailto:"+encodeURIComponent(m.email)+
-      "?subject="+encodeURIComponent("Re: "+(m.subject||"Pesan Anda"));
-    reply.textContent="BALAS EMAIL";
-    reply.style.color="#16c8d8";
-    reply.style.padding="12px";
-    reply.style.display="inline-block";
-
-    actions.append(statusSelect,update,del,reply);
-    card.append(title,status,name,email,date,body,actions);
+    card.append(edit, del);
     list.append(card);
   });
 }
 
-$("refreshMessages").addEventListener("click",loadMessages);
+// PORTFOLIO
+function resetPortfolio() {
+  $("portfolioForm").reset();
+  $("portfolioId").value = "";
+  $("portfolioFormTitle").textContent = "Tambah Portfolio Baru";
+  $("savePortfolio").textContent = "SIMPAN PORTFOLIO";
+  say("portfolioMessage", "");
+}
+
+$("cancelPortfolio").addEventListener("click", resetPortfolio);
+
+$("portfolioForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const project = {
+    title: $("portfolioTitle").value.trim(),
+    category: $("portfolioCategory").value,
+    description: $("portfolioDescription").value.trim(),
+    image_url: $("portfolioImage").value.trim() || null,
+    project_url: $("portfolioUrl").value.trim() || null
+  };
+
+  const id = $("portfolioId").value;
+  $("savePortfolio").disabled = true;
+
+  const result = id
+    ? await supabase.from("portfolio").update(project).eq("id", id)
+    : await supabase.from("portfolio").insert(project);
+
+  $("savePortfolio").disabled = false;
+
+  if (result.error) {
+    say("portfolioMessage", "Gagal: " + result.error.message);
+    return;
+  }
+
+  say("portfolioMessage", "Portfolio berhasil disimpan.");
+  resetPortfolio();
+  await loadPortfolio();
+});
+
+async function loadPortfolio() {
+  const list = $("portfolioList");
+  list.textContent = "Memuat portfolio...";
+
+  const { data, error } = await supabase
+    .from("portfolio").select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    list.textContent = error.message;
+    return;
+  }
+
+  $("statPortfolio").textContent = data.length;
+  list.replaceChildren();
+
+  if (!data.length) {
+    list.textContent = "Belum ada portfolio.";
+    return;
+  }
+
+  data.forEach(p => {
+    const card = makeElement("div", undefined, "item");
+    card.append(makeElement("h3", p.title));
+    card.append(makeElement("p", p.category || "-", "muted"));
+    card.append(makeElement("p", p.description || "-"));
+
+    if (p.image_url) {
+      const img = document.createElement("img");
+      img.src = p.image_url;
+      img.alt = p.title;
+      img.className = "preview";
+      img.onerror = () => img.remove();
+      card.append(img);
+    }
+
+    const edit = makeElement("button", "EDIT");
+    edit.onclick = () => {
+      $("portfolioId").value = p.id;
+      $("portfolioTitle").value = p.title;
+      $("portfolioCategory").value = p.category || "Website";
+      $("portfolioDescription").value = p.description || "";
+      $("portfolioImage").value = p.image_url || "";
+      $("portfolioUrl").value = p.project_url || "";
+      $("portfolioFormTitle").textContent = "Edit Portfolio";
+      $("savePortfolio").textContent = "UPDATE PORTFOLIO";
+      showTab("portfolio");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    const del = makeElement("button", "HAPUS", "danger");
+    del.onclick = async () => {
+      if (!confirm("Hapus portfolio " + p.title + "?")) return;
+      const { error } = await supabase.from("portfolio")
+        .delete().eq("id", p.id);
+      if (error) alert(error.message);
+      else loadPortfolio();
+    };
+
+    card.append(edit, del);
+    list.append(card);
+  });
+}
+
+// COMPANY PROFILE
+async function loadCompany() {
+  const { data, error } = await supabase
+    .from("site_content").select("*");
+
+  if (error) {
+    say("companyMessage", "Gagal memuat: " + error.message);
+    return;
+  }
+
+  const values = Object.fromEntries(
+    data.map(item => [item.content_key, item.content_value])
+  );
+
+  companyFields.forEach(key => {
+    $(key).value = values[key] || "";
+  });
+
+  if (!values.company_name)
+    $("company_name").value = "FIKA DIGITAL STUDIO";
+
+  if (!values.company_tagline)
+    $("company_tagline").value = "Create. Innovate. Inspire.";
+
+  say("companyMessage", "Data Company Profile siap diedit.");
+}
+
+$("companyForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const records = companyFields.map(key => ({
+    content_key: key,
+    content_value: $(key).value.trim(),
+    updated_at: new Date().toISOString()
+  }));
+
+  $("saveCompany").disabled = true;
+  say("companyMessage", "Menyimpan data...");
+
+  const { error } = await supabase.from("site_content")
+    .upsert(records, { onConflict: "content_key" });
+
+  $("saveCompany").disabled = false;
+
+  if (error) {
+    say("companyMessage", "Gagal menyimpan: " + error.message);
+    return;
+  }
+
+  say("companyMessage", "Company Profile berhasil disimpan.");
+});
+
+// PESAN MASUK
+async function loadMessages() {
+  const list = $("inboxList");
+  list.textContent = "Memuat pesan...";
+
+  const { data, error } = await supabase
+    .from("contact_messages").select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    list.textContent = "Gagal memuat pesan: " + error.message;
+    return;
+  }
+
+  const newCount = data.filter(m => m.status === "Baru").length;
+
+  $("statMessages").textContent = data.length;
+  $("statNewMessages").textContent = newCount;
+  $("newBadge").textContent = newCount ? "(" + newCount + ")" : "";
+
+  if (newCount > knownNewMessages && knownNewMessages !== 0) {
+    $("notification").style.display = "block";
+    $("notification").textContent =
+      "Ada " + (newCount - knownNewMessages) +
+      " pesan baru dari pengunjung!";
+  }
+
+  knownNewMessages = newCount;
+
+  say("messageCount",
+    "Total " + data.length + " pesan • " + newCount + " pesan baru");
+
+  const recent = $("recentMessages");
+  recent.replaceChildren();
+
+  data.slice(0, 5).forEach(m => {
+    const card = makeElement("div", undefined, "item");
+    card.append(makeElement("strong", m.subject || "Tanpa subjek"));
+    card.append(makeElement("p", m.name + " • " + m.email, "muted"));
+    card.append(makeElement("span", m.status || "Baru", "status"));
+    recent.append(card);
+  });
+
+  if (!data.length) {
+    recent.textContent = "Belum ada pesan terbaru.";
+  }
+
+  list.replaceChildren();
+
+  if (!data.length) {
+    list.textContent = "Belum ada pesan dari pengunjung.";
+    return;
+  }
+
+  data.forEach(m => {
+    const card = makeElement("article", undefined, "item");
+    card.append(makeElement("h3", m.subject || "Tanpa subjek"));
+
+    const status = makeElement("span", m.status || "Baru", "status");
+    if (m.status === "Baru") status.classList.add("status-new");
+    if (m.status === "Selesai") status.classList.add("status-done");
+
+    card.append(status);
+    card.append(makeElement("p", "Nama: " + m.name));
+    card.append(makeElement("p", "Email: " + m.email));
+    card.append(makeElement("p",
+      "Dikirim: " + new Date(m.created_at).toLocaleString("id-ID"),
+      "muted"));
+
+    const body = makeElement("p", m.message);
+    body.style.whiteSpace = "pre-wrap";
+    card.append(body);
+
+    const actions = makeElement("div", undefined, "actions");
+
+    const select = document.createElement("select");
+    ["Baru", "Dibaca", "Selesai"].forEach(value => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      select.append(option);
+    });
+    select.value = m.status || "Baru";
+
+    const update = makeElement("button", "UPDATE STATUS", "success");
+    update.onclick = async () => {
+      update.disabled = true;
+      const { error } = await supabase.from("contact_messages")
+        .update({ status: select.value }).eq("id", m.id);
+      update.disabled = false;
+      if (error) alert("Gagal mengubah status: " + error.message);
+      else loadMessages();
+    };
+
+    const del = makeElement("button", "HAPUS PESAN", "danger");
+    del.onclick = async () => {
+      if (!confirm("Hapus pesan dari " + m.name + "?")) return;
+      const { error } = await supabase.from("contact_messages")
+        .delete().eq("id", m.id);
+      if (error) alert("Gagal menghapus: " + error.message);
+      else loadMessages();
+    };
+
+    const reply = makeElement("a", "BALAS EMAIL");
+    reply.href = "mailto:" + encodeURIComponent(m.email) +
+      "?subject=" + encodeURIComponent("Re: " + (m.subject || "Pesan Anda"));
+    reply.style.padding = "12px";
+
+    actions.append(select, update, del, reply);
+    card.append(actions);
+    list.append(card);
+  });
+}
+
+$("refreshMessages").addEventListener("click", loadMessages);
 
 checkAdmin();
 </script>
