@@ -7,6 +7,7 @@
   <meta name="description" content="Produk digital FIKA DIGITAL STUDIO">
   <title>Produk Digital | FIKA DIGITAL STUDIO</title>
   <link rel="stylesheet" href="style.css">
+
   <style>
     .product-card {
       display: flex;
@@ -42,8 +43,22 @@
     .product-cta .section-desc {
       color: white;
     }
+
+    #product-message {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
   </style>
 </head>
+
 <body>
 
 <header>
@@ -81,41 +96,8 @@
       Kenali produk yang sedang dikembangkan oleh FIKA DIGITAL STUDIO.
     </p>
 
-    <div class="cards">
-
-      <div class="card product-card">
-        <h3>FIKA ASSESSMENT</h3>
-        <span class="product-status">Dalam Pengembangan</span>
-        <p>Platform ujian digital dan evaluasi pendidikan.</p>
-        <p><strong>Divisi:</strong> FIKA EDU</p>
-        <a class="button" href="detail-produk.html?produk=assessment">Lihat Detail</a>
-      </div>
-
-      <div class="card product-card">
-        <h3>GARUDA ADVENTURE</h3>
-        <span class="product-status">Dalam Pengembangan</span>
-        <p>Game petualangan edukatif bertema Pramuka.</p>
-        <p><strong>Divisi:</strong> FIKA GAMES</p>
-        <a class="button" href="detail-produk.html?produk=garuda">Lihat Detail</a>
-      </div>
-
-      <div class="card product-card">
-        <h3>FIKA BUSINESS</h3>
-        <span class="product-status">Dalam Pengembangan</span>
-        <p>Solusi aplikasi digital untuk kebutuhan bisnis.</p>
-        <p><strong>Divisi:</strong> FIKA BUSINESS</p>
-        <a class="button" href="detail-produk.html?produk=business">Lihat Detail</a>
-      </div>
-
-      <div class="card product-card">
-        <h3>FIKA PDF TOOLS</h3>
-        <span class="product-status">Dalam Pengembangan</span>
-        <p>Perangkat bantu pengelolaan dokumen digital.</p>
-        <p><strong>Divisi:</strong> FIKA TOOLS</p>
-        <a class="button" href="detail-produk.html?produk=pdf">Lihat Detail</a>
-      </div>
-
-    </div>
+    <div id="product-message">Memuat produk...</div>
+    <div class="cards" id="product-list"></div>
   </section>
 
   <section class="product-cta">
@@ -134,6 +116,80 @@
   <p>Independent Digital Product & Game Development Studio</p>
   <p>© 2026 FIKA DIGITAL STUDIO. All Rights Reserved.</p>
 </footer>
+
+<script type="module">
+  import { supabase } from "./supabase-config.js";
+
+  const productList = document.getElementById("product-list");
+  const message = document.getElementById("product-message");
+
+  async function loadProducts() {
+    message.textContent = "Memuat produk...";
+
+    const { data, error } = await supabase
+      .from("products")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      message.textContent = "Produk belum dapat dimuat. Silakan coba lagi.";
+      console.error("Supabase error:", error);
+      return;
+    }
+
+    productList.replaceChildren();
+
+    if (!data || data.length === 0) {
+      message.textContent = "Belum ada produk yang tersedia.";
+      return;
+    }
+
+    message.textContent = "";
+
+    data.forEach((product) => {
+      const card = document.createElement("div");
+      card.className = "card product-card";
+
+      if (product.image_url) {
+        const image = document.createElement("img");
+        image.className = "product-image";
+        image.src = product.image_url;
+        image.alt = product.name || "Produk FIKA";
+        image.loading = "lazy";
+        card.appendChild(image);
+      }
+
+      const title = document.createElement("h3");
+      title.textContent = product.name;
+      card.appendChild(title);
+
+      const status = document.createElement("span");
+      status.className = "product-status";
+      status.textContent = product.status || "Dalam Pengembangan";
+      card.appendChild(status);
+
+      const description = document.createElement("p");
+      description.textContent = product.description || "Informasi produk segera hadir.";
+      card.appendChild(description);
+
+      const division = document.createElement("p");
+      const strong = document.createElement("strong");
+      strong.textContent = "Divisi: ";
+      division.append(strong, document.createTextNode(product.division || "-"));
+      card.appendChild(division);
+
+      const button = document.createElement("a");
+      button.className = "button";
+      button.href = "detail-produk.html";
+      button.textContent = "Lihat Detail";
+      card.appendChild(button);
+
+      productList.appendChild(card);
+    });
+  }
+
+  loadProducts();
+</script>
 
 </body>
 </html>
