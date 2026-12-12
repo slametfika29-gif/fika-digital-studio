@@ -1,0 +1,426 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Management — Fika Digital Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#101B35',
+        'electric-blue': '#287BFA',
+        'digital-cyan': '#16C8D8',
+        'creative-purple': '#8B5CF6',
+        'sidebar-bg': '#101B35',
+        'sidebar-surface': '#1B2847',
+        'sidebar-hover': '#25304B',
+        'on-sidebar': '#F1F5FF',
+        'on-sidebar-muted': '#A0AACC',
+        'success': '#0D7A5F',
+        'on-success': '#FFFFFF',
+        'success-container': '#E0F7F0',
+        'on-success-container': '#064E3B',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'info': '#005AC5',
+        'on-info': '#FFFFFF',
+        'info-container': '#D8E2FF',
+        'on-info-container': '#001A43',
+        'light-primary': '#005AC5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8E2FF',
+        'light-on-primary-container': '#001A43',
+        'light-secondary': '#006972',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CBF9FF',
+        'light-on-secondary-container': '#001F23',
+        'light-tertiary': '#6D3BD7',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E9DDFF',
+        'light-on-tertiary-container': '#23005C',
+        'light-background': '#F5F7FB',
+        'light-on-background': '#101B35',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#101B35',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#EEF0FF',
+        'light-surface-container-high': '#DEE2F3',
+        'light-on-surface-variant': '#424754',
+        'light-outline': '#727786',
+        'light-outline-variant': '#DEE2F3',
+        'dark-primary': '#82AAFF',
+        'dark-on-primary': '#001A43',
+        'dark-primary-container': '#004397',
+        'dark-on-primary-container': '#D8E2FF',
+        'dark-secondary': '#3CD9EA',
+        'dark-on-secondary': '#001F23',
+        'dark-secondary-container': '#004F56',
+        'dark-on-secondary-container': '#CBF9FF',
+        'dark-tertiary': '#D0BCFF',
+        'dark-on-tertiary': '#23005C',
+        'dark-tertiary-container': '#5516BE',
+        'dark-on-tertiary-container': '#E9DDFF',
+        'dark-background': '#0B1326',
+        'dark-on-background': '#EEF0FF',
+        'dark-surface': '#101B35',
+        'dark-on-surface': '#EEF0FF',
+        'dark-surface-container-low': '#16223F',
+        'dark-surface-container': '#1E2B4A',
+        'dark-surface-container-high': '#25304B',
+        'dark-on-surface-variant': '#BBC6E8',
+        'dark-outline': '#8690B0',
+        'dark-outline-variant': '#25304B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Encode Sans"', 'sans-serif'],
+        'label': ['"Encode Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;600;700&amp;family=Sora:wght@600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-midnight-navy/50 z-30 hidden lg:hidden"></div>
+
+    <!-- Persistent Midnight Navy Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-[260px] shrink-0 bg-sidebar-bg text-on-sidebar flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:min-h-[1024px] transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <div class="flex items-center justify-between px-2 pt-2">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-electric-blue flex items-center justify-center shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-light-on-primary text-[20px]" aria-hidden="true">deployed_code</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar tracking-tight">FIKA DIGITAL</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-sidebar-muted">Create. Innovate. Inspire.</span>
+            </div>
+          </div>
+          <button type="button" onclick="toggleSidebar()" aria-label="Close navigation" class="lg:hidden text-on-sidebar-muted hover:text-on-sidebar p-1">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm text-on-sidebar-muted uppercase">Core</span>
+            <a href="../dashboard-overview/DashboardOverview.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard Overview</span>
+            </a>
+            <a href="../products-management/ProductsManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Products Management</span>
+            </a>
+            <a href="../portfolio-management/PortfolioManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-sidebar-surface text-on-sidebar border-l-2 border-electric-blue">
+              <span class="material-symbols-outlined text-[20px] text-digital-cyan" aria-hidden="true">work</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Portfolio Management</span>
+            </a>
+            <a href="../company-profile-cms/CompanyProfileCMS.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">web</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Company Profile CMS</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm text-on-sidebar-muted uppercase">Engagement</span>
+            <a href="../messages-inbox/MessagesInbox.html" class="flex items-center justify-between px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+              <span class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Messages Inbox</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">12</span>
+              </span>
+            </a>
+            <a href="../customer-management/CustomerManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Customer Management</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm text-on-sidebar-muted uppercase">Operations &amp; Data</span>
+            <a href="../admin-activity-logs/AdminActivityLogs.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Admin Activity Logs</span>
+            </a>
+            <a href="../reports-csv-export/ReportsCSVExport.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Reports &amp; CSV Export</span>
+            </a>
+            <a href="../database-backup-restore/DatabaseBackupRestore.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">backup</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Database Backup</span>
+            </a>
+            <a href="../admin-settings-profile/AdminSettingsProfile.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Admin Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-sidebar-hover">
+        <div class="flex items-center gap-3 px-3 py-2.5 rounded bg-sidebar-surface">
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Supabase Connected" class="inline-block w-2.5 h-2.5 rounded-full bg-digital-cyan shrink-0"></span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar">Supabase Live</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-sidebar-muted">7 tables synced</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-light-surface border-b border-light-outline-variant sticky top-0 z-20 px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleSidebar()" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Portfolio Management</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hidden sm:inline">Supabase table: <code class="font-mono text-mono-sm">portfolio</code></span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="relative hidden md:flex items-center w-64">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search studio records..." class="w-full pl-9 pr-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm placeholder:text-light-on-surface-variant/60 focus:border-electric-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+          </div>
+          <div class="relative">
+            <button type="button" onclick="toggleNotifications()" aria-label="View notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span class="w-2 h-2 rounded-full bg-electric-blue absolute top-1.5 right-1.5"></span>
+            </button>
+            <div id="notifications-popover" hidden class="absolute right-0 mt-2 w-80 bg-light-surface border border-light-outline-variant rounded-md shadow-lg p-gutter-md z-50">
+              <div class="flex items-center justify-between pb-2 mb-2 border-b border-light-outline-variant">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Recent Notifications</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">3 unread</span>
+              </div>
+              <ul class="flex flex-col gap-2">
+                <li class="p-2 rounded bg-light-surface-container-low">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">New inquiry from <strong>Nordic Cloud Labs</strong> in <code class="font-mono text-mono-sm">contact_messages</code></p>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">4m ago</span>
+                </li>
+                <li class="p-2 rounded bg-light-surface-container-low">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Automated Supabase snapshot completed (142 MB)</p>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">1h ago</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <a href="../admin-settings-profile/AdminSettingsProfile.html" class="flex items-center gap-2.5 pl-2 pr-1 py-1 rounded hover:bg-light-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCiDFywiX2RLe_-96-wsqCFrCvZtJNC65eeqQPzSpTKsjIxilFzOkWcL3EEmEbwOcQ2kdo8-jz4-mgypi211_hZbJ4qqVNaQHCOPR-DZJSi96xpqFVSj4GsbgGw6eMyTPr5M14dWNxr4OG9XnF_2f4BTjfBKY32Wmi8uU7u71_c-Ad8oLBG_7EofuLYgXkbiLXosxefBuPu6JyulMMoB67DIoDFAwo-tmQbZdlWmNLGOg6rPwmM" alt="Astrid Lindqvist" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant">
+            <div class="hidden sm:flex flex-col text-left">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Astrid Lindqvist</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Super Admin</span>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Case Studies &amp; Showcase</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Curate featured client work, deliverables, and live URLs.</p>
+          </div>
+          <button type="button" onclick="openPortfolioModal()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary shadow-sm hover:bg-midnight-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Case Study</span>
+          </button>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap items-center gap-2 border-b border-light-outline-variant pb-3">
+          <button type="button" class="px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">All Projects (14)</button>
+          <button type="button" class="px-3.5 py-1.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">Fintech (5)</button>
+          <button type="button" class="px-3.5 py-1.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">E-Commerce (4)</button>
+          <button type="button" class="px-3.5 py-1.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">Enterprise SaaS (5)</button>
+        </div>
+
+        <!-- Portfolio Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Case Study 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBzrQCqed0acKx344pFTcKu-xHxwYfxiwXYIUaYFy_1-9n3VZjc2AI5wDld8WTCfr8VQCrYIHnAfMyS72NDVtVzR0iKNYQYKyNmjcBFtslbrOJ4lFqJkIeG07NZccrfKbrLtzD1toUF4ktgtnmw3G1XtlU1ze_LV8a096OAcB_DHg8nGgtrDe9NXoJO5OiGmYz5NuZsw-mau0sulV1pLk_0Vlp9dVX9zjoAdLTuFPLpAYBz1u97vMB0Vfg2" alt="Krona Pay Web Platform" class="w-full h-48 object-cover border-b border-light-outline-variant">
+              <div class="p-gutter-lg flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Fintech</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Featured</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Krona Pay Web Platform</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Cross-border treasury dashboard and design system for Nordic B2B settlements.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">Updated Dec 09</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="openPortfolioModal()" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">Edit</button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Case Study 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8QfgMgLVtOKlR-NKlYMlUvWAtxyvyEhU2AG41PDbvAIrCfgRHBlLNY-0r7KpBB2B7SNlcCCVRJ7fSE4opwGlqzoCkVr-PVk2n9V1_49CyL4YUzOyJEL3WWzQCrKlqCrP1QDczDZdovT0cCgIPMg0W5nbni_7g94-Mu70aPx6tiQRx_fFwsBShWB63_lCCYNPSOzGVq59r-MFIDWSiDHDCFG6ju6-BE0QeYvxRk3UIx_nDiYzrrZZ6KhWQLw" alt="Vela Botanicals Storefront" class="w-full h-48 object-cover border-b border-light-outline-variant">
+              <div class="p-gutter-lg flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">E-Commerce</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Published</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Vela Botanicals Storefront</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Headless commerce architecture with custom editorial lookbooks and subscription checkout.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">Updated Dec 04</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="openPortfolioModal()" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">Edit</button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Case Study 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAk7odfl_ww7rpfP68cfyYlTiwkt5s97FsyD2DqYI6PdtFl5wMrVl1aypAJt-Z4_wvziketsHBPrirawxqHgVqAPgIW35sWLmPGYtjtTpH6n0B3UNQmQd4DooC3liquArywMK0pJdRlSG8QeMuI6zg1DX7k2paSNmdZ4oGfSEJ98LXdmnzvbeSJf5v_7sbaF6WUy9BSEu2ru8QACJNlDjAy1YEAh0RfEGiUM2TsRhYAmSHwPsbxZFTv7ZH157yJJsjM" alt="PulseTelemetry Cloud" class="w-full h-48 object-cover border-b border-light-outline-variant">
+              <div class="p-gutter-lg flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Enterprise SaaS</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Draft</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">PulseTelemetry Cloud</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Observability workspace and alert routing console for distributed engineering teams.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">Updated Nov 28</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="openPortfolioModal()" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">Edit</button>
+              </div>
+            </footer>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Portfolio Modal -->
+  <div id="portfolio-modal" hidden class="fixed inset-0 z-50 bg-midnight-navy/50 flex items-center justify-center p-gutter-md">
+    <div class="bg-light-surface border border-light-outline-variant rounded-md shadow-lg w-full max-w-lg overflow-hidden">
+      <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+        <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Edit Case Study</h3>
+        <button type="button" onclick="closePortfolioModal()" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <form onsubmit="event.preventDefault(); closePortfolioModal();" class="p-gutter-lg flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface">Project Title</span>
+          <input type="text" value="Krona Pay Web Platform" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-electric-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface">Summary</span>
+          <textarea rows="3" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-electric-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">Cross-border treasury dashboard and design system for Nordic B2B settlements.</textarea>
+        </label>
+        <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-end gap-gutter-sm">
+          <button type="button" onclick="closePortfolioModal()" class="px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg">Cancel</button>
+          <button type="submit" class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-midnight-navy">Save Case Study</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+    }
+    function openPortfolioModal() { document.getElementById('portfolio-modal').hidden = false; }
+    function closePortfolioModal() { document.getElementById('portfolio-modal').hidden = true; }
+    function toggleNotifications() {
+      const popover = document.getElementById('notifications-popover');
+      if (popover) popover.hidden = !popover.hidden;
+    }
+  </script>
+
+
+</body></html>
