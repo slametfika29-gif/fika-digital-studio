@@ -10,197 +10,48 @@
 
 <style>
 :root {
-  --navy: #101b35;
-  --blue: #287bfa;
-  --cyan: #16c8d8;
-  --purple: #8b5cf6;
+  --navy:#101b35;
+  --blue:#287bfa;
+  --cyan:#16c8d8;
+  --purple:#8b5cf6;
 }
-
-* {
-  box-sizing: border-box;
-  scroll-behavior: smooth;
+*{box-sizing:border-box;scroll-behavior:smooth}
+.portfolio-hero{
+  padding:100px 8%;text-align:center;color:white;
+  background:radial-gradient(circle at 80% 20%,rgba(40,123,250,.4),transparent 35%),linear-gradient(135deg,#101b35,#203e70)
 }
-
-.portfolio-hero {
-  padding: 100px 8%;
-  text-align: center;
-  color: white;
-  background:
-    radial-gradient(circle at 80% 20%, rgba(40,123,250,.4), transparent 35%),
-    linear-gradient(135deg, #101b35, #203e70);
-}
-
-.portfolio-hero .tag {
-  color: var(--cyan);
-  letter-spacing: 3px;
-  font-weight: bold;
-}
-
-.portfolio-hero h1 {
-  font-size: clamp(38px, 7vw, 65px);
-  margin: 20px 0;
-}
-
-.portfolio-hero h1 span {
-  color: var(--cyan);
-}
-
-.portfolio-hero p {
-  max-width: 700px;
-  margin: auto;
-  line-height: 1.9;
-}
-
-.portfolio-section {
-  padding: 75px 8%;
-}
-
-.portfolio-heading {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.portfolio-heading h2 {
-  font-size: clamp(27px, 4vw, 40px);
-}
-
-.portfolio-heading p {
-  line-height: 1.8;
-  opacity: .8;
-}
-
-.portfolio-filters {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 35px;
-}
-
-.filter-btn {
-  padding: 10px 20px;
-  border: 1px solid var(--blue);
-  border-radius: 30px;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  font: inherit;
-  transition: .3s;
-}
-
-.filter-btn.active,
-.filter-btn:hover {
-  background: var(--blue);
-  color: white;
-}
-
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-  gap: 24px;
-}
-
-.project-card {
-  overflow: hidden;
-  border-radius: 18px;
-  background: rgba(40,123,250,.07);
-  border: 1px solid rgba(40,123,250,.2);
-  transition: .3s;
-}
-
-.project-card:hover {
-  transform: translateY(-7px);
-  border-color: var(--blue);
-}
-
-.project-visual {
-  height: 165px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 45px;
-  font-weight: bold;
-  color: white;
-}
-
-.visual-1 { background: linear-gradient(135deg,#174b9a,#16c8d8); }
-.visual-2 { background: linear-gradient(135deg,#173b2e,#8b5cf6); }
-.visual-3 { background: linear-gradient(135deg,#172c50,#287bfa); }
-.visual-4 { background: linear-gradient(135deg,#542c9c,#287bfa); }
-
-.project-content {
-  padding: 23px;
-}
-
-.project-content h3 {
-  margin-top: 0;
-}
-
-.project-content p {
-  line-height: 1.8;
-}
-
-.project-category {
-  color: var(--cyan);
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-.project-status {
-  display: inline-block;
-  padding: 7px 12px;
-  border-radius: 20px;
-  background: rgba(22,200,216,.12);
-  color: var(--cyan);
-  font-size: 12px;
-  margin: 8px 0 15px;
-}
-
-.project-content .button {
-  display: inline-block;
-  margin-top: 8px;
-}
-
-.project-card.hidden {
-  display: none;
-}
-
-.portfolio-cta {
-  padding: 75px 8%;
-  text-align: center;
-  background: linear-gradient(135deg,#101b35,#203e70);
-  color: white;
-}
-
-.portfolio-cta h2 {
-  font-size: clamp(28px,5vw,42px);
-}
-
-.portfolio-cta p {
-  line-height: 1.8;
-}
-
-.portfolio-footer {
-  padding: 35px 5%;
-  text-align: center;
-  background: #0a1225;
-  color: white;
-  line-height: 1.8;
-}
-
-@media(max-width:650px) {
-  .portfolio-hero {
-    padding: 75px 6%;
-  }
-
-  .portfolio-section {
-    padding: 55px 6%;
-  }
-
-  .project-grid {
-    grid-template-columns: 1fr;
-  }
+.portfolio-hero .tag{color:var(--cyan);letter-spacing:3px;font-weight:bold}
+.portfolio-hero h1{font-size:clamp(38px,7vw,65px);margin:20px 0}
+.portfolio-hero h1 span{color:var(--cyan)}
+.portfolio-hero p{max-width:700px;margin:auto;line-height:1.9}
+.portfolio-section{padding:75px 8%}
+.portfolio-heading{text-align:center;margin-bottom:40px}
+.portfolio-heading h2{font-size:clamp(27px,4vw,40px)}
+.portfolio-heading p{line-height:1.8;opacity:.8}
+.portfolio-filters{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:35px}
+.filter-btn{padding:10px 20px;border:1px solid var(--blue);border-radius:30px;background:transparent;color:inherit;cursor:pointer;font:inherit;transition:.3s}
+.filter-btn.active,.filter-btn:hover{background:var(--blue);color:white}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:24px}
+.project-card{overflow:hidden;border-radius:18px;background:rgba(40,123,250,.07);border:1px solid rgba(40,123,250,.2);transition:.3s}
+.project-card:hover{transform:translateY(-7px);border-color:var(--blue)}
+.project-visual{height:165px;display:flex;justify-content:center;align-items:center;font-size:45px;font-weight:bold;color:white;background:linear-gradient(135deg,#174b9a,#16c8d8)}
+.project-image{width:100%;height:165px;object-fit:cover;display:block}
+.project-content{padding:23px}
+.project-content h3{margin-top:0}
+.project-content p{line-height:1.8}
+.project-category{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:1px}
+.project-status{display:inline-block;padding:7px 12px;border-radius:20px;background:rgba(22,200,216,.12);color:var(--cyan);font-size:12px;margin:8px 0 15px}
+.project-content .button{display:inline-block;margin-top:8px}
+.project-card.hidden{display:none}
+.portfolio-cta{padding:75px 8%;text-align:center;background:linear-gradient(135deg,#101b35,#203e70);color:white}
+.portfolio-cta h2{font-size:clamp(28px,5vw,42px)}
+.portfolio-cta p{line-height:1.8}
+.portfolio-footer{padding:35px 5%;text-align:center;background:#0a1225;color:white;line-height:1.8}
+#portfolioMessage{text-align:center;padding:25px}
+@media(max-width:650px){
+.portfolio-hero{padding:75px 6%}
+.portfolio-section{padding:55px 6%}
+.project-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -209,11 +60,10 @@
 
 <header>
   <div class="brand">
-    <img src="logo-fika-transparan.svg"
-         alt="FIKA DIGITAL STUDIO"
-         style="width:220px;height:auto;">
+    <a href="index.html">
+      <img src="logo-fika-transparan.svg" alt="FIKA DIGITAL STUDIO" style="width:220px;height:auto;">
+    </a>
   </div>
-
   <nav>
     <a href="index.html">Beranda</a>
     <a href="index.html#profil">Profil</a>
@@ -240,10 +90,7 @@
 
   <div class="portfolio-heading">
     <h2>Explore Our Projects</h2>
-    <p>
-      Jelajahi berbagai bidang inovasi dan pengembangan
-      produk digital kami.
-    </p>
+    <p>Jelajahi berbagai bidang inovasi dan pengembangan produk digital kami.</p>
   </div>
 
   <div class="portfolio-filters">
@@ -254,82 +101,15 @@
     <button class="filter-btn" data-filter="tools">Tools</button>
   </div>
 
-  <div class="project-grid">
+  <div id="portfolioMessage">Memuat portfolio...</div>
+  <div class="project-grid" id="projectGrid"></div>
 
-    <article class="project-card" data-category="education">
-      <div class="project-visual visual-1">FA</div>
-      <div class="project-content">
-        <div class="project-category">FIKA EDU</div>
-        <h3>FIKA ASSESSMENT</h3>
-        <span class="project-status">Dalam Pengembangan</span>
-        <p>
-          Platform asesmen digital untuk ujian,
-          pengelolaan soal, dan evaluasi pendidikan.
-        </p>
-        <a class="button" href="detail-produk.html?produk=assessment">
-          Lihat Proyek
-        </a>
-      </div>
-    </article>
-
-    <article class="project-card" data-category="games">
-      <div class="project-visual visual-2">GA</div>
-      <div class="project-content">
-        <div class="project-category">FIKA GAMES</div>
-        <h3>GARUDA ADVENTURE</h3>
-        <span class="project-status">Dalam Pengembangan</span>
-        <p>
-          Game petualangan edukatif dengan tema
-          Pramuka, karakter, dan kepemimpinan.
-        </p>
-        <a class="button" href="detail-produk.html?produk=garuda">
-          Lihat Proyek
-        </a>
-      </div>
-    </article>
-
-    <article class="project-card" data-category="business">
-      <div class="project-visual visual-3">FB</div>
-      <div class="project-content">
-        <div class="project-category">FIKA BUSINESS</div>
-        <h3>FIKA BUSINESS</h3>
-        <span class="project-status">Dalam Pengembangan</span>
-        <p>
-          Solusi aplikasi digital untuk administrasi,
-          pencatatan, dan kebutuhan bisnis.
-        </p>
-        <a class="button" href="detail-produk.html?produk=business">
-          Lihat Proyek
-        </a>
-      </div>
-    </article>
-
-    <article class="project-card" data-category="tools">
-      <div class="project-visual visual-4">PDF</div>
-      <div class="project-content">
-        <div class="project-category">FIKA TOOLS</div>
-        <h3>FIKA PDF TOOLS</h3>
-        <span class="project-status">Dalam Pengembangan</span>
-        <p>
-          Perangkat bantu pengelolaan dokumen
-          dan produktivitas digital.
-        </p>
-        <a class="button" href="detail-produk.html?produk=pdf">
-          Lihat Proyek
-        </a>
-      </div>
-    </article>
-
-  </div>
 </section>
 
 <section class="portfolio-section">
   <div class="portfolio-heading">
     <h2>Our Development Approach</h2>
-    <p>
-      Setiap proyek dikembangkan melalui proses
-      yang terarah dan berkelanjutan.
-    </p>
+    <p>Setiap proyek dikembangkan melalui proses yang terarah dan berkelanjutan.</p>
   </div>
 
   <div class="project-grid">
@@ -337,17 +117,14 @@
       <h3>Research</h3>
       <p>Memahami kebutuhan dan peluang pengembangan.</p>
     </div>
-
     <div class="card">
       <h3>Design</h3>
       <p>Menyusun konsep, desain, dan pengalaman pengguna.</p>
     </div>
-
     <div class="card">
       <h3>Development</h3>
       <p>Membangun fungsi dan teknologi produk.</p>
     </div>
-
     <div class="card">
       <h3>Improvement</h3>
       <p>Menguji dan menyempurnakan kualitas produk.</p>
@@ -357,21 +134,9 @@
 
 <section class="portfolio-cta">
   <h2>Have a Project in Mind?</h2>
-  <p>
-    Mari berkolaborasi menciptakan solusi
-    dan inovasi digital berikutnya.
-  </p>
-
-  <a class="button"
-     href="https://wa.me/6282377185097"
-     target="_blank"
-     rel="noopener">
-    Start a Collaboration
-  </a>
-
-  <a class="button button-outline" href="produk.html">
-    Explore Products
-  </a>
+  <p>Mari berkolaborasi menciptakan solusi dan inovasi digital berikutnya.</p>
+  <a class="button" href="https://wa.me/6282377185097" target="_blank" rel="noopener">Start a Collaboration</a>
+  <a class="button button-outline" href="produk.html">Explore Products</a>
 </section>
 
 </main>
@@ -383,26 +148,124 @@
   <p>© 2026 FIKA DIGITAL STUDIO. All Rights Reserved.</p>
 </footer>
 
-<script>
-const filterButtons = document.querySelectorAll(".filter-btn");
-const projectCards = document.querySelectorAll(".project-card");
+<script type="module">
+import { supabase } from "./supabase-config.js";
 
-filterButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    const filter = button.dataset.filter;
+const grid = document.getElementById("projectGrid");
+const message = document.getElementById("portfolioMessage");
+const filters = document.querySelectorAll(".filter-btn");
 
-    filterButtons.forEach(item => item.classList.remove("active"));
+let projects = [];
+
+function getCategory(category){
+  const value = (category || "").toLowerCase();
+
+  if(value.includes("edu") || value.includes("education")) return "education";
+  if(value.includes("game")) return "games";
+  if(value.includes("business")) return "business";
+  if(value.includes("tool")) return "tools";
+
+  return "other";
+}
+
+function renderProjects(filter="all"){
+  grid.replaceChildren();
+
+  const filtered = projects.filter(project => {
+    return filter === "all" || getCategory(project.category) === filter;
+  });
+
+  if(filtered.length === 0){
+    message.textContent = projects.length
+      ? "Tidak ada proyek dalam kategori ini."
+      : "Belum ada portfolio yang tersedia.";
+    return;
+  }
+
+  message.textContent = "";
+
+  filtered.forEach(project => {
+    const card = document.createElement("article");
+    card.className = "project-card";
+
+    if(project.image_url){
+      const image = document.createElement("img");
+      image.className = "project-image";
+      image.src = project.image_url;
+      image.alt = project.title;
+      image.loading = "lazy";
+      image.onerror = () => {
+        image.replaceWith(createVisual(project.title));
+      };
+      card.appendChild(image);
+    } else {
+      card.appendChild(createVisual(project.title));
+    }
+
+    const content = document.createElement("div");
+    content.className = "project-content";
+
+    const category = document.createElement("div");
+    category.className = "project-category";
+    category.textContent = project.category || "PROJECT";
+
+    const title = document.createElement("h3");
+    title.textContent = project.title;
+
+    const description = document.createElement("p");
+    description.textContent = project.description || "Informasi proyek segera hadir.";
+
+    content.append(category,title,description);
+
+    if(project.project_url){
+      const link = document.createElement("a");
+      link.className = "button";
+      link.href = project.project_url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Lihat Proyek";
+      content.appendChild(link);
+    }
+
+    card.appendChild(content);
+    grid.appendChild(card);
+  });
+}
+
+function createVisual(title){
+  const visual = document.createElement("div");
+  visual.className = "project-visual";
+  visual.textContent = (title || "FIKA").substring(0,8).toUpperCase();
+  return visual;
+}
+
+async function loadPortfolio(){
+  message.textContent = "Memuat portfolio...";
+
+  const {data,error} = await supabase
+    .from("portfolio")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    console.error(error);
+    message.textContent = "Portfolio gagal dimuat. Silakan coba lagi.";
+    return;
+  }
+
+  projects = data || [];
+  renderProjects();
+}
+
+filters.forEach(button => {
+  button.addEventListener("click",()=>{
+    filters.forEach(item=>item.classList.remove("active"));
     button.classList.add("active");
-
-    projectCards.forEach(card => {
-      const category = card.dataset.category;
-      card.classList.toggle(
-        "hidden",
-        filter !== "all" && category !== filter
-      );
-    });
+    renderProjects(button.dataset.filter);
   });
 });
+
+loadPortfolio();
 </script>
 
 </body>
