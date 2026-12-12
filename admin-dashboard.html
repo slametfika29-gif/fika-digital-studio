@@ -13,6 +13,7 @@ header{padding:20px 5%;background:#192847;display:flex;justify-content:space-bet
 button{padding:11px 17px;border:0;border-radius:7px;background:#287bfa;color:white;cursor:pointer;font-weight:bold}
 button.danger{background:#dc3545}
 button.secondary{background:#405477}
+button:disabled{opacity:.5;cursor:not-allowed}
 main{max-width:1100px;margin:35px auto;padding:0 20px}
 h1{font-size:27px}
 .muted{color:#aab8d0}
@@ -20,11 +21,16 @@ h1{font-size:27px}
 input,textarea,select{width:100%;padding:12px;margin:7px 0 15px;background:#101b35;color:white;border:1px solid #405477;border-radius:7px}
 label{font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.product{padding:17px;background:#223454;border-radius:9px;margin:12px 0}
+.item{padding:17px;background:#223454;border-radius:9px;margin:12px 0}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-#message{margin:15px 0;color:#16c8d8}
+.message{margin:15px 0;color:#16c8d8}
 #loginSection{max-width:420px;margin:70px auto}
 #dashboardSection{display:none}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.tab.active{background:#16c8d8;color:#101b35}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.preview{max-width:150px;max-height:100px;object-fit:cover;border-radius:8px;margin-top:8px}
 @media(max-width:600px){.grid{grid-template-columns:1fr}header{padding:18px}}
 </style>
 </head>
@@ -41,7 +47,7 @@ label{font-size:14px}
 <main>
 <section id="loginSection" class="panel">
   <h1>Admin Login</h1>
-  <p class="muted">Masuk ke panel pengelolaan produk.</p>
+  <p class="muted">Masuk ke panel administrator.</p>
   <form id="loginForm">
     <label>Email</label>
     <input id="email" type="email" value="slamet.fika29@guru.smp.belajar.id" required>
@@ -49,58 +55,103 @@ label{font-size:14px}
     <input id="password" type="password" required>
     <button type="submit">LOGIN ADMIN</button>
   </form>
+  <div id="loginMessage" class="message"></div>
 </section>
 
 <section id="dashboardSection">
   <h1>Dashboard Admin</h1>
-  <p class="muted">Kelola seluruh produk FIKA DIGITAL STUDIO.</p>
+  <p class="muted">Kelola produk dan portfolio FIKA DIGITAL STUDIO.</p>
 
-  <div class="panel">
-    <h2 id="formTitle">Tambah Produk Baru</h2>
-    <form id="productForm">
-      <input type="hidden" id="productId">
-
-      <div class="grid">
-        <div>
-          <label>Nama Produk</label>
-          <input id="productName" required placeholder="Contoh: FIKA ASSESSMENT">
-        </div>
-        <div>
-          <label>Divisi</label>
-          <select id="division">
-            <option>FIKA GAMES</option>
-            <option>FIKA EDU</option>
-            <option>FIKA BUSINESS</option>
-            <option>FIKA TOOLS</option>
-            <option>FIKA CREATIVE</option>
-            <option>FIKA GROWTH</option>
-          </select>
-        </div>
-      </div>
-
-      <label>Deskripsi Produk</label>
-      <textarea id="description" rows="4" placeholder="Deskripsi produk..."></textarea>
-
-      <label>URL Gambar</label>
-      <input id="imageUrl" type="url" placeholder="https://alamat-gambar.jpg">
-
-      <label>Status Produk</label>
-      <select id="status">
-        <option value="development">Dalam Pengembangan</option>
-        <option value="active">Aktif</option>
-        <option value="completed">Selesai</option>
-      </select>
-
-      <button type="submit" id="saveButton">SIMPAN PRODUK</button>
-      <button type="button" class="secondary" id="cancelButton">BATAL / RESET</button>
-    </form>
-    <div id="message"></div>
+  <div class="tabs">
+    <button class="tab active" data-tab="products">KELOLA PRODUK</button>
+    <button class="tab" data-tab="portfolio">KELOLA PORTFOLIO</button>
   </div>
 
-  <div class="panel">
-    <h2>Daftar Produk</h2>
-    <div id="productList">Memuat produk...</div>
-  </div>
+  <section id="products" class="tab-content active">
+    <div class="panel">
+      <h2 id="productFormTitle">Tambah Produk Baru</h2>
+      <form id="productForm">
+        <input type="hidden" id="productId">
+        <div class="grid">
+          <div>
+            <label>Nama Produk</label>
+            <input id="productName" required placeholder="Contoh: FIKA ASSESSMENT">
+          </div>
+          <div>
+            <label>Divisi</label>
+            <select id="division">
+              <option>FIKA GAMES</option>
+              <option>FIKA EDU</option>
+              <option>FIKA BUSINESS</option>
+              <option>FIKA TOOLS</option>
+              <option>FIKA CREATIVE</option>
+              <option>FIKA GROWTH</option>
+            </select>
+          </div>
+        </div>
+        <label>Deskripsi Produk</label>
+        <textarea id="description" rows="4"></textarea>
+        <label>URL Gambar</label>
+        <input id="imageUrl" type="url" placeholder="https://alamat-gambar.jpg">
+        <label>Status Produk</label>
+        <select id="status">
+          <option value="development">Dalam Pengembangan</option>
+          <option value="active">Aktif</option>
+          <option value="completed">Selesai</option>
+        </select>
+        <button type="submit" id="saveProduct">SIMPAN PRODUK</button>
+        <button type="button" class="secondary" id="cancelProduct">RESET</button>
+      </form>
+      <div id="productMessage" class="message"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Daftar Produk</h2>
+      <div id="productList">Memuat produk...</div>
+    </div>
+  </section>
+
+  <section id="portfolio" class="tab-content">
+    <div class="panel">
+      <h2 id="portfolioFormTitle">Tambah Portfolio Baru</h2>
+      <form id="portfolioForm">
+        <input type="hidden" id="portfolioId">
+
+        <label>Judul Proyek</label>
+        <input id="portfolioTitle" required placeholder="Contoh: FIKA ASSESSMENT">
+
+        <label>Kategori</label>
+        <select id="portfolioCategory">
+          <option>FIKA GAMES</option>
+          <option>FIKA EDU</option>
+          <option>FIKA BUSINESS</option>
+          <option>FIKA TOOLS</option>
+          <option>FIKA CREATIVE</option>
+          <option>FIKA GROWTH</option>
+          <option>Website</option>
+          <option>Aplikasi</option>
+        </select>
+
+        <label>Deskripsi Proyek</label>
+        <textarea id="portfolioDescription" rows="4" placeholder="Ceritakan proyek ini..."></textarea>
+
+        <label>URL Gambar Proyek</label>
+        <input id="portfolioImage" type="url" placeholder="https://alamat-gambar.jpg">
+
+        <label>URL Proyek / Demo</label>
+        <input id="portfolioUrl" type="url" placeholder="https://alamat-proyek.com">
+
+        <button type="submit" id="savePortfolio">SIMPAN PORTFOLIO</button>
+        <button type="button" class="secondary" id="cancelPortfolio">RESET</button>
+      </form>
+      <div id="portfolioMessage" class="message"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Daftar Portfolio</h2>
+      <div id="portfolioList">Memuat portfolio...</div>
+    </div>
+  </section>
 </section>
 </main>
 
@@ -108,23 +159,31 @@ label{font-size:14px}
 import { supabase } from "./supabase-config.js";
 
 const $ = id => document.getElementById(id);
-let currentUser = null;
 
-function showMessage(text){
-  $("message").textContent = text;
+function message(id,text){
+  $(id).textContent=text;
 }
 
+document.querySelectorAll(".tab").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    document.querySelectorAll(".tab-content").forEach(t=>t.classList.remove("active"));
+    button.classList.add("active");
+    $(button.dataset.tab).classList.add("active");
+  });
+});
+
 async function checkAdmin(){
-  const {data:{user},error:authError} = await supabase.auth.getUser();
+  const {data:{user},error:authError}=await supabase.auth.getUser();
 
   if(authError || !user){
-    $("loginSection").style.display = "block";
-    $("dashboardSection").style.display = "none";
-    $("logoutButton").style.display = "none";
+    $("loginSection").style.display="block";
+    $("dashboardSection").style.display="none";
+    $("logoutButton").style.display="none";
     return;
   }
 
-  const {data:admin,error} = await supabase
+  const {data:admin,error}=await supabase
     .from("admin_users")
     .select("user_id")
     .eq("user_id",user.id)
@@ -132,28 +191,28 @@ async function checkAdmin(){
 
   if(error || !admin){
     await supabase.auth.signOut();
-    $("loginSection").style.display = "block";
-    $("dashboardSection").style.display = "none";
-    showMessage("Akun tidak memiliki hak administrator.");
+    $("loginSection").style.display="block";
+    $("dashboardSection").style.display="none";
+    message("loginMessage","Akun tidak memiliki hak administrator.");
     return;
   }
 
-  currentUser = user;
-  $("loginSection").style.display = "none";
-  $("dashboardSection").style.display = "block";
-  $("logoutButton").style.display = "inline-block";
-  $("adminEmail").textContent = user.email;
-  await loadProducts();
+  $("loginSection").style.display="none";
+  $("dashboardSection").style.display="block";
+  $("logoutButton").style.display="inline-block";
+  $("adminEmail").textContent=user.email;
+
+  await Promise.all([loadProducts(),loadPortfolio()]);
 }
 
 $("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  const {error} = await supabase.auth.signInWithPassword({
+  const {error}=await supabase.auth.signInWithPassword({
     email:$("email").value.trim(),
     password:$("password").value
   });
   if(error){
-    alert("Login gagal: "+error.message);
+    message("loginMessage","Login gagal: "+error.message);
     return;
   }
   await checkAdmin();
@@ -164,54 +223,54 @@ $("logoutButton").addEventListener("click",async()=>{
   location.reload();
 });
 
-function resetForm(){
-  $("productForm").reset();
-  $("productId").value="";
-  $("formTitle").textContent="Tambah Produk Baru";
-  $("saveButton").textContent="SIMPAN PRODUK";
-  showMessage("");
+function slugify(value){
+  return value.toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 }
 
-$("cancelButton").addEventListener("click",resetForm);
+// PRODUK
+
+function resetProduct(){
+  $("productForm").reset();
+  $("productId").value="";
+  $("productFormTitle").textContent="Tambah Produk Baru";
+  $("saveProduct").textContent="SIMPAN PRODUK";
+  message("productMessage","");
+}
+
+$("cancelProduct").addEventListener("click",resetProduct);
 
 $("productForm").addEventListener("submit",async e=>{
   e.preventDefault();
 
   const name=$("productName").value.trim();
-  const slug=name.toLowerCase()
-    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
-    .replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-
   const product={
     name,
-    slug,
+    slug:slugify(name),
     division:$("division").value,
     description:$("description").value.trim(),
-    image_url:$("imageUrl").value.trim() || null,
+    image_url:$("imageUrl").value.trim()||null,
     status:$("status").value,
     updated_at:new Date().toISOString()
   };
 
   const id=$("productId").value;
-  $("saveButton").disabled=true;
+  $("saveProduct").disabled=true;
 
-  let result;
+  const result=id
+    ? await supabase.from("products").update(product).eq("id",id)
+    : await supabase.from("products").insert(product);
 
-  if(id){
-    result=await supabase.from("products").update(product).eq("id",id);
-  }else{
-    result=await supabase.from("products").insert(product);
-  }
-
-  $("saveButton").disabled=false;
+  $("saveProduct").disabled=false;
 
   if(result.error){
-    showMessage("Gagal menyimpan: "+result.error.message);
+    message("productMessage","Gagal menyimpan: "+result.error.message);
     return;
   }
 
-  showMessage("Produk berhasil disimpan.");
-  resetForm();
+  message("productMessage","Produk berhasil disimpan.");
+  resetProduct();
   await loadProducts();
 });
 
@@ -219,25 +278,23 @@ async function loadProducts(){
   $("productList").textContent="Memuat produk...";
 
   const {data,error}=await supabase
-    .from("products")
-    .select("*")
-    .order("created_at",{ascending:false});
+    .from("products").select("*").order("created_at",{ascending:false});
 
   if(error){
     $("productList").textContent="Gagal memuat: "+error.message;
     return;
   }
 
+  $("productList").replaceChildren();
+
   if(!data.length){
-    $("productList").textContent="Belum ada produk. Silakan tambahkan produk pertama.";
+    $("productList").textContent="Belum ada produk.";
     return;
   }
 
-  $("productList").replaceChildren();
-
   data.forEach(product=>{
     const card=document.createElement("div");
-    card.className="product";
+    card.className="item";
 
     const title=document.createElement("h3");
     title.textContent=product.name;
@@ -254,12 +311,12 @@ async function loadProducts(){
 
     const edit=document.createElement("button");
     edit.textContent="EDIT";
-    edit.addEventListener("click",()=>editProduct(product));
+    edit.onclick=()=>editProduct(product);
 
     const remove=document.createElement("button");
     remove.textContent="HAPUS";
     remove.className="danger";
-    remove.addEventListener("click",()=>deleteProduct(product.id,product.name));
+    remove.onclick=()=>deleteProduct(product.id,product.name);
 
     actions.append(edit,remove);
     card.append(title,detail,description,actions);
@@ -267,30 +324,156 @@ async function loadProducts(){
   });
 }
 
-function editProduct(product){
-  $("productId").value=product.id;
-  $("productName").value=product.name;
-  $("division").value=product.division||"FIKA GAMES";
-  $("description").value=product.description||"";
-  $("imageUrl").value=product.image_url||"";
-  $("status").value=product.status||"development";
-  $("formTitle").textContent="Edit Produk";
-  $("saveButton").textContent="UPDATE PRODUK";
+function editProduct(p){
+  $("productId").value=p.id;
+  $("productName").value=p.name;
+  $("division").value=p.division||"FIKA GAMES";
+  $("description").value=p.description||"";
+  $("imageUrl").value=p.image_url||"";
+  $("status").value=p.status||"development";
+  $("productFormTitle").textContent="Edit Produk";
+  $("saveProduct").textContent="UPDATE PRODUK";
+  document.querySelector('[data-tab="products"]').click();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
 async function deleteProduct(id,name){
   if(!confirm("Hapus produk "+name+"?"))return;
-
   const {error}=await supabase.from("products").delete().eq("id",id);
+  if(error){alert("Gagal menghapus: "+error.message);return;}
+  await loadProducts();
+}
+
+// PORTFOLIO
+
+function resetPortfolio(){
+  $("portfolioForm").reset();
+  $("portfolioId").value="";
+  $("portfolioFormTitle").textContent="Tambah Portfolio Baru";
+  $("savePortfolio").textContent="SIMPAN PORTFOLIO";
+  message("portfolioMessage","");
+}
+
+$("cancelPortfolio").addEventListener("click",resetPortfolio);
+
+$("portfolioForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  const title=$("portfolioTitle").value.trim();
+
+  const project={
+    title,
+    category:$("portfolioCategory").value,
+    description:$("portfolioDescription").value.trim(),
+    image_url:$("portfolioImage").value.trim()||null,
+    project_url:$("portfolioUrl").value.trim()||null
+  };
+
+  const id=$("portfolioId").value;
+  $("savePortfolio").disabled=true;
+
+  const result=id
+    ? await supabase.from("portfolio").update(project).eq("id",id)
+    : await supabase.from("portfolio").insert(project);
+
+  $("savePortfolio").disabled=false;
+
+  if(result.error){
+    message("portfolioMessage","Gagal menyimpan: "+result.error.message);
+    return;
+  }
+
+  message("portfolioMessage","Portfolio berhasil disimpan.");
+  resetPortfolio();
+  await loadPortfolio();
+});
+
+async function loadPortfolio(){
+  $("portfolioList").textContent="Memuat portfolio...";
+
+  const {data,error}=await supabase
+    .from("portfolio").select("*").order("created_at",{ascending:false});
+
+  if(error){
+    $("portfolioList").textContent="Gagal memuat: "+error.message;
+    return;
+  }
+
+  $("portfolioList").replaceChildren();
+
+  if(!data.length){
+    $("portfolioList").textContent="Belum ada portfolio.";
+    return;
+  }
+
+  data.forEach(project=>{
+    const card=document.createElement("div");
+    card.className="item";
+
+    const title=document.createElement("h3");
+    title.textContent=project.title;
+
+    const category=document.createElement("p");
+    category.className="muted";
+    category.textContent=project.category||"-";
+
+    const description=document.createElement("p");
+    description.textContent=project.description||"Tidak ada deskripsi.";
+
+    card.append(title,category,description);
+
+    if(project.image_url){
+      const image=document.createElement("img");
+      image.src=project.image_url;
+      image.alt=project.title;
+      image.className="preview";
+      image.onerror=()=>image.remove();
+      card.append(image);
+    }
+
+    const actions=document.createElement("div");
+    actions.className="actions";
+
+    const edit=document.createElement("button");
+    edit.textContent="EDIT";
+    edit.onclick=()=>editPortfolio(project);
+
+    const remove=document.createElement("button");
+    remove.textContent="HAPUS";
+    remove.className="danger";
+    remove.onclick=()=>deletePortfolio(project.id,project.title);
+
+    actions.append(edit,remove);
+    card.append(actions);
+    $("portfolioList").append(card);
+  });
+}
+
+function editPortfolio(p){
+  $("portfolioId").value=p.id;
+  $("portfolioTitle").value=p.title;
+  $("portfolioCategory").value=p.category||"Website";
+  $("portfolioDescription").value=p.description||"";
+  $("portfolioImage").value=p.image_url||"";
+  $("portfolioUrl").value=p.project_url||"";
+  $("portfolioFormTitle").textContent="Edit Portfolio";
+  $("savePortfolio").textContent="UPDATE PORTFOLIO";
+  document.querySelector('[data-tab="portfolio"]').click();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function deletePortfolio(id,title){
+  if(!confirm("Hapus portfolio "+title+"?"))return;
+
+  const {error}=await supabase.from("portfolio").delete().eq("id",id);
 
   if(error){
     alert("Gagal menghapus: "+error.message);
     return;
   }
 
-  showMessage("Produk berhasil dihapus.");
-  await loadProducts();
+  message("portfolioMessage","Portfolio berhasil dihapus.");
+  await loadPortfolio();
 }
 
 checkAdmin();
