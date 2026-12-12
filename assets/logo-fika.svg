@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#16C8D8"/>
+      <stop offset="55%" stop-color="#287BFA"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" rx="30" fill="#101B35"/>
+
+  <g fill="none" stroke="url(#blue)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M310 210 V65 H490"/>
+    <path d="M310 135 H445"/>
+    <path d="M310 210 L390 285"/>
+  </g>
+
+  <circle cx="490" cy="65" r="9" fill="#16C8D8"/>
+
+  <text x="400" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="86" font-weight="bold" fill="#FFFFFF">FIKA</text>
+  <text x="400" y="415" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="bold" letter-spacing="5" fill="#16C8D8">DIGITAL STUDIO</text>
+  <text x="400" y="458" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#FFFFFF">CREATE. INNOVATE. INSPIRE.</text>
+</svg>
