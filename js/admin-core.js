@@ -40,10 +40,47 @@ export function notify(message, type = "info") {
 
 // Ambil admin yang sedang login
 export async function getAdmin() {
-  const { data, error } = await supabase.auth.getUser();
+  let data, error;
 
-  if (error || !data.user) {
-    return { user: null, authorized: false };
+  try {
+    ({ data, error } = await supabase.auth.getUser());
+  } catch (authError) {    if (
+      authError?.name === "AuthSessionMissingError" ||
+      authError?.message === "Auth session missing!"
+    ) {
+      return {
+        user: null,
+        authorized: false,
+        reason: "no_session"
+      };
+    }
+
+    throw authError;
+  }
+
+  if (error) {
+    if (
+      error.status === 401 ||
+      error.code === "session_not_found" ||
+      error.code === "refresh_token_not_found" ||
+      error.code === "refresh_token_already_used"
+    ) {
+      return {
+        user: null,
+        authorized: false,
+        reason: "session_expired"
+      };
+    }
+
+    throw error;
+  }
+
+  if (!data.user) {
+    return {
+      user: null,
+      authorized: false,
+      reason: "no_session"
+    };
   }
 
   const { data: admin, error: adminError } = await supabase
@@ -52,32 +89,60 @@ export async function getAdmin() {
     .eq("user_id", data.user.id)
     .maybeSingle();
 
-  if (adminError || !admin) {
-    return { user: data.user, authorized: false };
+  if (adminError) throw adminError;
+
+  if (!admin) {
+    return {
+      user: data.user,
+      authorized: false,
+      reason: "not_admin"
+    };
   }
 
-  return { user: data.user, authorized: true };
+  return {
+    user: data.user,
+    authorized: true,
+    reason: null
+  };
 }
 
 // Proteksi halaman admin
 export async function requireAdmin() {
-  const result = await getAdmin();
+  let result;
+
+  try {
+    result = await getAdmin();
+  } catch (error) {
+    if (
+      error?.name === "AuthSessionMissingError" ||
+      error?.message === "Auth session missing!"
+    ) {
+      window.location.href = "/admin.html";
+      return false;
+    }
+
+    console.error("[FIKA Auth] Pemeriksaan admin gagal:", error);
+    notify(
+      "Tidak dapat memeriksa sesi. Periksa koneksi internet lalu muat ulang halaman.",
+      "error"
+    );
+    return false;
+  }
 
   if (!result.user) {
     window.location.href = "/admin.html";
     return false;
   }
 
-  if (!result.authorized) {
+  if (!result.authorized && result.reason === "not_admin") {
     await supabase.auth.signOut();
     alert("Akun tidak memiliki akses administrator.");
     window.location.href = "/admin.html";
     return false;
   }
 
-  return true;
+  return result.authorized;
 }
-
 // Login administrator
 export async function loginAdmin(email, password) {
   const { data, error } = await supabase.auth.signInWithPassword({
@@ -104,16 +169,29 @@ export async function loginAdmin(email, password) {
 
 // Logout
 export async function logoutAdmin() {
-  const { data } = await supabase.auth.getUser();
+  // Pencatatan aktivitas tidak boleh menghalangi proses logout.
+  try {
+    const { data, error } = await supabase.auth.getUser();
 
-  if (data.user) {
-    await logActivity("LOGOUT", "admin", data.user.id);
+    if (!error && data?.user) {
+      try {
+        await logActivity("LOGOUT", "admin", data.user.id);
+      } catch (logError) {
+        console.warn("[FIKA Logout] Gagal mencatat aktivitas:", logError);
+      }
+    }
+  } catch (authError) {    console.warn("[FIKA Logout] Gagal mengambil sesi untuk log:", authError);
   }
 
-  await supabase.auth.signOut();
+  // Hanya pindah ke halaman login jika signOut berhasil.
+  const { error: signOutError } = await supabase.auth.signOut();
+
+  if (signOutError) {
+    throw signOutError;
+  }
+
   window.location.href = "/admin.html";
 }
-
 // Catat aktivitas admin
 export async function logActivity(action, entity, entityId = null, details = {}) {
   const { data } = await supabase.auth.getUser();

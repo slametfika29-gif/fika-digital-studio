@@ -148,14 +148,84 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
+<style id="fika-responsive-patch">
+@media (max-width: 767px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  body {
+    min-width: 320px;
+  }
+  body > div {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+  #app-sidebar { z-index: 10000;
+    width: min(260px, 85vw);
+    max-width: 85vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+  }
+  main {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    overflow-x: hidden;
+  }
+  main > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  main .overflow-x-auto {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  main .overflow-x-auto table {
+    min-width: 620px;
+  }
+  main img, main video, main svg {
+    max-width: 100%;
+  }
+}
+/* fika-premium-background */
+body {
+  background: #edf2ff !important;
+}
+body > div {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 8% 5%, rgba(59,130,246,.22), transparent 32%),
+    radial-gradient(ellipse at 92% 12%, rgba(34,211,238,.18), transparent 30%),
+    radial-gradient(ellipse at 80% 90%, rgba(139,92,246,.14), transparent 34%),
+    linear-gradient(135deg, #eaf0ff 0%, #f8fbff 48%, #e8f7ff 100%) !important;
+  background-attachment: fixed !important;
+}
+main {
+  background: transparent !important;
+}
+/* END fika-premium-background */
+</style>
+  <link rel="stylesheet" href="../css/fika-premium-3d.css">
 </head>
-<body class="bg-light-background text-light-on-background font-body antialiased">
-  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="bg-slate-100 text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex bg-slate-100" data-stitch-vh="min-h-screen===min-h-screen">
 
     <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-midnight-navy/50 z-30 hidden lg:hidden"></div>
 
     <!-- Persistent Midnight Navy Sidebar -->
-    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-[260px] shrink-0 bg-sidebar-bg text-on-sidebar flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:min-h-[1024px] transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-[260px] shrink-0 bg-sidebar-bg text-on-sidebar flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:min-h-screen transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="lg:min-h-screen===lg:min-h-screen">
       <div class="flex flex-col gap-gutter-lg p-gutter-md">
         <div class="flex items-center justify-between px-2 pt-2">
           <div class="flex items-center gap-3">

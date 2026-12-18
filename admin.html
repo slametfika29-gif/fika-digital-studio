@@ -71,14 +71,15 @@
     }
 
     .dashboard { display: none; }
-    .brand { color: #16c8d8; font-weight: bold; }
+    .brand { display:flex; align-items:center; justify-content:center; gap:12px; color:#16c8d8; font-weight:bold; letter-spacing:1px; margin-bottom:28px; }
+    .brand-logo { width:54px; height:54px; object-fit:contain; }
   </style>
 </head>
 
 <body>
 
   <main class="login-box">
-    <div class="brand">FIKA DIGITAL STUDIO</div>
+    <div class="brand"><img class="brand-logo" src="./assets/logo-fika.svg" alt="Logo FIKA DIGITAL STUDIO"><span>FIKA DIGITAL STUDIO</span></div>
 
     <section id="loginSection">
       <h1>Admin Login</h1>
@@ -118,6 +119,7 @@
 
   <script type="module">
     import { supabase } from "./supabase-config.js";
+    import { getAdmin } from "./js/admin-core.js";
 
     const loginForm = document.getElementById("loginForm");
     const loginSection = document.getElementById("loginSection");
@@ -126,63 +128,76 @@
     const loginButton = document.getElementById("loginButton");
 
     async function verifyAdmin() {
-      const { data: { user } } = await supabase.auth.getUser();
+      try {
+        const result = await getAdmin();
 
-      if (!user) {
+        if (!result.user) {
+          loginSection.style.display = "block";
+          dashboardSection.style.display = "none";
+          return false;
+        }
+
+        if (result.reason === "not_admin") {
+          await supabase.auth.signOut();
+          loginSection.style.display = "block";
+          dashboardSection.style.display = "none";
+          message.textContent = "Akun ini tidak memiliki hak administrator.";
+          return false;
+        }
+
+        if (result.authorized) {
+          window.location.replace("./admin-dashboard-v3.html");
+          return true;
+        }
+
+        return false;
+      } catch (error) {
+        console.error("[FIKA Login] Pemeriksaan admin gagal:", error);
         loginSection.style.display = "block";
         dashboardSection.style.display = "none";
-        return;
+        message.textContent =
+          "Tidak dapat memeriksa sesi. Periksa koneksi internet lalu coba lagi.";
+        return false;
       }
-
-      const { data, error } = await supabase
-        .from("admin_users")
-        .select("user_id")
-        .eq("user_id", user.id)
-        .maybeSingle();
-
-      if (error || !data) {
-        await supabase.auth.signOut();
-        loginSection.style.display = "block";
-        dashboardSection.style.display = "none";
-        message.textContent = "Akun ini tidak memiliki hak administrator.";
-        return;
-      }
-
-      loginSection.style.display = "none";
-      dashboardSection.style.display = "block";
-      document.getElementById("adminEmail").textContent = user.email;
-      message.textContent = "Login administrator berhasil.";
     }
 
     loginForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-
       loginButton.disabled = true;
       loginButton.textContent = "MEMERIKSA...";
       message.textContent = "";
 
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
+      try {
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
 
-      const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password
-      });
+        const { error } = await supabase.auth.signInWithPassword({
+          email,
+          password
+        });
 
-      if (error) {
-        message.textContent = "Login gagal: " + error.message;
-      } else {
+        if (error) throw error;
         await verifyAdmin();
+      } catch (error) {
+        console.error("[FIKA Login] Login gagal:", error);
+        message.textContent = "Login gagal: " + error.message;
+      } finally {
+        loginButton.disabled = false;
+        loginButton.textContent = "LOGIN ADMIN";
       }
-
-      loginButton.disabled = false;
-      loginButton.textContent = "LOGIN ADMIN";
     });
 
     document.getElementById("logoutButton").addEventListener("click", async () => {
-      await supabase.auth.signOut();
-      message.textContent = "Kamu sudah logout.";
-      await verifyAdmin();
+      try {
+        const { error } = await supabase.auth.signOut();
+        if (error) throw error;
+
+        message.textContent = "Kamu sudah logout.";
+        await verifyAdmin();
+      } catch (error) {
+        console.error("[FIKA Logout] Logout gagal:", error);
+        message.textContent = "Logout gagal: " + error.message;
+      }
     });
 
     verifyAdmin();
@@ -190,3 +205,26 @@
 
 </body>
 </html>
+
+<style id="fika-login-responsive">
+@media (max-width: 480px) {
+  body {
+    padding: 14px;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .login-box {
+    padding: 24px 20px;
+    border-radius: 15px;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  input, button {
+    font-size: 16px;
+  }
+}
+</style>

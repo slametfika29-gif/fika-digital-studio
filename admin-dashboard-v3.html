@@ -147,17 +147,68 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
+
+    /* FIKA V3 - RESPONSIVE TOPBAR */
+    #dashboard-topbar {
+      min-width: 0;
+    }
+
+    @media (max-width: 640px) {
+      #dashboard-topbar {
+        min-height: 64px;
+        height: auto;
+        padding: 8px 12px;
+        gap: 8px;
+      }
+
+      #dashboard-topbar > div:first-child {
+        min-width: 0;
+        gap: 8px;
+      }
+
+      #dashboard-topbar h1 {
+        font-size: 14px;
+        line-height: 1.3;
+        white-space: nowrap;
+      }
+
+      #dashboard-topbar > div:last-child {
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      #logout-admin-btn {
+        padding: 8px;
+        justify-content: center;
+      }
+
+      #dashboard-topbar > div:last-child > a {
+        padding-left: 2px;
+        padding-right: 2px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      #dashboard-topbar {
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+
+      #dashboard-topbar h1 {
+        font-size: 13px;
+      }
+    }
   </style>
 </head>
 <body class="bg-light-background text-light-on-background font-body antialiased">
-  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-screen flex bg-light-background" data-stitch-vh="min-h-screen===min-h-screen">
 
     <!-- Mobile Sidebar Backdrop -->
     <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-midnight-navy/50 z-30 hidden lg:hidden"></div>
 
     <!-- Persistent Midnight Navy Sidebar -->
-    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-[260px] shrink-0 bg-sidebar-bg text-on-sidebar flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:min-h-[1024px] transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
-      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-[260px] shrink-0 bg-sidebar-bg text-on-sidebar flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:min-h-screen transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="lg:min-h-screen===lg:min-h-screen" style="height:100vh; max-height:100vh; overflow:hidden;">
+      <div class="flex flex-col flex-1 min-h-0 overflow-y-auto gap-gutter-lg p-gutter-md" style="padding-bottom: 160px;">
         <!-- Brand Mark -->
         <div class="flex items-center justify-between px-2 pt-2">
           <div class="flex items-center gap-3">
@@ -178,19 +229,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <nav aria-label="Main navigation" class="flex flex-col gap-gutter-md">
           <div class="flex flex-col gap-1">
             <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm text-on-sidebar-muted uppercase">Core</span>
-            <a href="../dashboard_overview/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-sidebar-surface text-on-sidebar border-l-2 border-electric-blue">
+            <a href="./dashboard_overview/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-sidebar-surface text-on-sidebar border-l-2 border-electric-blue">
               <span class="material-symbols-outlined text-[20px] text-digital-cyan" aria-hidden="true">dashboard</span>
               <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard Overview</span>
             </a>
-            <a href="../products_management/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+            <a href="./products_management/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
               <span data-design-text-token="label-lg" class="font-label text-label-lg">Products Management</span>
             </a>
-            <a href="../portfolio_management/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+            <a href="./portfolio_management/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true">work</span>
               <span data-design-text-token="label-lg" class="font-label text-label-lg">Portfolio Management</span>
             </a>
-            <a href="../company_profile_cms/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+            <a href="./company_profile_cms/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true">web</span>
               <span data-design-text-token="label-lg" class="font-label text-label-lg">Company Profile CMS</span>
             </a>
@@ -198,7 +249,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col gap-1">
             <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm text-on-sidebar-muted uppercase">Engagement</span>
-            <a href="../messages_inbox/code.html" class="flex items-center justify-between px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+            <a href="./messages_inbox/code.html" class="flex items-center justify-between px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
               <span class="flex items-center gap-3">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span>
                 <span data-design-text-token="label-lg" class="font-label text-label-lg">Messages Inbox</span>
@@ -208,7 +259,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">12</span>
               </span>
             </a>
-            <a href="../customer_management/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+            <a href="./customer_management/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
               <span data-design-text-token="label-lg" class="font-label text-label-lg">Customer Management</span>
             </a>
@@ -216,19 +267,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col gap-1">
             <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm text-on-sidebar-muted uppercase">Operations &amp; Data</span>
-            <a href="../admin_activity_logs/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+            <a href="./admin_activity_logs/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
               <span data-design-text-token="label-lg" class="font-label text-label-lg">Admin Activity Logs</span>
             </a>
-            <a href="../reports_and_csv_export/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+            <a href="./reports_and_csv_export/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
               <span data-design-text-token="label-lg" class="font-label text-label-lg">Reports &amp; CSV Export</span>
             </a>
-            <a href="../database_backup_and_restore/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+            <a href="./database_backup_and_restore/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true">backup</span>
               <span data-design-text-token="label-lg" class="font-label text-label-lg">Database Backup</span>
             </a>
-            <a href="../admin_settings_and_profile/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+            <a href="./admin_settings_and_profile/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
               <span data-design-text-token="label-lg" class="font-label text-label-lg">Admin Settings</span>
             </a>
@@ -237,7 +288,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <!-- Supabase Connection Status -->
-      <div class="p-gutter-md border-t border-sidebar-hover">
+      <div class="p-gutter-md border-t border-sidebar-hover shrink-0 mt-auto relative z-50 bg-sidebar-bg" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 60; width: 100%; flex: 0 0 auto; display: block; visibility: visible; background: #111827;">
         <div class="flex items-center gap-3 px-3 py-2.5 rounded bg-sidebar-surface">
           <!-- COMPONENT: badge-dot -->
           <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Supabase Connected" class="inline-block w-2.5 h-2.5 rounded-full bg-digital-cyan shrink-0"></span>
@@ -246,13 +297,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-sidebar-muted">7 tables synced</span>
           </div>
         </div>
-      </div>
+        </div>
     </aside>
 
     <!-- Main Workspace -->
     <div class="flex-1 flex flex-col min-w-0">
       <!-- Top Utility Header -->
-      <header class="h-16 bg-light-surface border-b border-light-outline-variant sticky top-0 z-20 px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <header id="dashboard-topbar" class="h-16 bg-light-surface border-b border-light-outline-variant sticky top-0 z-20 px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-3">
           <button type="button" onclick="toggleSidebar()" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
@@ -293,8 +344,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
+          <!-- Logout Button -->
+          <button id="logout-admin-btn" type="button" aria-label="Logout dari dashboard" title="Logout" class="inline-flex items-center gap-2 px-3 py-2 rounded border border-red-200 text-red-600 hover:bg-red-50 hover:border-red-300 transition-colors duration-200 font-label text-sm font-semibold shrink-0">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">logout</span>
+            <span class="inline whitespace-nowrap">Logout</span>
+          </button>
+
           <!-- Admin Profile Chip -->
-          <a href="../admin_settings_and_profile/code.html" class="flex items-center gap-2.5 pl-2 pr-1 py-1 rounded hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <a href="./admin_settings_and_profile/code.html" class="flex items-center gap-2.5 pl-2 pr-1 py-1 rounded hover:bg-light-surface-container-low transition-colors duration-state-change">
             <img src="https://lh3.googleusercontent.com/aida/ALJJyrCiDFywiX2RLe_-96-wsqCFrCvZtJNC65eeqQPzSpTKsjIxilFzOkWcL3EEmEbwOcQ2kdo8-jz4-mgypi211_hZbJ4qqVNaQHCOPR-DZJSi96xpqFVSj4GsbgGw6eMyTPr5M14dWNxr4OG9XnF_2f4BTjfBKY32Wmi8uU7u71_c-Ad8oLBG_7EofuLYgXkbiLXosxefBuPu6JyulMMoB67DIoDFAwo-tmQbZdlWmNLGOg6rPwmM" alt="Astrid Lindqvist" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant">
             <div class="hidden sm:flex flex-col text-left">
               <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Astrid Lindqvist</span>
@@ -320,7 +377,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <option>Year to date</option>
             </select>
             <!-- COMPONENT: button-with-icon -->
-            <a href="../reports_and_csv_export/code.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary shadow-sm hover:bg-midnight-navy transition-colors duration-state-change">
+            <a href="./reports_and_csv_export/code.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary shadow-sm hover:bg-midnight-navy transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
               <span data-design-text-token="label-lg" class="font-label text-label-lg">Export Report</span>
             </a>
@@ -504,7 +561,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Recent Activity Logs</h3>
                 <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Latest mutations recorded in <code class="font-mono text-mono-sm">admin_activity_logs</code></p>
               </div>
-              <a href="../admin_activity_logs/code.html" class="font-label text-label-md text-light-primary hover:underline">View all logs</a>
+              <a href="./admin_activity_logs/code.html" class="font-label text-label-md text-light-primary hover:underline">View all logs</a>
             </div>
             <!-- COMPONENT: table-standard -->
             <div class="overflow-x-auto">
@@ -543,7 +600,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Quick Navigation Cards -->
           <div class="flex flex-col gap-gutter-md">
-            <a href="../products_management/code.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm hover:border-electric-blue transition-colors duration-state-change flex items-center justify-between gap-gutter-md">
+            <a href="./products_management/code.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm hover:border-electric-blue transition-colors duration-state-change flex items-center justify-between gap-gutter-md">
               <div>
                 <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Manage Products</h3>
                 <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">38 active SKUs &amp; pricing</p>
@@ -551,7 +608,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-electric-blue text-[20px]" aria-hidden="true">arrow_forward</span>
             </a>
 
-            <a href="../messages_inbox/code.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm hover:border-electric-blue transition-colors duration-state-change flex items-center justify-between gap-gutter-md">
+            <a href="./messages_inbox/code.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm hover:border-electric-blue transition-colors duration-state-change flex items-center justify-between gap-gutter-md">
               <div>
                 <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Review Unread Messages</h3>
                 <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">12 client inquiries awaiting reply</p>
@@ -559,7 +616,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-electric-blue text-[20px]" aria-hidden="true">arrow_forward</span>
             </a>
 
-            <a href="../database_backup_and_restore/code.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm hover:border-electric-blue transition-colors duration-state-change flex items-center justify-between gap-gutter-md">
+            <a href="./database_backup_and_restore/code.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm hover:border-electric-blue transition-colors duration-state-change flex items-center justify-between gap-gutter-md">
               <div>
                 <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Database Backup</h3>
                 <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Last snapshot: Today, 04:00 UTC</p>
@@ -572,6 +629,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </main>
     </div>
   </div>
+
+  <script type="module">
+    import { requireAdmin, logoutAdmin } from "./js/admin-core.js";
+
+    const adminAuthorized = await requireAdmin();
+    if (adminAuthorized) {
+      const logoutButton = document.getElementById("logout-admin-btn");
+      logoutButton?.addEventListener("click", async () => {
+        logoutButton.disabled = true;
+        logoutButton.textContent = "Logging out...";
+        try {
+          await logoutAdmin();
+        } catch (error) {
+          console.error("Logout gagal:", error);
+          logoutButton.disabled = false;
+          logoutButton.textContent = "Logout";
+        }
+      });
+    }
+  </script>
 
   <script>
     function toggleSidebar() {

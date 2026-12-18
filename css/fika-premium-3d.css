@@ -1,0 +1,141 @@
+/* FIKA DIGITAL STUDIO - PREMIUM 3D V2 */
+
+:root {
+  --fika-blue: #2563eb;
+  --fika-cyan: #06b6d4;
+  --fika-purple: #7c3aed;
+  --fika-card-shadow: 0 10px 25px rgba(37,99,235,.09), 0 3px 8px rgba(15,23,42,.06);
+  --fika-card-hover: 0 18px 36px rgba(37,99,235,.16), 0 6px 12px rgba(15,23,42,.08);
+}
+
+/* KARTU PREMIUM */
+main [class*="rounded-xl"],
+main [class*="rounded-2xl"] {
+  border-color: rgba(148,163,184,.24) !important;
+  box-shadow: var(--fika-card-shadow) !important;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease !important;
+}
+
+@media (hover: hover) {
+  main [class*="rounded-xl"]:hover,
+  main [class*="rounded-2xl"]:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--fika-card-hover) !important;
+    border-color: rgba(59,130,246,.35) !important;
+  }
+}
+
+/* TOMBOL BERWARNA DAN TIMBUL */
+main button,
+main [role="button"],
+main a.btn,
+main input[type="submit"] {
+  border-radius: 12px !important;
+  box-shadow: 0 4px 0 rgba(30,64,175,.12), 0 8px 18px rgba(37,99,235,.16) !important;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease !important;
+}
+
+main button[class*="bg-blue"],
+main button[class*="bg-indigo"],
+main button[class*="bg-violet"],
+main button[class*="bg-primary"] {
+  background-image: linear-gradient(135deg,#3b82f6,#2563eb 55%,#1d4ed8) !important;
+  color: white !important;
+}
+
+@media (hover: hover) {
+  main button:not(:disabled):hover,
+  main [role="button"]:hover,
+  main a.btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.06);
+    box-shadow: 0 5px 0 rgba(30,64,175,.10), 0 13px 25px rgba(37,99,235,.22) !important;
+  }
+}
+
+main button:active,
+main [role="button"]:active,
+main a.btn:active {
+  transform: translateY(2px) !important;
+  box-shadow: 0 2px 5px rgba(15,23,42,.12) !important;
+}
+
+/* AKSEN IKON */
+main [class*="rounded-full"],
+main [class*="rounded-lg"] {
+  transition: box-shadow .2s ease, filter .2s ease;
+}
+
+/* INPUT PREMIUM */
+main input:not([type="checkbox"]):not([type="radio"]),
+main select,
+main textarea {
+  border-radius: 11px !important;
+  border-color: #dbe4f0;
+}
+
+main input:focus,
+main select:focus,
+main textarea:focus {
+  outline: none !important;
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 4px rgba(59,130,246,.13) !important;
+}
+
+/* TABEL MODERN */
+main table { border-collapse: separate; border-spacing: 0; }
+main thead th { background: #eff6ff; }
+main tbody tr:hover { background: #eff6ff; }
+
+/* ANIMASI AMAN DI HP */
+@media (prefers-reduced-motion: reduce) {
+  main button, main a, main [role="button"],
+  main [class*="rounded-xl"], main [class*="rounded-2xl"] {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* FIKA-3D-LOGO-ANIMATION */
+
+/* Logo 3D premium */
+img[alt="Logo FIKA Digital Studio"] {
+  transform-style: preserve-3d;
+  transform-origin: center;
+  filter:
+    drop-shadow(0 3px 2px rgba(6, 182, 212, .30))
+    drop-shadow(0 5px 5px rgba(37, 99, 235, .25));
+  animation: fikaLogoFloat 3.5s ease-in-out infinite;
+  will-change: transform, filter;
+  transition: filter .3s ease;
+}
+
+@keyframes fikaLogoFloat {
+  0%, 100% {
+    transform: perspective(500px) translateY(0) rotateY(-5deg);
+    filter: drop-shadow(0 3px 2px rgba(6,182,212,.30))
+            drop-shadow(0 5px 5px rgba(37,99,235,.25));
+  }
+  50% {
+    transform: perspective(500px) translateY(-3px) rotateY(5deg);
+    filter: drop-shadow(0 5px 4px rgba(6,182,212,.45))
+            drop-shadow(0 8px 8px rgba(37,99,235,.32));
+  }
+}
+
+@media (hover: hover) {
+  img[alt="Logo FIKA Digital Studio"]:hover {
+    transform: perspective(500px) scale(1.12) rotateY(12deg);
+    filter: drop-shadow(0 5px 5px rgba(6,182,212,.55))
+            drop-shadow(0 9px 10px rgba(37,99,235,.38));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img[alt="Logo FIKA Digital Studio"] {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+/* END FIKA-3D-LOGO-ANIMATION */
