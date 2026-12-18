@@ -1,166 +1,292 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="FIKA DIGITAL STUDIO - Create. Innovate. Inspire.">
-  <title>FIKA DIGITAL STUDIO</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .contact-form { display:grid; gap:12px; max-width:650px; margin:25px auto 0; text-align:left; }
-    .contact-form label { font-weight:bold; }
-    .contact-form input,.contact-form textarea {
-      width:100%; padding:13px; border:1px solid #405477;
-      border-radius:8px; font:inherit;
-    }
-    .contact-form button { cursor:pointer; border:0; }
-    #contactMessage { margin-top:12px; font-weight:bold; }
-  </style>
+  <meta name="description" content="FIKA DIGITAL STUDIO adalah studio produk digital independen yang mengembangkan aplikasi, game, teknologi pendidikan, dan solusi bisnis.">
+  <meta name="theme-color" content="#101B35">
+  <title>FIKA DIGITAL STUDIO — Create. Innovate. Inspire.</title>
+  <link rel="icon" href="assets/logo-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/public-v3.css">
 </head>
 <body>
 
-<header>
-  <div class="brand">
-    <img src="logo-fika-transparan.svg" alt="FIKA DIGITAL STUDIO"
-         style="width:220px;height:auto;">
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="#beranda" aria-label="FIKA DIGITAL STUDIO - Beranda">
+      <img src="assets/logo-fika-transparan.svg" alt="FIKA DIGITAL STUDIO">
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" type="button"
+      aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mainNav">
+      MENU
+    </button>
+
+    <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#profil">Profil</a>
+      <a href="#divisi">Divisi</a>
+      <a href="produk.html">Produk</a>
+      <a href="company-profile.html">Company Profile</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a class="nav-contact" href="#kontak">Kontak</a>
+    </nav>
   </div>
-  <nav>
-    <a href="#beranda">Beranda</a>
-    <a href="#profil">Profil</a>
-    <a href="#divisi">Divisi</a>
-    <a href="produk.html">Produk</a>
-    <a href="company-profile.html">Company Profile</a>
-    <a href="portfolio.html">Portfolio</a>
-    <a href="#kontak">Kontak</a>
-  </nav>
 </header>
 
 <main>
-<section class="hero" id="beranda">
-  <div class="tag">INDEPENDENT DIGITAL STUDIO • EST. 2026</div>
-  <h1>Create. Innovate.<br><span>Inspire.</span></h1>
-  <p>
-    FIKA DIGITAL STUDIO adalah studio pengembangan digital
-    yang berfokus pada inovasi teknologi, aplikasi, game,
-    dan solusi kreatif untuk Indonesia dan dunia.
-  </p>
-  <div class="hero-actions">
-    <a class="button" href="produk.html">Jelajahi Produk</a>
-    <a class="button button-outline" href="#profil">Tentang Studio</a>
-  </div>
-  <div class="hero-note">
-    <span>TECHNOLOGY</span>
-    <span>CREATIVITY</span>
-    <span>INNOVATION</span>
-  </div>
-</section>
-
-<section id="profil">
-  <h2 class="section-title">Tentang FIKA</h2>
-  <p class="section-desc">
-    FIKA DIGITAL STUDIO merupakan studio pengembangan produk
-    digital independen yang membangun aplikasi, game, teknologi
-    pendidikan, solusi bisnis, dan berbagai inovasi digital.
-  </p>
-  <div class="cards">
-    <div class="card">
-      <h3>Visi Kami</h3>
-      <p>Menjadi studio digital independen yang profesional,
-      inovatif, dan mampu menghasilkan produk teknologi
-      berkualitas untuk Indonesia dan pasar global.</p>
+  <section class="hero" id="beranda">
+    <div class="container">
+      <div class="hero-inner">
+        <span class="eyebrow">Independent Digital Studio · Indonesia</span>
+        <h1>Create.<br>Innovate.<br><span>Inspire.</span></h1>
+        <p class="hero-copy">
+          FIKA DIGITAL STUDIO membangun produk dan solusi digital melalui
+          perpaduan teknologi, kreativitas, dan inovasi untuk Indonesia
+          serta pasar global.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="produk.html">Jelajahi Produk <span aria-hidden="true">&nbsp;→</span></a>
+          <a class="button button-outline" href="#profil">Kenali Studio Kami</a>
+        </div>
+        <div class="hero-meta">
+          <span>TECHNOLOGY</span>
+          <span>CREATIVITY</span>
+          <span>INNOVATION</span>
+          <span>PRODUCT DEVELOPMENT</span>
+        </div>
+      </div>
     </div>
-    <div class="card">
-      <h3>Misi Kami</h3>
-      <p>Mengembangkan produk digital yang bermanfaat,
-      menghadirkan solusi kreatif, mengintegrasikan teknologi,
-      serta membangun ekosistem produk yang berkelanjutan.</p>
+  </section>
+
+  <section class="section section-white" id="profil">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-copy">
+          <span class="section-kicker">Tentang Kami</span>
+          <h2 class="section-title">Membangun ide menjadi pengalaman digital.</h2>
+          <p>
+            FIKA DIGITAL STUDIO merupakan studio pengembangan produk digital
+            independen yang berfokus pada aplikasi, game, teknologi pendidikan,
+            solusi bisnis, dan perangkat digital.
+          </p>
+          <p>
+            Kami percaya bahwa teknologi yang baik bukan hanya inovatif,
+            tetapi juga bermanfaat, mudah digunakan, dan mampu memberikan
+            dampak nyata.
+          </p>
+          <a class="button" href="company-profile.html">Lihat Company Profile</a>
+        </div>
+        <div class="about-panel">
+          <span class="section-kicker">Our Direction</span>
+          <h3>Studio profesional. Banyak kemungkinan.</h3>
+          <p>
+            Mengembangkan ekosistem produk digital yang berkelanjutan
+            melalui kualitas, kreativitas, kolaborasi, dan inovasi.
+          </p>
+          <div class="about-points">
+            <div class="about-point">Product Innovation</div>
+            <div class="about-point">Creative Technology</div>
+            <div class="about-point">Digital Solutions</div>
+            <div class="about-point">Global Vision</div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="card">
-      <h3>Nilai Kami</h3>
-      <p>Kreativitas, inovasi, integritas, kualitas,
-      kolaborasi, dan komitmen untuk terus berkembang.</p>
+  </section>
+
+  <section class="section" id="divisi">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-kicker">Our Divisions</span>
+        <h2 class="section-title">Enam bidang. Satu ekosistem inovasi.</h2>
+        <p class="section-desc">
+          Setiap divisi memiliki fokus pengembangan untuk menghadirkan
+          produk dan layanan digital yang relevan.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="info-card">
+          <span class="card-index">01</span>
+          <h3>FIKA GAMES</h3>
+          <p>Pengembangan game dan pengalaman interaktif untuk Android, PC, dan platform digital.</p>
+        </article>
+        <article class="info-card">
+          <span class="card-index">02</span>
+          <h3>FIKA EDU</h3>
+          <p>Teknologi pendidikan, platform pembelajaran, dan solusi evaluasi digital.</p>
+        </article>
+        <article class="info-card">
+          <span class="card-index">03</span>
+          <h3>FIKA BUSINESS</h3>
+          <p>Solusi aplikasi dan sistem digital untuk kebutuhan bisnis serta organisasi.</p>
+        </article>
+        <article class="info-card">
+          <span class="card-index">04</span>
+          <h3>FIKA TOOLS</h3>
+          <p>Perangkat produktivitas dan utilitas untuk membantu aktivitas digital.</p>
+        </article>
+        <article class="info-card">
+          <span class="card-index">05</span>
+          <h3>FIKA CREATIVE</h3>
+          <p>Desain, identitas visual, dan konten kreatif dengan pendekatan modern.</p>
+        </article>
+        <article class="info-card">
+          <span class="card-index">06</span>
+          <h3>FIKA GROWTH</h3>
+          <p>Strategi pengembangan produk, operasional, dan pertumbuhan ekosistem digital.</p>
+        </article>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="divisi">
-  <h2 class="section-title">Divisi Studio</h2>
-  <p class="section-desc">Enam bidang pengembangan FIKA DIGITAL STUDIO.</p>
-  <div class="cards">
-    <div class="card"><h3>FIKA GAMES</h3><p>Pengembangan game Android, PC, dan platform digital.</p></div>
-    <div class="card"><h3>FIKA EDU</h3><p>Teknologi pendidikan dan aplikasi pembelajaran.</p></div>
-    <div class="card"><h3>FIKA BUSINESS</h3><p>Solusi digital untuk kebutuhan usaha dan organisasi.</p></div>
-    <div class="card"><h3>FIKA TOOLS</h3><p>Aplikasi produktivitas dan perangkat digital.</p></div>
-    <div class="card"><h3>FIKA CREATIVE</h3><p>Desain, identitas visual, dan konten kreatif.</p></div>
-    <div class="card"><h3>FIKA GROWTH</h3><p>Strategi pengembangan, operasional, dan pemasaran.</p></div>
-  </div>
-</section>
-
-<section id="produk">
-  <h2 class="section-title">Produk Digital</h2>
-  <p class="section-desc">Inovasi produk digital yang dikembangkan oleh FIKA DIGITAL STUDIO.</p>
-  <div class="cards">
-    <div class="card"><h3>FIKA ASSESSMENT</h3><p>Platform ujian digital dan evaluasi pendidikan.</p></div>
-    <div class="card"><h3>GARUDA ADVENTURE</h3><p>Game petualangan edukatif bertema Pramuka.</p></div>
-    <div class="card"><h3>FIKA BUSINESS</h3><p>Solusi aplikasi digital untuk kebutuhan bisnis.</p></div>
-    <div class="card"><h3>FIKA PDF TOOLS</h3><p>Perangkat bantu pengelolaan dokumen digital.</p></div>
-  </div>
-  <div style="text-align:center;margin-top:30px;">
-    <a class="button" href="produk.html">Lihat Semua Produk</a>
-  </div>
-</section>
-
-<section id="kontak">
-  <h2 class="section-title">Mari Berkolaborasi</h2>
-  <p class="section-desc">
-    Punya ide atau proyek digital? Kirim pesan kepada tim FIKA DIGITAL STUDIO.
-  </p>
-
-  <div class="card">
-    <h3>FIKA DIGITAL STUDIO</h3>
-    <p>Lokasi: Indonesia</p>
-    <p>Platform: Android, Web, dan PC</p>
-    <p>WhatsApp: 082377185097</p>
-    <p>Email: slamet.fika29@guru.smp.belajar.id</p>
-    <a class="button" href="https://wa.me/6282377185097" target="_blank" rel="noopener">Hubungi via WhatsApp</a>
-    <a class="button" href="mailto:slamet.fika29@guru.smp.belajar.id">Kirim Email</a>
-  </div>
-
-  <div class="card" style="margin-top:25px;">
-    <h3>Kirim Pesan kepada Kami</h3>
-    <p>Isi formulir berikut. Pesan akan masuk ke sistem administrator.</p>
-
-    <form id="contactForm" class="contact-form">
-      <div>
-        <label for="contactName">Nama Lengkap</label>
-        <input id="contactName" type="text" maxlength="120" required>
+  <section class="section section-white" id="produk">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-kicker">Selected Products</span>
+        <h2 class="section-title">Produk digital FIKA.</h2>
+        <p class="section-desc">
+          Beberapa inisiatif produk yang dikembangkan dalam ekosistem FIKA DIGITAL STUDIO.
+        </p>
       </div>
-      <div>
-        <label for="contactEmail">Email</label>
-        <input id="contactEmail" type="email" maxlength="254" required>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <span class="product-type">EDUCATION TECHNOLOGY</span>
+          <h3>FIKA ASSESSMENT</h3>
+          <p>Platform ujian digital dan evaluasi pendidikan untuk mendukung proses pembelajaran.</p>
+          <a href="produk.html">Jelajahi produk →</a>
+        </article>
+        <article class="product-card">
+          <span class="product-type">EDUCATIONAL GAME</span>
+          <h3>GARUDA ADVENTURE</h3>
+          <p>Game petualangan edukatif bertema Pramuka dengan pengalaman belajar yang interaktif.</p>
+          <a href="produk.html">Jelajahi produk →</a>
+        </article>
+        <article class="product-card">
+          <span class="product-type">BUSINESS SOLUTION</span>
+          <h3>FIKA BUSINESS</h3>
+          <p>Solusi aplikasi digital untuk membantu kebutuhan operasional bisnis dan organisasi.</p>
+          <a href="produk.html">Jelajahi produk →</a>
+        </article>
+        <article class="product-card">
+          <span class="product-type">PRODUCTIVITY TOOLS</span>
+          <h3>FIKA PDF TOOLS</h3>
+          <p>Perangkat bantu untuk pengelolaan dokumen dan kebutuhan produktivitas digital.</p>
+          <a href="produk.html">Jelajahi produk →</a>
+        </article>
       </div>
-      <div>
-        <label for="contactSubject">Subjek Pesan</label>
-        <input id="contactSubject" type="text" maxlength="180" required>
+
+      <div style="text-align:center;margin-top:30px">
+        <a class="button" href="produk.html">Lihat Semua Produk</a>
       </div>
-      <div>
-        <label for="contactText">Isi Pesan</label>
-        <textarea id="contactText" rows="5" maxlength="5000" required></textarea>
+    </div>
+  </section>
+
+  <section class="section" id="kontak">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-kicker">Get In Touch</span>
+        <h2 class="section-title">Mari berkolaborasi.</h2>
+        <p class="section-desc">
+          Punya ide, kebutuhan, atau proyek digital? Hubungi FIKA DIGITAL STUDIO.
+          Kami terbuka untuk diskusi dan kolaborasi.
+        </p>
       </div>
-      <button class="button" type="submit" id="sendContact">KIRIM PESAN</button>
-      <p id="contactMessage" role="status" aria-live="polite"></p>
-    </form>
-  </div>
-</section>
+
+      <div class="contact-grid">
+        <div class="contact-panel">
+          <h3>FIKA DIGITAL STUDIO</h3>
+          <p>Independent Digital Product &amp; Game Development Studio.</p>
+
+          <div class="contact-detail">
+            <strong>Lokasi</strong>
+            <span>Indonesia</span>
+          </div>
+          <div class="contact-detail">
+            <strong>Platform</strong>
+            <span>Android, Web, dan PC</span>
+          </div>
+          <div class="contact-detail">
+            <strong>WhatsApp</strong>
+            <span>082377185097</span>
+          </div>
+          <div class="contact-detail">
+            <strong>Email</strong>
+            <span>slamet.fika29@guru.smp.belajar.id</span>
+          </div>
+
+          <div class="contact-actions">
+            <a class="button" href="https://wa.me/6282377185097" target="_blank" rel="noopener">Hubungi via WhatsApp</a>
+            <a class="button button-outline" style="color:#287BFA;border-color:#287BFA" href="mailto:slamet.fika29@guru.smp.belajar.id">Kirim Email</a>
+          </div>
+        </div>
+
+        <div class="form-panel">
+          <h3>Kirim Pesan kepada Kami</h3>
+          <p>Pesan yang dikirim akan masuk ke sistem administrator FIKA.</p>
+
+          <form id="contactForm" class="contact-form">
+            <div>
+              <label for="contactName">Nama Lengkap</label>
+              <input id="contactName" type="text" maxlength="120" autocomplete="name" required>
+            </div>
+            <div>
+              <label for="contactEmail">Email</label>
+              <input id="contactEmail" type="email" maxlength="254" autocomplete="email" required>
+            </div>
+            <div>
+              <label for="contactSubject">Subjek Pesan</label>
+              <input id="contactSubject" type="text" maxlength="180" required>
+            </div>
+            <div>
+              <label for="contactText">Isi Pesan</label>
+              <textarea id="contactText" rows="5" maxlength="5000" required></textarea>
+            </div>
+            <button class="button" type="submit" id="sendContact">KIRIM PESAN</button>
+            <p id="contactMessage" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <div style="margin-bottom:12px;"><strong>FIKA DIGITAL STUDIO</strong></div>
-  <p>Create. Innovate. Inspire.</p>
-  <p>Independent Digital Product & Game Development Studio</p>
-  <p style="margin-top:15px;">© 2026 FIKA DIGITAL STUDIO. All Rights Reserved.</p>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-brand">FIKA DIGITAL STUDIO</div>
+      <p>Create. Innovate. Inspire.</p>
+      <p>Independent Digital Product &amp; Game Development Studio</p>
+    </div>
+    <div class="footer-copy">
+      <p>© 2026 FIKA DIGITAL STUDIO.</p>
+      <p>All Rights Reserved.</p>
+    </div>
+  </div>
 </footer>
+
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const mainNav = document.getElementById("mainNav");
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("is-open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Tutup menu navigasi" : "Buka menu navigasi");
+    menuToggle.textContent = isOpen ? "TUTUP" : "MENU";
+  });
+
+  mainNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mainNav.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Buka menu navigasi");
+      menuToggle.textContent = "MENU";
+    });
+  });
+</script>
 
 <script type="module">
 import { supabase } from "./supabase-config.js";
@@ -171,6 +297,7 @@ const message = document.getElementById("contactMessage");
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+
   button.disabled = true;
   button.textContent = "MENGIRIM...";
   message.textContent = "";
@@ -182,21 +309,24 @@ form.addEventListener("submit", async (event) => {
     message: document.getElementById("contactText").value.trim()
   };
 
-  const { error } = await supabase
-    .from("contact_messages")
-    .insert(record);
+  try {
+    const { error } = await supabase
+      .from("contact_messages")
+      .insert(record);
 
-  button.disabled = false;
-  button.textContent = "KIRIM PESAN";
+    if (error) throw error;
 
-  if (error) {
+    form.reset();
+    message.textContent = "Pesan berhasil dikirim. Terima kasih telah menghubungi kami!";
+    message.style.color = "#0D7A5F";
+  } catch (error) {
+    console.error("Gagal mengirim pesan:", error);
     message.textContent = "Pesan gagal dikirim. Silakan coba kembali.";
-    console.error(error);
-    return;
+    message.style.color = "#BA1A1A";
+  } finally {
+    button.disabled = false;
+    button.textContent = "KIRIM PESAN";
   }
-
-  form.reset();
-  message.textContent = "Pesan berhasil dikirim. Terima kasih telah menghubungi kami!";
 });
 </script>
 
