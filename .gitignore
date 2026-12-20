@@ -8,3 +8,9 @@ css/fika-premium-3d-before-logo-animation.css
 
 # Temporary diff artifact
 /tart admin-dashboard-v3.html
+
+# V4 local backups and preview sources
+/backup-sebelum-migrasi-v4/
+/_stitch_v4_source/
+/homepage-v4-preview.html
+/public-v4-preview/

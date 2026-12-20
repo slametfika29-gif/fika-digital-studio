@@ -1,195 +1,445 @@
-
-<!DOCTYPE html>
-<html lang="id">
-<head>
+<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Produk digital FIKA DIGITAL STUDIO">
-  <title>Produk Digital | FIKA DIGITAL STUDIO</title>
-  <link rel="stylesheet" href="style.css">
-
+  <title>Products — FIKA Digital Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#101B35',
+        'electric-blue': '#287BFA',
+        'digital-cyan': '#16C8D8',
+        'creative-purple': '#8B5CF6',
+        'success': '#0D9488',
+        'warning': '#D97706',
+        'light-primary': '#0057C0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0C6FEE',
+        'light-on-primary-container': '#FEFCFF',
+        'light-secondary': '#006972',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#58EDFE',
+        'light-on-secondary-container': '#006973',
+        'light-tertiary': '#6B38D4',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#8455EF',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#101B35',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#CFD9FC',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E2E7FF',
+        'light-surface-container-highest': '#DAE2FF',
+        'light-on-surface': '#101B35',
+        'light-surface-variant': '#DEE2F3',
+        'light-on-surface-variant': '#424754',
+        'light-outline': '#727786',
+        'light-outline-variant': '#C2C6D7',
+        'light-inverse-surface': '#25304B',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#AEC6FF',
+        'dark-primary': '#AEC6FF',
+        'dark-on-primary': '#002E6B',
+        'dark-primary-container': '#508EFF',
+        'dark-on-primary-container': '#00153A',
+        'dark-secondary': '#44DFEF',
+        'dark-on-secondary': '#00363B',
+        'dark-secondary-container': '#00C3D3',
+        'dark-on-secondary-container': '#004B52',
+        'dark-tertiary': '#D0BCFF',
+        'dark-on-tertiary': '#3C0091',
+        'dark-tertiary-container': '#A078FF',
+        'dark-on-tertiary-container': '#1D004F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#07122C',
+        'dark-on-background': '#DAE2FF',
+        'dark-surface': '#07122C',
+        'dark-surface-dim': '#07122C',
+        'dark-surface-bright': '#2E3854',
+        'dark-surface-container-lowest': '#030D27',
+        'dark-surface-container-low': '#101B35',
+        'dark-surface-container': '#141F39',
+        'dark-surface-container-high': '#1F2944',
+        'dark-surface-container-highest': '#2A344F',
+        'dark-on-surface': '#DAE2FF',
+        'dark-surface-variant': '#424754',
+        'dark-on-surface-variant': '#C2C6D7',
+        'dark-outline': '#8C90A0',
+        'dark-outline-variant': '#424754',
+        'dark-inverse-surface': '#DAE2FF',
+        'dark-inverse-on-surface': '#25304B',
+        'dark-inverse-primary': '#005AC5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Encode Sans"', 'sans-serif'],
+        'label': ['"Encode Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
-    .product-card {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
     }
-
-    .product-card .button {
-      margin-top: 15px;
-    }
-
-    .product-status {
-      display: inline-block;
-      padding: 6px 12px;
-      margin: 10px 0;
-      border-radius: 20px;
-      background: rgba(22,200,216,.12);
-      color: #16c8d8;
-      font-size: 12px;
-    }
-
-    #produk {
-      background: #f4f7fb;
-    }
-
-    .product-cta {
-      background: #101B35;
-      color: white;
-      text-align: center;
-    }
-
-    .product-cta .section-title,
-    .product-cta .section-desc {
-      color: white;
-    }
-
-    #product-message {
-      text-align: center;
-      padding: 20px;
-    }
-
-    .product-image {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 15px;
-    }
+    [hidden] { display: none !important; }
   </style>
 </head>
+<body class="min-h-[1024px] flex flex-col bg-light-surface text-light-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-<body>
+  <!-- Shared Studio Header -->
+  <header class="sticky top-0 z-40 bg-midnight-navy border-b border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="index.html" class="flex items-center gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-blue rounded-sm">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#141F39" stroke="#287BFA" stroke-width="1.5"></rect>
+          <path d="M11 11H25V15H15.5V17.5H23V21.5H15.5V26H11V11Z" fill="#FFFFFF"></path>
+          <circle cx="24" cy="24" r="2.5" fill="#16C8D8"></circle>
+        </svg>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary tracking-tight leading-none">FIKA</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-digital-cyan tracking-widest uppercase">Digital Studio</span>
+        </div>
+      </a>
 
-<header>
-  <div class="brand">
-    <a href="index.html">
-      <img src="logo-fika-transparan.svg" alt="FIKA DIGITAL STUDIO">
-    </a>
-  </div>
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="index.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-light-on-primary transition-colors duration-state-change">Home</a>
+        <a href="produk.html" data-design-text-token="label-lg" class="font-label text-label-lg text-digital-cyan border-b-2 border-digital-cyan py-gutter-xs">Products</a>
+        <a href="portfolio.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-light-on-primary transition-colors duration-state-change">Portfolio</a>
+        <a href="company-profile.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-light-on-primary transition-colors duration-state-change">Company Profile</a>
+      </nav>
 
-  <nav>
-    <a href="index.html#beranda">Beranda</a>
-    <a href="index.html#profil">Profil</a>
-    <a href="index.html#divisi">Divisi</a>
-    <a href="produk.html">Produk</a>
-    <a href="company-profile.html">Company Profile</a>
-    <a href="portfolio.html">Portfolio</a>
-    <a href="index.html#kontak">Kontak</a>
-  </nav>
-</header>
+      <div class="flex items-center gap-gutter-md">
+        <a href="company-profile.html#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-digital-cyan">
+          <span data-design-text-token="label-lg">Start a Project</span>
+        </a>
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
 
-<main>
+    <div id="mobile-menu" class="hidden md:hidden bg-dark-surface-container-low border-t border-dark-outline-variant px-page-margin py-gutter-md">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-gutter-md">
+        <a href="index.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Home</a>
+        <a href="produk.html" data-design-text-token="label-lg" class="font-label text-label-lg text-digital-cyan">Products</a>
+        <a href="portfolio.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Portfolio</a>
+        <a href="company-profile.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Company Profile</a>
+        <a href="company-profile.html#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-electric-blue">Start a Project</a>
+      </nav>
+    </div>
+  </header>
 
-  <section class="hero">
-    <div class="tag">FIKA DIGITAL STUDIO</div>
-    <h1>Our Digital <span>Products.</span></h1>
-    <p>
-      Solusi digital, teknologi pendidikan, aplikasi produktivitas,
-      dan game inovatif untuk Indonesia dan dunia.
-    </p>
-  </section>
+  <main class="flex-1">
+    <!-- Catalog Hero -->
+    <section class="bg-midnight-navy text-dark-on-surface py-section-sm border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-md">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-digital-cyan uppercase tracking-wider">Product Catalog</span>
+        <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-primary text-balance">
+          Digital products engineered across six studio divisions.
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant max-w-prose">
+          Explore FIKA Digital Studio&#39;s commercial games, educational software, enterprise platforms, and developer tools.
+        </p>
+      </div>
+    </section>
 
-  <section id="produk">
-    <h2 class="section-title">Explore Our Products</h2>
-    <p class="section-desc">
-      Kenali produk yang sedang dikembangkan oleh FIKA DIGITAL STUDIO.
-    </p>
+    <!-- Filter & Search Bar -->
+    <section class="bg-light-surface-container-lowest border-b border-light-outline-variant py-gutter-lg">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+        <div role="tablist" aria-label="Filter products by division" class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" data-filter="all" class="filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">All (6)</button>
+          <button type="button" data-filter="FIKA GAMES" class="filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">FIKA GAMES</button>
+          <button type="button" data-filter="FIKA EDU" class="filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">FIKA EDU</button>
+          <button type="button" data-filter="FIKA BUSINESS" class="filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">FIKA BUSINESS</button>
+          <button type="button" data-filter="FIKA TOOLS" class="filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">FIKA TOOLS</button>
+        </div>
 
-    <div id="product-message">Memuat produk...</div>
-    <div class="cards" id="product-list"></div>
-  </section>
+        <div class="relative w-full lg:w-80">
+          <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+          <input id="product-search" type="search" placeholder="Search products..." aria-label="Search products" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-electric-blue focus:ring-1 focus:ring-electric-blue">
+        </div>
+      </div>
+    </section>
 
-  <section class="product-cta">
-    <h2 class="section-title">Have an Idea?</h2>
-    <p class="section-desc">
-      Mari berkolaborasi menciptakan inovasi digital berikutnya.
-    </p>
-    <a class="button" href="index.html#kontak">Hubungi Kami</a>
-  </section>
+    <!-- Product Grid -->
+    <section class="py-section-md bg-light-surface">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between">
+          <span id="product-count" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Showing 6 of 6 products</span>
+        </div>
 
-</main>
+        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Product 1 -->
+          <article data-category="FIKA GAMES" data-name="GARUDA ADVENTURE" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card h-full flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+            <div>
+              <img src="images/products/image_1.png" alt="GARUDA ADVENTURE" class="w-full aspect-video object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary uppercase">FIKA GAMES</span>
+                  <span data-component-id="badge-beta" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high text-light-tertiary font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Early Access</span>
+                  </span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">GARUDA ADVENTURE</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Game petualangan edukatif yang mengangkat nilai kepramukaan, karakter, kepemimpinan, kemandirian, dan kerja sama.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">PC · Steam · Console</span>
+              <a href="detail-produk.html?produk=garuda-adventure" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:underline">View Details</a>
+            </footer>
+          </article>
 
-<footer>
-  <strong>FIKA DIGITAL STUDIO</strong>
-  <p>Create. Innovate. Inspire.</p>
-  <p>Independent Digital Product & Game Development Studio</p>
-  <p>© 2026 FIKA DIGITAL STUDIO. All Rights Reserved.</p>
-</footer>
+          <!-- Product 2 -->
+          <article data-category="FIKA EDU" data-name="FIKA ASSESSMENT" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card h-full flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+            <div>
+              <img src="images/products/image_2.png" alt="FIKA ASSESSMENT" class="w-full aspect-video object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary uppercase">FIKA EDU</span>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Live</span>
+                  </span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">FIKA ASSESSMENT</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Platform ujian dan evaluasi pendidikan berbasis digital untuk membantu sekolah mengelola asesmen secara lebih efektif, praktis, dan terstruktur.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Web · iOS · Android</span>
+              <a href="detail-produk.html?produk=fika-assessment" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:underline">View Details</a>
+            </footer>
+          </article>
 
-<script type="module">
-  import { supabase } from "./supabase-config.js";
+          <!-- Product 3 -->
+          <article data-category="FIKA BUSINESS" data-name="FIKA BUSINESS" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card h-full flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+            <div>
+              <img src="images/products/image_3.png" alt="FIKA BUSINESS" class="w-full aspect-video object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase">FIKA BUSINESS</span>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Live</span>
+                  </span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">FIKA BUSINESS</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Solusi aplikasi digital untuk membantu kebutuhan administrasi, pengelolaan usaha, pencatatan, dan produktivitas organisasi.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Cloud · Desktop · API</span>
+              <a href="detail-produk.html?produk=fika-business" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:underline">View Details</a>
+            </footer>
+          </article>
 
-  const productList = document.getElementById("product-list");
-  const message = document.getElementById("product-message");
+          <!-- Product 4 -->
+          <article data-category="FIKA TOOLS" data-name="FIKA PDF TOOLS" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card h-full flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+            <div>
+              <img src="images/products/image_4.png" alt="FIKA PDF TOOLS" class="w-full aspect-video object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase">FIKA TOOLS</span>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Live</span>
+                  </span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">FIKA PDF TOOLS</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Perangkat bantu pengelolaan dokumen digital untuk mendukung kebutuhan pekerjaan dan produktivitas sehari-hari.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Windows · macOS · Linux</span>
+              <a href="detail-produk.html?produk=fika-pdf-tools" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:underline">View Details</a>
+            </footer>
+          </article>
 
-  async function loadProducts() {
-    message.textContent = "Memuat produk...";
+          <!-- Product 5 -->
 
-    const { data, error } = await supabase
-      .from("products")
-      .select("*")
-      .order("created_at", { ascending: false });
+          <!-- Product 6 -->
+        </div>
 
-    if (error) {
-      message.textContent = "Produk belum dapat dimuat. Silakan coba lagi.";
-      console.error("Supabase error:", error);
-      return;
-    }
+        <div id="empty-state" class="hidden p-gutter-xl rounded-md bg-light-surface-container-low border border-light-outline-variant text-center">
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">No products match your current filter. Try clearing the search query or selecting All.</p>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    productList.replaceChildren();
+  <!-- Shared Studio Footer -->
+  <footer class="bg-dark-surface-container-lowest text-dark-on-surface border-t border-dark-outline-variant py-section-sm">
+    <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+      <div class="md:col-span-5 flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary">FIKA DIGITAL STUDIO</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant max-w-sm">
+          Create. Innovate. Inspire. Digital products, technology, and creative solutions.
+        </p>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-digital-cyan">Digital Products · Technology · Creative Solutions</span>
+      </div>
 
-    if (!data || data.length === 0) {
-      message.textContent = "Belum ada produk yang tersedia.";
-      return;
-    }
+      <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary uppercase tracking-wider">Navigation</h3>
+        <a href="index.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-light-on-primary">Home</a>
+        <a href="produk.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-light-on-primary">Products</a>
+        <a href="portfolio.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-light-on-primary">Portfolio</a>
+        <a href="company-profile.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-light-on-primary">Company Profile</a>
+      </div>
 
-    message.textContent = "";
+      <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary uppercase tracking-wider">Divisions</h3>
+        <div class="grid grid-cols-2 gap-gutter-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">FIKA GAMES</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">FIKA EDU</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">FIKA BUSINESS</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">FIKA TOOLS</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">FIKA CREATIVE</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">FIKA GROWTH</span>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-page-margin mt-gutter-xl pt-gutter-lg border-t border-dark-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">© 2026 FIKA Digital Studio. All rights reserved.</span>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Create. Innovate. Inspire.</span>
+    </div>
+  </footer>
 
-    data.forEach((product) => {
-      const card = document.createElement("div");
-      card.className = "card product-card";
-
-      if (product.image_url) {
-        const image = document.createElement("img");
-        image.className = "product-image";
-        image.src = product.image_url;
-        image.alt = product.name || "Produk FIKA";
-        image.loading = "lazy";
-        card.appendChild(image);
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-toggle');
+      var menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', function () {
+          var isHidden = menu.classList.contains('hidden');
+          menu.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
       }
 
-      const title = document.createElement("h3");
-      title.textContent = product.name;
-      card.appendChild(title);
+      var activeFilter = 'all';
+      var searchQuery = '';
+      var cards = document.querySelectorAll('.product-card');
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var searchInput = document.getElementById('product-search');
+      var countEl = document.getElementById('product-count');
+      var emptyEl = document.getElementById('empty-state');
 
-      const status = document.createElement("span");
-      status.className = "product-status";
-      status.textContent = product.status || "Dalam Pengembangan";
-      card.appendChild(status);
+      function applyFilters() {
+        var visible = 0;
+        cards.forEach(function (card) {
+          var cat = card.getAttribute('data-category');
+          var name = (card.getAttribute('data-name') || '').toLowerCase();
+          var matchesCat = activeFilter === 'all' || cat === activeFilter;
+          var matchesSearch = !searchQuery || name.indexOf(searchQuery) !== -1 || cat.toLowerCase().indexOf(searchQuery) !== -1;
+          if (matchesCat && matchesSearch) {
+            card.classList.remove('hidden');
+            visible++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+        if (countEl) countEl.textContent = 'Showing ' + visible + ' of ' + cards.length + ' products';
+        if (emptyEl) emptyEl.classList.toggle('hidden', visible > 0);
+      }
 
-      const description = document.createElement("p");
-      description.textContent = product.description || "Informasi produk segera hadir.";
-      card.appendChild(description);
+      filterBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          activeFilter = b.getAttribute('data-filter');
+          filterBtns.forEach(function (other) {
+            other.classList.remove('bg-light-primary', 'text-light-on-primary');
+            other.classList.add('bg-light-surface-container-low', 'text-light-on-surface');
+          });
+          b.classList.remove('bg-light-surface-container-low', 'text-light-on-surface');
+          b.classList.add('bg-light-primary', 'text-light-on-primary');
+          applyFilters();
+        });
+      });
 
-      const division = document.createElement("p");
-      const strong = document.createElement("strong");
-      strong.textContent = "Divisi: ";
-      division.append(strong, document.createTextNode(product.division || "-"));
-      card.appendChild(division);
+      if (searchInput) {
+        searchInput.addEventListener('input', function (e) {
+          searchQuery = e.target.value.trim().toLowerCase();
+          applyFilters();
+        });
+      }
+    })();
+  </script>
 
-      const button = document.createElement("a");
-      button.className = "button";
-      button.href = "detail-produk.html";
-      button.textContent = "Lihat Detail";
-      card.appendChild(button);
 
-      productList.appendChild(card);
-    });
-  }
-
-  loadProducts();
-</script>
-
-</body>
-</html>
+</body></html>

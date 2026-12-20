@@ -1,282 +1,407 @@
-
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Portfolio dan project showcase FIKA DIGITAL STUDIO.">
-<title>Portfolio | FIKA DIGITAL STUDIO</title>
-<link rel="stylesheet" href="style.css">
-
-<style>
-:root {
-  --navy:#101b35;
-  --blue:#287bfa;
-  --cyan:#16c8d8;
-  --purple:#8b5cf6;
-}
-*{box-sizing:border-box;scroll-behavior:smooth}
-.portfolio-hero{
-  padding:100px 8%;text-align:center;color:white;
-  background:radial-gradient(circle at 80% 20%,rgba(40,123,250,.4),transparent 35%),linear-gradient(135deg,#101b35,#203e70)
-}
-.portfolio-hero .tag{color:var(--cyan);letter-spacing:3px;font-weight:bold}
-.portfolio-hero h1{font-size:clamp(38px,7vw,65px);margin:20px 0}
-.portfolio-hero h1 span{color:var(--cyan)}
-.portfolio-hero p{max-width:700px;margin:auto;line-height:1.9}
-.portfolio-section{padding:75px 8%}
-.portfolio-heading{text-align:center;margin-bottom:40px}
-.portfolio-heading h2{font-size:clamp(27px,4vw,40px)}
-.portfolio-heading p{line-height:1.8;opacity:.8}
-.portfolio-filters{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:35px}
-.filter-btn{padding:10px 20px;border:1px solid var(--blue);border-radius:30px;background:transparent;color:inherit;cursor:pointer;font:inherit;transition:.3s}
-.filter-btn.active,.filter-btn:hover{background:var(--blue);color:white}
-.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:24px}
-.project-card{overflow:hidden;border-radius:18px;background:rgba(40,123,250,.07);border:1px solid rgba(40,123,250,.2);transition:.3s}
-.project-card:hover{transform:translateY(-7px);border-color:var(--blue)}
-.project-visual{height:165px;display:flex;justify-content:center;align-items:center;font-size:45px;font-weight:bold;color:white;background:linear-gradient(135deg,#174b9a,#16c8d8)}
-.project-image{width:100%;height:165px;object-fit:cover;display:block}
-.project-content{padding:23px}
-.project-content h3{margin-top:0}
-.project-content p{line-height:1.8}
-.project-category{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:1px}
-.project-status{display:inline-block;padding:7px 12px;border-radius:20px;background:rgba(22,200,216,.12);color:var(--cyan);font-size:12px;margin:8px 0 15px}
-.project-content .button{display:inline-block;margin-top:8px}
-.project-card.hidden{display:none}
-.project-card.featured{border:1px solid rgba(22,200,216,.75);box-shadow:0 8px 28px rgba(22,200,216,.12)}
-.featured-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;margin:0 0 12px;border-radius:20px;background:linear-gradient(135deg,#174b9a,#16c8d8);color:#fff;font-size:10px;font-weight:800;letter-spacing:1px}
-.portfolio-cta{padding:75px 8%;text-align:center;background:linear-gradient(135deg,#101b35,#203e70);color:white}
-.portfolio-cta h2{font-size:clamp(28px,5vw,42px)}
-.portfolio-cta p{line-height:1.8}
-.portfolio-footer{padding:35px 5%;text-align:center;background:#0a1225;color:white;line-height:1.8}
-#portfolioMessage{text-align:center;padding:25px}
-@media(max-width:650px){
-.portfolio-hero{padding:75px 6%}
-.portfolio-section{padding:55px 6%}
-.project-grid{grid-template-columns:1fr}
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <div class="brand">
-    <a href="index.html">
-      <img src="logo-fika-transparan.svg" alt="FIKA DIGITAL STUDIO" style="width:220px;height:auto;">
-    </a>
-  </div>
-  <nav>
-    <a href="index.html">Beranda</a>
-    <a href="index.html#profil">Profil</a>
-    <a href="index.html#divisi">Divisi</a>
-    <a href="produk.html">Produk</a>
-    <a href="company-profile.html">Company Profile</a>
-    <a href="portfolio.html">Portfolio</a>
-    <a href="index.html#kontak">Kontak</a>
-  </nav>
-</header>
-
-<main>
-
-<section class="portfolio-hero">
-  <div class="tag">OUR WORK • OUR INNOVATION</div>
-  <h1>Portfolio & <span>Projects.</span></h1>
-  <p>
-    Menampilkan gagasan, proyek, dan produk digital
-    yang sedang dikembangkan oleh FIKA DIGITAL STUDIO.
-  </p>
-</section>
-
-<section class="portfolio-section">
-
-  <div class="portfolio-heading">
-    <h2>Explore Our Projects</h2>
-    <p>Jelajahi berbagai bidang inovasi dan pengembangan produk digital kami.</p>
-  </div>
-
-  <div class="portfolio-filters">
-    <button class="filter-btn active" data-filter="all">Semua</button>
-    <button class="filter-btn" data-filter="education">Education</button>
-    <button class="filter-btn" data-filter="games">Games</button>
-    <button class="filter-btn" data-filter="business">Business</button>
-    <button class="filter-btn" data-filter="tools">Tools</button>
-  </div>
-
-  <div id="portfolioMessage">Memuat portfolio...</div>
-  <div class="project-grid" id="projectGrid"></div>
-
-</section>
-
-<section class="portfolio-section">
-  <div class="portfolio-heading">
-    <h2>Our Development Approach</h2>
-    <p>Setiap proyek dikembangkan melalui proses yang terarah dan berkelanjutan.</p>
-  </div>
-
-  <div class="project-grid">
-    <div class="card">
-      <h3>Research</h3>
-      <p>Memahami kebutuhan dan peluang pengembangan.</p>
-    </div>
-    <div class="card">
-      <h3>Design</h3>
-      <p>Menyusun konsep, desain, dan pengalaman pengguna.</p>
-    </div>
-    <div class="card">
-      <h3>Development</h3>
-      <p>Membangun fungsi dan teknologi produk.</p>
-    </div>
-    <div class="card">
-      <h3>Improvement</h3>
-      <p>Menguji dan menyempurnakan kualitas produk.</p>
-    </div>
-  </div>
-</section>
-
-<section class="portfolio-cta">
-  <h2>Have a Project in Mind?</h2>
-  <p>Mari berkolaborasi menciptakan solusi dan inovasi digital berikutnya.</p>
-  <a class="button" href="https://wa.me/6282377185097" target="_blank" rel="noopener">Start a Collaboration</a>
-  <a class="button button-outline" href="produk.html">Explore Products</a>
-</section>
-
-</main>
-
-<footer class="portfolio-footer">
-  <h3>FIKA DIGITAL STUDIO</h3>
-  <p>Create. Innovate. Inspire.</p>
-  <p>Independent Digital Product & Game Development Studio</p>
-  <p>© 2026 FIKA DIGITAL STUDIO. All Rights Reserved.</p>
-</footer>
-
-<script type="module">
-import { supabase } from "./supabase-config.js";
-
-const grid = document.getElementById("projectGrid");
-const message = document.getElementById("portfolioMessage");
-const filters = document.querySelectorAll(".filter-btn");
-
-let projects = [];
-
-function getCategory(category){
-  const value = (category || "").toLowerCase().trim();
-
-  if(value.includes("edu")) return "education";
-  if(value.includes("game")) return "games";
-  if(value.includes("business") || value.includes("fintech") || value.includes("commerce") || value.includes("saas")) return "business";
-  if(value.includes("website") || value.includes("mobile") || value.includes("tool")) return "tools";
-
-  return "other";
-}
-
-function renderProjects(filter="all"){
-  grid.replaceChildren();
-
-  const filtered = projects.filter(project => {
-    return filter === "all" || getCategory(project.category) === filter;
-  });
-
-  if(filtered.length === 0){
-    message.textContent = projects.length
-      ? "Tidak ada proyek dalam kategori ini."
-      : "Belum ada portfolio yang tersedia.";
-    return;
-  }
-
-  message.textContent = "";
-
-  filtered.forEach(project => {
-    const card = document.createElement("article");
-    card.className = project.status === "Featured" ? "project-card featured" : "project-card";
-
-    if(project.image_url){
-      const image = document.createElement("img");
-      image.className = "project-image";
-      image.src = project.image_url;
-      image.alt = project.title;
-      image.loading = "lazy";
-      image.onerror = () => {
-        image.replaceWith(createVisual(project.title));
-      };
-      card.appendChild(image);
-    } else {
-      card.appendChild(createVisual(project.title));
-    }
-
-    const content = document.createElement("div");
-    content.className = "project-content";
-
-    const category = document.createElement("div");
-    category.className = "project-category";
-    category.textContent = project.category || "PROJECT";
-
-    const title = document.createElement("h3");
-    title.textContent = project.title;
-
-    const description = document.createElement("p");
-    description.textContent = project.description || "Informasi proyek segera hadir.";
-
-    if(project.status === "Featured"){
-      const badge = document.createElement("span");
-      badge.className = "featured-badge";
-      badge.textContent = "★ FEATURED PROJECT";
-      content.appendChild(badge);
-    }
-
-    content.append(category,title,description);
-
-    if(project.project_url){
-      const link = document.createElement("a");
-      link.className = "button";
-      link.href = project.project_url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Lihat Proyek";
-      content.appendChild(link);
-    }
-
-    card.appendChild(content);
-    grid.appendChild(card);
-  });
-}
-
-function createVisual(title){
-  const visual = document.createElement("div");
-  visual.className = "project-visual";
-  visual.textContent = (title || "FIKA").substring(0,8).toUpperCase();
-  return visual;
-}
-
-async function loadPortfolio(){
-  message.textContent = "Memuat portfolio...";
-
-  const {data,error} = await supabase
-    .from("portfolio")
-    .select("*")
-    .in("status",["Published","Featured"])
-    .order("created_at",{ascending:false});
-
-  if(error){
-    console.error(error);
-    message.textContent = "Portfolio gagal dimuat. Silakan coba lagi.";
-    return;
-  }
-
-  projects = data || [];
-  renderProjects();
-}
-
-filters.forEach(button => {
-  button.addEventListener("click",()=>{
-    filters.forEach(item=>item.classList.remove("active"));
-    button.classList.add("active");
-    renderProjects(button.dataset.filter);
-  });
-});
-
-loadPortfolio();
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — FIKA Digital Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#101B35',
+        'electric-blue': '#287BFA',
+        'digital-cyan': '#16C8D8',
+        'creative-purple': '#8B5CF6',
+        'success': '#0D9488',
+        'warning': '#D97706',
+        'light-primary': '#0057C0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0C6FEE',
+        'light-on-primary-container': '#FEFCFF',
+        'light-secondary': '#006972',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#58EDFE',
+        'light-on-secondary-container': '#006973',
+        'light-tertiary': '#6B38D4',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#8455EF',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#101B35',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#CFD9FC',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E2E7FF',
+        'light-surface-container-highest': '#DAE2FF',
+        'light-on-surface': '#101B35',
+        'light-surface-variant': '#DEE2F3',
+        'light-on-surface-variant': '#424754',
+        'light-outline': '#727786',
+        'light-outline-variant': '#C2C6D7',
+        'light-inverse-surface': '#25304B',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#AEC6FF',
+        'dark-primary': '#AEC6FF',
+        'dark-on-primary': '#002E6B',
+        'dark-primary-container': '#508EFF',
+        'dark-on-primary-container': '#00153A',
+        'dark-secondary': '#44DFEF',
+        'dark-on-secondary': '#00363B',
+        'dark-secondary-container': '#00C3D3',
+        'dark-on-secondary-container': '#004B52',
+        'dark-tertiary': '#D0BCFF',
+        'dark-on-tertiary': '#3C0091',
+        'dark-tertiary-container': '#A078FF',
+        'dark-on-tertiary-container': '#1D004F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#07122C',
+        'dark-on-background': '#DAE2FF',
+        'dark-surface': '#07122C',
+        'dark-surface-dim': '#07122C',
+        'dark-surface-bright': '#2E3854',
+        'dark-surface-container-lowest': '#030D27',
+        'dark-surface-container-low': '#101B35',
+        'dark-surface-container': '#141F39',
+        'dark-surface-container-high': '#1F2944',
+        'dark-surface-container-highest': '#2A344F',
+        'dark-on-surface': '#DAE2FF',
+        'dark-surface-variant': '#424754',
+        'dark-on-surface-variant': '#C2C6D7',
+        'dark-outline': '#8C90A0',
+        'dark-outline-variant': '#424754',
+        'dark-inverse-surface': '#DAE2FF',
+        'dark-inverse-on-surface': '#25304B',
+        'dark-inverse-primary': '#005AC5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Encode Sans"', 'sans-serif'],
+        'label': ['"Encode Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex flex-col bg-light-surface text-light-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-</body>
-</html>
+  <!-- Shared Studio Header -->
+  <header class="sticky top-0 z-40 bg-midnight-navy border-b border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="index.html" class="flex items-center gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-blue rounded-sm">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#141F39" stroke="#287BFA" stroke-width="1.5"></rect>
+          <path d="M11 11H25V15H15.5V17.5H23V21.5H15.5V26H11V11Z" fill="#FFFFFF"></path>
+          <circle cx="24" cy="24" r="2.5" fill="#16C8D8"></circle>
+        </svg>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary tracking-tight leading-none">FIKA</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-digital-cyan tracking-widest uppercase">Digital Studio</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="index.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-light-on-primary transition-colors duration-state-change">Home</a>
+        <a href="produk.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-light-on-primary transition-colors duration-state-change">Products</a>
+        <a href="portfolio.html" data-design-text-token="label-lg" class="font-label text-label-lg text-digital-cyan border-b-2 border-digital-cyan py-gutter-xs">Portfolio</a>
+        <a href="company-profile.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-light-on-primary transition-colors duration-state-change">Company Profile</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-md">
+        <a href="company-profile.html#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-digital-cyan">
+          <span data-design-text-token="label-lg">Start a Project</span>
+        </a>
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-dark-surface-container-low border-t border-dark-outline-variant px-page-margin py-gutter-md">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-gutter-md">
+        <a href="index.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Home</a>
+        <a href="produk.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Products</a>
+        <a href="portfolio.html" data-design-text-token="label-lg" class="font-label text-label-lg text-digital-cyan">Portfolio</a>
+        <a href="company-profile.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Company Profile</a>
+        <a href="company-profile.html#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-electric-blue">Start a Project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Portfolio Hero -->
+    <section class="bg-midnight-navy text-dark-on-surface py-section-sm border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-md">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-digital-cyan uppercase tracking-wider">Portfolio FIKA DIGITAL STUDIO</span>
+        <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-primary text-balance">
+          Karya Digital untuk Ide dan Kebutuhan Nyata.
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant max-w-prose">
+          Jelajahi produk dan proyek digital FIKA DIGITAL STUDIO yang dikembangkan melalui perpaduan teknologi, kreativitas, dan inovasi.
+        </p>
+      </div>
+    </section>
+
+    <!-- Featured Project -->
+    <section class="py-section-md bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7">
+          <div class="rounded-lg overflow-hidden border border-light-outline-variant shadow-md">
+            <img src="images/portfolio/image_1.png" alt="GARUDA ADVENTURE" class="w-full aspect-video object-cover">
+          </div>
+        </div>
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-tertiary uppercase tracking-wider">Proyek Unggulan · FIKA GAMES</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">GARUDA ADVENTURE</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Game petualangan edukatif yang mengangkat nilai-nilai kepramukaan, karakter, kepemimpinan, kemandirian, dan kerja sama.
+          </p>
+          <div class="grid grid-cols-3 gap-gutter-sm py-gutter-md border-y border-light-outline-variant">
+            <div>
+              <span class="font-title text-title-lg text-light-on-surface block">Game</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Produk Digital</span>
+            </div>
+            <div>
+              <span class="font-title text-title-lg text-light-on-surface block">Edukasi</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Konsep</span>
+            </div>
+            <div>
+              <span class="font-title text-title-lg text-light-on-surface block">FIKA</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Pengembang</span>
+            </div>
+          </div>
+          <a href="detail-produk.html?produk=garuda-adventure" class="self-start inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Lihat Produk</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Grid -->
+    <section class="py-section-md bg-light-surface">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Proyek dan Produk Kami</h2>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-pfilter="all" class="pfilter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Semua</button>
+            <button type="button" data-pfilter="Education" class="pfilter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container">Pendidikan</button>
+            <button type="button" data-pfilter="Enterprise" class="pfilter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container">Bisnis</button>
+            <button type="button" data-pfilter="Tools" class="pfilter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container">Tools</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <article data-pcat="Education" class="p-card h-full flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+            <div>
+              <img src="images/portfolio/image_2.png" alt="FIKA ASSESSMENT" class="w-full aspect-video object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary uppercase">Pendidikan · FIKA EDU</span>
+                <h3 class="font-headline text-headline-sm text-light-on-surface">FIKA ASSESSMENT</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Platform ujian dan evaluasi pendidikan berbasis digital untuk membantu sekolah mengelola asesmen secara lebih efektif, praktis, dan terstruktur.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-secondary">FIKA EDU</span>
+              <a href="detail-produk.html?produk=fika-assessment" class="font-label text-label-lg text-light-primary hover:underline">Lihat Produk</a>
+            </footer>
+          </article>
+
+          <article data-pcat="Enterprise" class="p-card h-full flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+            <div>
+              <img src="images/portfolio/image_3.png" alt="FIKA BUSINESS" class="w-full aspect-video object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-primary uppercase">Bisnis · FIKA BUSINESS</span>
+                <h3 class="font-headline text-headline-sm text-light-on-surface">FIKA BUSINESS</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Solusi aplikasi digital untuk membantu kebutuhan administrasi, pengelolaan usaha, pencatatan, dan produktivitas organisasi.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-primary">FIKA BUSINESS</span>
+              <a href="detail-produk.html?produk=fika-business" class="font-label text-label-lg text-light-primary hover:underline">Lihat Produk</a>
+            </footer>
+          </article>
+
+          <article data-pcat="Tools" class="p-card h-full flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+            <div>
+              <img src="images/portfolio/image_4.png" alt="FIKA PDF TOOLS" class="w-full aspect-video object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-primary uppercase">Tools · FIKA TOOLS</span>
+                <h3 class="font-headline text-headline-sm text-light-on-surface">FIKA PDF TOOLS</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Perangkat bantu pengelolaan dokumen digital untuk mendukung kebutuhan pekerjaan dan produktivitas sehari-hari.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-primary">FIKA TOOLS</span>
+              <a href="detail-produk.html?produk=fika-pdf-tools" class="font-label text-label-lg text-light-primary hover:underline">Lihat Produk</a>
+            </footer>
+          </article>
+
+          <article data-pcat="Enterprise" class="p-card h-full flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+            <div>
+              <img src="images/portfolio/image_5.png" alt="FIKA DIGITAL STUDIO Website" class="w-full aspect-video object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary uppercase">Website · FIKA DIGITAL STUDIO</span>
+                <h3 class="font-headline text-headline-sm text-light-on-surface">FIKA DIGITAL STUDIO Website</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Website resmi studio sebagai pusat informasi profil, divisi, produk digital, portofolio, dan komunikasi dengan pengunjung.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-secondary">Website Studio</span>
+              <a href="company-profile.html" class="font-label text-label-lg text-light-primary hover:underline">Lihat Profil</a>
+            </footer>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  <!-- Shared Studio Footer -->
+  <footer class="bg-dark-surface-container-lowest text-dark-on-surface border-t border-dark-outline-variant py-section-sm">
+    <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+      <div class="md:col-span-5 flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary">FIKA DIGITAL STUDIO</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant max-w-sm">
+          Create. Innovate. Inspire. Digital products, technology, and creative solutions.
+        </p>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-digital-cyan">Digital Products · Technology · Creative Solutions</span>
+      </div>
+
+      <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary uppercase tracking-wider">Navigation</h3>
+        <a href="index.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-light-on-primary">Home</a>
+        <a href="produk.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-light-on-primary">Products</a>
+        <a href="portfolio.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-light-on-primary">Portfolio</a>
+        <a href="company-profile.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-light-on-primary">Company Profile</a>
+      </div>
+
+      <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary uppercase tracking-wider">Divisions</h3>
+        <div class="grid grid-cols-2 gap-gutter-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">FIKA GAMES</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">FIKA EDU</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">FIKA BUSINESS</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">FIKA TOOLS</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">FIKA CREATIVE</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">FIKA GROWTH</span>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-page-margin mt-gutter-xl pt-gutter-lg border-t border-dark-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">© 2026 FIKA Digital Studio. All rights reserved.</span>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Create. Innovate. Inspire.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-toggle');
+      var menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', function () {
+          var isHidden = menu.classList.contains('hidden');
+          menu.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+      var pBtns = document.querySelectorAll('.pfilter-btn');
+      var pCards = document.querySelectorAll('.p-card');
+      pBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var target = b.getAttribute('data-pfilter');
+          pBtns.forEach(function (o) {
+            o.classList.remove('bg-light-primary', 'text-light-on-primary');
+            o.classList.add('bg-light-surface-container-low', 'text-light-on-surface');
+          });
+          b.classList.remove('bg-light-surface-container-low', 'text-light-on-surface');
+          b.classList.add('bg-light-primary', 'text-light-on-primary');
+          pCards.forEach(function (c) {
+            var cat = c.getAttribute('data-pcat');
+            c.classList.toggle('hidden', target !== 'all' && cat !== target);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
